@@ -6,11 +6,11 @@ Hard control where the host allows it. Not optional on supported hosts.
 
 Windows: use `install.ps1` (same installer). Hook commands are plain Node invocations.
 
-**Hooks ≠ G1–G25.** Runtime enforces only: gate-card inject, false-done stop/follow-up, git write hold. Everything else is skill training ([hub/gates.md](../hub/gates.md)).
+**Hooks ≠ G1–G25.** Runtime enforces only: gate-card inject, false-done stop/follow-up (incl. subagentStop), git write hold, dangerous-shell ask/deny. Everything else is skill training ([hub/gates.md](../hub/gates.md)).
 
 | Host | Registration | Events |
 | --- | --- | --- |
-| Cursor | `~/.cursor/hooks.json` | sessionStart, beforeSubmitPrompt, preCompact, beforeShellExecution (git), preToolUse (Shell), afterAgentResponse, stop |
+| Cursor | `~/.cursor/hooks.json` | sessionStart, beforeSubmitPrompt, preCompact, beforeShellExecution (git/rm/chmod/mkfs/dd/curl|wget), preToolUse (Shell), afterAgentResponse, subagentStop, stop |
 | Claude Code | `~/.claude/settings.json` + skill frontmatter | SessionStart, UserPromptSubmit, PreCompact, Stop, PreToolUse (Bash) |
 | Codex | `~/.codex/hooks.json` | SessionStart, UserPromptSubmit, PreCompact, Stop, PreToolUse |
 | Gemini CLI | `~/.gemini/settings.json` | SessionStart, BeforeTool (`.*` matcher — tool names vary), AfterAgent (= stop) |
@@ -27,5 +27,6 @@ Entry: `hooks/runtime/run.js --host <host> --event <event>` (JSON on stdin).
 ## What they enforce
 
 1. **Gate card** (`hooks/shared/gate-card.txt`) — reinject standing-rules + operating loop.
-2. **Stop / after-response** — hold/follow-up on false-done (compile/restart/ok-diary / want-me-to) → G5/G21.
+2. **Stop / after-response / subagentStop** — hold/follow-up on false-done (compile/restart/ok-diary / want-me-to) → G5/G21.
 3. **Git write hold** — G11. Cursor: allow plain commit/push; `ask` on `--no-verify` / force. Other hosts: deny commit/push/amend/--no-verify. Skill G11 still forbids unasked writes.
+4. **Dangerous shell** — Cursor `ask` (other hosts deny) on `rm -rf` targeting `/` or `~`, `chmod 777` on `/`|`~`, `mkfs`, `dd` to `/dev`, `curl|sh` / `wget|sh`.

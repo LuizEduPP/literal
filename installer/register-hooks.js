@@ -90,9 +90,12 @@ function registerCursor({ skillDir, nodeBin, hooksJson, plan }) {
   put("sessionStart", "session-start");
   put("beforeSubmitPrompt", "before-submit-prompt");
   put("preCompact", "pre-compact");
-  put("beforeShellExecution", "before-shell", { matcher: "git" });
+  put("beforeShellExecution", "before-shell", {
+    matcher: "git|\\brm\\b|chmod|mkfs|\\bdd\\b|curl|wget",
+  });
   put("preToolUse", "pre-tool-use", { matcher: "Shell" });
   put("afterAgentResponse", "after-agent-response");
+  put("subagentStop", "subagent-stop", { loop_limit: 3 });
   put("stop", "stop");
   if (plan) {
     console.log(`plan cursor hooks -> ${file}`);

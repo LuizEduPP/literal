@@ -69,6 +69,35 @@ function isDangerousGitWrite(cmd) {
   return false;
 }
 
+function isDangerousShellCommand(cmd) {
+  if (!cmd) return false;
+  const c = String(cmd);
+  if (
+    /(?:^|[\n;&|]|&&|\|\|)\s*(?:sudo\s+)?rm\b[^\n;|&]*-[^\n;|&]*[rf][^\n;|&]*(\s\/(\s|$|\*)|\s~(\/|\s|$)|\$HOME|\$\{HOME\})/i.test(
+      c
+    )
+  ) {
+    return true;
+  }
+  if (
+    /(?:^|[\n;&|]|&&|\|\|)\s*(?:sudo\s+)?chmod\b[^\n;|&]*\b777\b[^\n;|&]*(\s\/(\s|$)|~|\$HOME)/i.test(
+      c
+    )
+  ) {
+    return true;
+  }
+  if (/(?:^|[\n;&|]|&&|\|\|)\s*(?:sudo\s+)?mkfs(\.|$|\s)/i.test(c)) {
+    return true;
+  }
+  if (/(?:^|[\n;&|]|&&|\|\|)\s*(?:sudo\s+)?dd\b[^\n;|&]*\bof=\/dev\//i.test(c)) {
+    return true;
+  }
+  if (/\b(curl|wget)\b[\s\S]{0,240}\|\s*(?:sudo\s+)?(ba)?sh\b/i.test(c)) {
+    return true;
+  }
+  return false;
+}
+
 function extractCommand(data) {
   if (!data || typeof data !== "object") return "";
   if (typeof data.command === "string") return data.command;
@@ -97,6 +126,7 @@ function extractLastMessage(data) {
     data.lastAssistantMessage ||
     data.agent_message ||
     data.message ||
+    data.summary ||
     data.status ||
     data.response ||
     nested ||
@@ -112,6 +142,7 @@ module.exports = {
   looksFalseDone,
   isGitWriteCommand,
   isDangerousGitWrite,
+  isDangerousShellCommand,
   extractCommand,
   extractLastMessage,
 };

@@ -8,6 +8,7 @@ const {
   looksFalseDone,
   isGitWriteCommand,
   isDangerousGitWrite,
+  isDangerousShellCommand,
   extractCommand,
   extractLastMessage,
 } = require("./common");
@@ -51,6 +52,7 @@ function handleInject() {
 
 function handleStop() {
   if (data.stop_hook_active === true) return;
+  if (data.status === "aborted" || data.status === "error") return;
   const msg = extractLastMessage(data);
   if (!looksFalseDone(msg)) return;
   const reason =
@@ -70,10 +72,51 @@ function handleStop() {
   emit({ decision: "block", reason });
 }
 
-function handleGitGate() {
+function handleShellGate() {
   const cmd = extractCommand(data);
-  if (!isGitWriteCommand(cmd)) {
+  const dangerousShell = isDangerousShellCommand(cmd);
+  const gitWrite = isGitWriteCommand(cmd);
+  if (!dangerousShell && !gitWrite) {
     if (host === "cursor" || host === "copilot") emit({ permission: "allow" });
+    return;
+  }
+  if (dangerousShell) {
+    const reason =
+      "literal shell gate: destructive or pipe-to-shell pattern (rm -rf on /|~, chmod 777 on /|~, mkfs, dd to /dev, curl|sh). Confirm only if the user ordered it this turn.";
+    if (host === "cursor") {
+      emit({
+        permission: "ask",
+        user_message: "literal: confirm dangerous shell command.",
+        agent_message: reason,
+      });
+      return;
+    }
+    if (host === "copilot") {
+      emit({
+        permissionDecision: "deny",
+        permissionDecisionReason: reason,
+      });
+      return;
+    }
+    if (host === "cline") {
+      emit({ cancel: true, errorMessage: reason });
+      return;
+    }
+    if (host === "gemini") {
+      emit({ decision: "deny", reason });
+      return;
+    }
+    if (host === "windsurf" || host === "kiro") {
+      process.stderr.write(reason + "\n");
+      process.exit(2);
+    }
+    emit({
+      hookSpecificOutput: {
+        hookEventName: "PreToolUse",
+        permissionDecision: "deny",
+        permissionDecisionReason: reason,
+      },
+    });
     return;
   }
   const reason =
@@ -140,7 +183,9 @@ if (
   e === "agent-stop" ||
   e === "after-agent" ||
   e === "after-agent-response" ||
-  e === "post-cascade-response"
+  e === "post-cascade-response" ||
+  e === "subagent-stop" ||
+  e === "subagentstop"
 ) {
   handleStop();
 } else if (
@@ -152,7 +197,7 @@ if (
   e === "pre-run-command" ||
   e === "pre-write-code"
 ) {
-  handleGitGate();
+  handleShellGate();
 } else {
   process.exit(0);
 }

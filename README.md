@@ -95,12 +95,13 @@ Where the host allows hooks, install **registers them** — not a separate mode.
 | Enforce | How | Gates touched |
 | --- | --- | --- |
 | Gate card | Reinject operating loop on session / prompt / compact | Standing rules + G1–G5, G7–G9, G11, G13, G15, G19, G21 |
-| Stop / after-response | Hold / follow-up on false-done | G5, G21 |
+| Stop / after-response / subagentStop | Hold / follow-up on false-done | G5, G21 |
 | Git write hold | Cursor: `ask` on `--no-verify`/force; plain commit/push allowed (skill G11 still binds). Other hosts: deny unasked writes | G11 |
+| Dangerous shell | Cursor `ask` / others deny: wipe of `/` or home, `chmod 777` on `/` or home, `mkfs`, `dd` to `/dev`, pipe-to-shell | safety |
 
 | Host | Registration | Events registered |
 | --- | --- | --- |
-| Cursor | `~/.cursor/hooks.json` | sessionStart, beforeSubmitPrompt, preCompact, beforeShellExecution, preToolUse (Shell), afterAgentResponse, stop |
+| Cursor | `~/.cursor/hooks.json` | sessionStart, beforeSubmitPrompt, preCompact, beforeShellExecution, preToolUse (Shell), afterAgentResponse, subagentStop, stop |
 | Claude Code | `~/.claude/settings.json` + skill frontmatter | SessionStart, UserPromptSubmit, PreCompact, Stop, PreToolUse (Bash) |
 | Codex | `~/.codex/hooks.json` | SessionStart, UserPromptSubmit, PreCompact, Stop, PreToolUse |
 | Gemini CLI | `~/.gemini/settings.json` | SessionStart, BeforeTool (`.*`), AfterAgent |
