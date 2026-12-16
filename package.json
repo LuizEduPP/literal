@@ -1,7 +1,7 @@
 {
   "name": "literal",
   "version": "1.0.0",
-  "description": "Agent skill + Node (≥18) host hooks that reinject the G1–G25 gate card into the agent. Closed scope, evidence, execute, proof. Does not override host policy/law.",
+  "description": "Agent skill + G1–G25 host hooks (stop audit + channel judges). Closed scope, evidence, execute, proof. Does not override host policy/law.",
   "license": "MIT",
   "bin": {
     "literal": "./install.sh"

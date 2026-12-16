@@ -101,7 +101,7 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - serial micro-done changelog diary instead of locked-ask proof
 - “X removed” / “migrated off X” while leftovers remain on disk or in install copies
 - announce cleanup from the edit plan without a post-delete search
-- claim fixed/installed/synced without a same-turn re-read of disk/UI (or live skill/hook path)
+- claim fixed/installed/synced without a same-turn re-read of disk/UI (or live skill path)
 
 **Train:** [delivery-and-proof](../modules/delivery-and-proof.md) · [false-done](../drills/false-done.md) · checklist `before-claiming-done`
 

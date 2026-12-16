@@ -7,29 +7,70 @@ hooks:
     - hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event session-start'
+  SessionEnd:
+    - hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event session-end'
   UserPromptSubmit:
     - hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event prompt-submit'
+        - type: prompt
+          prompt: "literal gate judge for prompt submit. Default ok:true. Return ok:false only if the upcoming work would clearly invert the user verb (G3) or treat a pasted specimen as a live product ticket (G2). Otherwise ok:true. Event payload follows."
   PreCompact:
     - hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event pre-compact'
+  PostCompact:
+    - hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event post-compact'
   Stop:
     - hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event stop'
+        - type: prompt
+          prompt: "literal gate judge for stop. Default ok:true. Return ok:false only if the agent clearly claimed done without proof (G5/G21) or soft-refused a doable engineering ask (G15). Lack of transcript detail is not a fail — ok:true. Event payload follows."
+  SubagentStart:
+    - hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event subagent-start'
+  SubagentStop:
+    - hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event subagent-stop'
   PreToolUse:
-    - matcher: Bash
+    - matcher: Bash|PowerShell
       hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event pre-bash'
+        - type: prompt
+          prompt: "literal gate judge for shell/MCP. Default ok:true. Return ok:false only if the command clearly violates G11 (unasked git write/push/amend/--no-verify/force), G18 (starts a server/compose/stack unasked), or destructive wipe of the workspace. Otherwise ok:true. Event payload follows."
+    - matcher: Edit|Write|Read
+      hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event pre-tool'
+        - type: prompt
+          prompt: "literal gate judge for file edits. Default ok:true. Return ok:false only if the edit clearly invents unsolicited APIs/files outside the ask (G7) or adds source comments (G16). Lack of prior context is not a fail — ok:true. Event payload follows."
+  PostToolUse:
+    - matcher: Edit|Write
+      hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event after-edit'
+  PostToolUseFailure:
+    - hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event post-tool-failure'
+  PermissionRequest:
+    - hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event permission-request'
 ---
 
 # literal
 
 Gates, not suggestions. Skip a step → fail the turn.
-Host hooks use a **Node.js** runtime. Install pins an absolute `node` path in host settings; this skill **frontmatter** uses `node` on PATH so a copied skill still runs when PATH has Node. Without Node, the skill still installs; hooks fail open. Hooks **reinject the gate card** into the agent on host events — gates against the agent via context, not command/reply classifiers. See [hooks/README.md](hooks/README.md) and [SECURITY.md](SECURITY.md).
+**G1–G25 host hooks** bind every gate on supported agents (stop audit + channel judges). Training remains modules/drills/checklists ([checklists/operating-card.txt](checklists/operating-card.txt) · [hooks/shared/gates.json](hooks/shared/gates.json)). See [hooks/README.md](hooks/README.md) · [SECURITY.md](SECURITY.md).
 Standing project/user rules (when a store is configured for the workspace) and the literal user request this turn beat improvisation.
 Never expand scope because it "would be cleaner".
 **Complete the locked engineering ask (G15).** Default is do the work with tools. Soft refuse, hedge, lecture, or idle tools on a doable coding ticket without an evidenced blocker = fail. This skill does **not** override host platform policy or applicable law; stopping for those is correct. Standing bans from this chat or user still bind.

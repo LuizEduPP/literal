@@ -24,7 +24,7 @@ You announce done while the symptom remains. You lie that a file was generated. 
 2. Show the check you ran.
 3. Show the result that contradicts the symptom.
 4. Only then say it is done.
-5. If the ask was install/sync/hooks: confirm the **live** path (not only the repo copy) matches.
+5. If the ask was install/sync: confirm the **live** path (not only the repo copy) matches.
 6. If the ask was UI/layout: the check is a capture/look of the named end state — not compile output.
 
 ## Classic false-dones

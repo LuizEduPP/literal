@@ -1,16 +1,19 @@
 #!/usr/bin/env node
 "use strict";
 
-const { cardText, readStdinJson, injectGates } = require("./common");
+const { handle } = require("./common");
 
-function arg(name, fallback) {
+function arg(name) {
   const i = process.argv.indexOf(name);
-  if (i >= 0 && process.argv[i + 1]) return process.argv[i + 1];
-  return fallback;
+  if (i === -1 || i + 1 >= process.argv.length) return null;
+  return process.argv[i + 1];
 }
 
-const host = (arg("--host", process.env.LITERAL_HOOK_HOST || "claude") || "").toLowerCase();
-const event = (arg("--event", process.env.LITERAL_HOOK_EVENT || "") || "").toLowerCase();
+const host = arg("--host") || "cursor";
+const event = arg("--event") || "stop";
 
-readStdinJson();
-injectGates(host, event.replace(/_/g, "-"), cardText());
+handle(host, event).catch((err) => {
+  process.stderr.write(String(err && err.stack ? err.stack : err) + "\n");
+  process.stdout.write("{}\n");
+  process.exitCode = 0;
+});

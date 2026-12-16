@@ -8,7 +8,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/gates-G1–G25-1a1a1a?style=flat-square" alt="G1–G25">
-  <img src="https://img.shields.io/badge/hooks-Node%2018%2B-1a1a1a?style=flat-square" alt="Node hooks">
+  <img src="https://img.shields.io/badge/hooks-G1–G25%20bound-1a1a1a?style=flat-square" alt="hooks bind G1-G25">
   <img src="https://img.shields.io/badge/license-MIT-1a1a1a?style=flat-square" alt="MIT">
   <img src="https://img.shields.io/badge/Agent%20Skills-25%20hosts-1a1a1a?style=flat-square" alt="Agent Skills hosts">
 </p>
@@ -88,30 +88,20 @@ Gates, not suggestions. Skip one → the turn failed. Full text: [hub/gates.md](
 
 ---
 
-## Hooks (hard control)
+## Hooks (G1–G25 on every hook host)
 
-Where the host allows hooks, install **registers them** — not a separate mode. Runtime is **Node.js ≥18** (absolute `node` path pinned in host settings). Without Node: skill installs; hooks fail open.
+Install registers host hooks that bind **all 25 gates** on Cursor, Claude Code, Codex, Gemini CLI, Copilot, Windsurf, Cline, Kiro, and Factory Droid.
 
-**Hooks bind gates to the agent** by reinjecting the operating card on host events (session / prompt / compact / shell / stop). No command classifiers, no reply scanners. Full gate text stays in modules; the card is the runtime reminder. See [hooks/README.md](hooks/README.md) · [SECURITY.md](SECURITY.md).
-
-| Enforce | How |
+| Channel | What binds |
 | --- | --- |
-| Gate card | Reinject `hooks/shared/gate-card.txt` on registered host events |
+| stop / agentStop / AfterAgent / TaskComplete | Full **G1–G25** audit (followup / block / agent inject; `loop_limit` 5 where supported) |
+| prompt submit | G1–G4, G15, G23 (+ `type: prompt` judge where supported) |
+| shell / Bash|Execute | G7, G11, G17, G18 (+ prompt judge; no reply-text regex) |
+| edit Write|Edit | G1, G7–G9, G13–G14, G16, G19–G20, G24 |
+| compact | G22 |
+| session start | card + session gates |
 
-| Host | Registration | Events registered |
-| --- | --- | --- |
-| Cursor | `~/.cursor/hooks.json` | sessionStart, beforeSubmitPrompt, preCompact, beforeShellExecution, preToolUse (Shell), afterAgentResponse, subagentStop, stop |
-| Claude Code | `~/.claude/settings.json` + skill frontmatter | SessionStart, UserPromptSubmit, PreCompact, Stop, PreToolUse (Bash) |
-| Codex | `~/.codex/hooks.json` | SessionStart, UserPromptSubmit, PreCompact, Stop, PreToolUse |
-| Gemini CLI | `~/.gemini/settings.json` | SessionStart, BeforeTool (`.*`), AfterAgent |
-| GitHub Copilot | `~/.copilot/hooks/literal.json` | sessionStart, preToolUse, agentStop (payload shape best-effort) |
-| Windsurf | `~/.codeium/windsurf/hooks.json` | `pre_user_prompt`, `post_cascade_response`, `pre_run_command`, `pre_write_code` |
-| Cline | `~/Documents/Cline/Hooks/` and `~/.clinerules/hooks/` (+ `.ps1`); project → `.clinerules/hooks/` | TaskStart, PreToolUse, Stop |
-| Kiro | `~/.kiro/hooks/literal.json` | SessionStart, PreToolUse, Stop (JSON schema best-effort) |
-| Factory Droid | `~/.factory/hooks.json` | SessionStart, Stop, PreToolUse |
-| Other skill hosts | Skill files only | — |
-
-Entry: `hooks/runtime/run.js`. Claude skill frontmatter uses `node` on PATH; install-pinned settings use an absolute `node` path so Dock/Start Menu agents still find it.
+Catalog: [hooks/shared/gates.json](hooks/shared/gates.json) · [hooks/README.md](hooks/README.md) · [SECURITY.md](SECURITY.md). Other Agent Skills hosts get skill files only.
 
 ---
 
@@ -137,10 +127,10 @@ cd literal; .\install.ps1
 
 | Mode | Command | What it does |
 | --- | --- | --- |
-| **global** (default) | `./install.sh` · `.\install.ps1` | Skills → Cursor + Claude + `~/.agents/skills`. **Hooks only for Cursor + Claude** (`agents` has no hook host) |
-| **agents** | `./install.sh agents` | `~/.agents/skills` only (skill files; no hooks) |
-| **choose** | `./install.sh choose cursor,codex,gemini` | Named skill hosts + hooks where that host is in the hook list |
-| **all** | `./install.sh all` | Every known skill host + **all** hook hosts (fixed path list only; no home scan) |
+| **global** (default) | `./install.sh` · `.\install.ps1` | Skills → Cursor + Claude + agents; **hooks on Cursor + Claude** |
+| **agents** | `./install.sh agents` | `~/.agents/skills` only |
+| **choose** | `./install.sh choose cursor,codex,gemini` | Named skill hosts + hooks when that host supports them |
+| **all** | `./install.sh all` | Every known skill host + **all** hook hosts (fixed path list; no home scan) |
 | **project** | `./install.sh project [mode…]` | Same modes, but under the current project’s skill folders (cursor/claude/agents only) |
 | **plan** | `./install.sh plan [mode…]` | Print targets; write nothing |
 
@@ -162,8 +152,6 @@ Reload, then `/literal` — or say: `just do it` · `do it` · `stop hedging` ·
 ## Works with
 
 Skills install into the **25** known Agent Skills folders in the installer list (Cursor, Claude, Codex, Gemini, Cline, Kiro, OpenCode, Trae, …). `./install.sh all` uses that **fixed path list** only. Never writes Cursor’s built-in `skills-cursor`.
-
-Hook-capable hosts are listed under [Hooks](#hooks-hard-control). Other known hosts (OpenCode, Trae, agents, …) get skill files only — no hard hooks (`HOOK_HOSTS` does not include them).
 
 Trust notes: [SECURITY.md](SECURITY.md).
 

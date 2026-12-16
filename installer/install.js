@@ -5,7 +5,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { spawnSync } = require("child_process");
-const { registerForHost, HOOK_HOSTS } = require("./register-hooks");
+const { registerForHost, unregisterForHost, HOOK_HOSTS } = require("./register-hooks");
 
 const ROOT = path.resolve(__dirname, "..");
 const NAME = "literal";
@@ -23,7 +23,7 @@ function die(msg) {
 }
 
 function usage() {
-  console.log(`literal install — Agent Skills installer (Node runtime)
+  console.log(`literal install — Agent Skills + G1–G25 host hooks
 
   node installer/install.js global
   node installer/install.js agents
@@ -32,18 +32,16 @@ function usage() {
   node installer/install.js plan [mode…]
   node installer/install.js project [mode…]
 
-When a target host supports hooks, install registers them (not optional).
-Canonical hook runtime: Node.js (>=18). Without Node: skills still install; hooks skipped with a warning.
-Install only writes the \`literal\` skill under known Agent Skills paths (and matching hook configs). No home-directory scan.
+Copies the \`literal\` skill under known Agent Skills paths. No home-directory scan.
+When a target is a hook host, registers G1–G25 gate hooks (Node >=18). Other tools' hooks preserved.
 
 Modes:
-  global  — skills: cursor + claude + agents; hooks: cursor + claude only (agents = skill files, no hook host)
+  global  — skills: cursor + claude + agents; hooks: cursor + claude
   agents  — ~/.agents/skills only (no hooks)
-  choose  — named skill hosts; hooks only if that name is a hook host
-  all     — every known skill host + all hook hosts (fixed path list only)
+  choose  — named skill hosts; hooks if that name is a hook host
+  all     — every known skill host + all hook hosts
 
 Hook hosts: ${Object.keys(HOOK_HOSTS).join(", ")}
-Hooks reinject the gate card on host events (gates via context; no command classifiers).
 `);
 }
 
@@ -137,6 +135,21 @@ function resolveNodeBin() {
   return null;
 }
 
+function syncSkillMdPrompts(skillMdPath) {
+  const prompts = require(path.join(ROOT, "hooks", "runtime", "prompt-text.js"));
+  let text = fs.readFileSync(skillMdPath, "utf8");
+  const pairs = [
+    [/prompt:\s*"(?:literal gate judge for prompt submit\.)[^"]*"/g, prompts.submitPrompt()],
+    [/prompt:\s*"(?:literal gate judge for shell\/MCP\.)[^"]*"/g, prompts.shellPrompt()],
+    [/prompt:\s*"(?:literal gate judge for file edits\.)[^"]*"/g, prompts.editPrompt()],
+    [/prompt:\s*"(?:literal gate judge for stop\.)[^"]*"/g, prompts.stopPrompt()],
+  ];
+  for (const [re, value] of pairs) {
+    text = text.replace(re, `prompt: ${JSON.stringify(value)}`);
+  }
+  fs.writeFileSync(skillMdPath, text, "utf8");
+}
+
 function copySkill(dest) {
   const exclude = new Set([
     ".git",
@@ -202,6 +215,8 @@ function copySkill(dest) {
     }
   };
   prune(dest, "");
+  const skillMd = path.join(dest, "SKILL.md");
+  if (fs.existsSync(skillMd)) syncSkillMdPrompts(skillMd);
   console.log(`installed -> ${dest}`);
 }
 
@@ -352,14 +367,12 @@ function main() {
       if (gr && gr[0] && !plan) {
         const dest = path.join(gr[0], NAME);
         if (!fs.existsSync(path.join(dest, "SKILL.md"))) {
-          if (rootEligible(gr[0]) || true) {
-            try {
-              copySkill(dest);
-              installed += 1;
-            } catch (e) {
-              console.error(`skip hook host '${host}': ${e.message}`);
-              continue;
-            }
+          try {
+            copySkill(dest);
+            installed += 1;
+          } catch (e) {
+            console.error(`skip hook host '${host}': ${e.message}`);
+            continue;
           }
         }
         skillDir = dest;
@@ -378,13 +391,18 @@ function main() {
       if (host === "claude") opts.settings = path.join(base, ".claude", "settings.json");
       if (host === "codex") opts.hooksJson = path.join(base, ".codex", "hooks.json");
       if (host === "gemini") opts.settings = path.join(base, ".gemini", "settings.json");
-      if (host === "windsurf") opts.hooksJson = path.join(base, ".windsurf", "hooks.json");
+      if (host === "windsurf") opts.hooksJson = path.join(base, ".codeium", "windsurf", "hooks.json");
       if (host === "factory") opts.hooksJson = path.join(base, ".factory", "hooks.json");
       if (host === "copilot") opts.hooksDir = path.join(base, ".github", "hooks");
       if (host === "cline") opts.hooksDir = path.join(base, ".clinerules", "hooks");
       if (host === "kiro") opts.hooksDir = path.join(base, ".kiro", "hooks");
     }
     try {
+      if (host === "cursor" || host === "claude") {
+        try {
+          unregisterForHost(host, opts);
+        } catch {}
+      }
       if (registerForHost(host, opts)) hooksDone += 1;
     } catch (e) {
       console.error(`hook register failed for ${host}: ${e.message}`);
@@ -398,7 +416,7 @@ function main() {
     );
   } else {
     console.log(
-      `\nliteral installed (${label}): ${installed} location(s), ${skipped} skipped, hooks registered on ${hooksDone} host(s)${nodeBin ? "" : " (hooks skipped: no Node)"}.\n\nReload your coding agent, then invoke:\n  /literal\n  or ask: still wrong / do not invent / talk like me / compact context\n`
+      `\nliteral installed (${label}): ${installed} location(s), ${skipped} skipped, G1–G25 hooks on ${hooksDone} host(s)${nodeBin ? "" : " (hooks skipped: no Node)"}.\n\nReload your coding agent, then invoke:\n  /literal\n  or ask: still wrong / do not invent / talk like me / compact context\n`
     );
   }
 }
