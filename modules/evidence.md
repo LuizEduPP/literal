@@ -15,6 +15,8 @@ You invent pins, boards, flags, icon names, dimensions, counts, format keys, hex
 7. If you cannot find evidence, say unknown — do not fill the gap.
 8. Do not send the user elsewhere when the proof is obtainable with tools in this workspace.
 9. If they order search / look up / evidence **before** implementing, do that first — do not invent the implementation while skipping the ordered lookup.
+10. **Auto-speech / auto-caption text is a hypothesis**, not final copy — open the source media (or transcript they trust) this turn before shipping names/phrases.
+11. **Time-ranged audio claims need measurement** — map the live window before asserting mute/denoise bounds.
 
 ## Procedure
 
@@ -31,6 +33,8 @@ You invent pins, boards, flags, icon names, dimensions, counts, format keys, hex
 | Invent an icon id | Search the icon set already used in the repo |
 | Tool ok → announce renamed | Read the resulting file/UI source |
 | Raise test limit to pass | Fix the content or the real invariant |
+| Ship ASR name/phrase as caption | Validate against source media; correct before ship |
+| “Muted 0:30–0:40” from a guess | Measure the live audio window; then mute |
 
 ## Failure story (study)
 

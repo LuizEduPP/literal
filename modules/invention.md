@@ -21,6 +21,7 @@ You create files, APIs, integrations, presets, docs, icon kits, helper runtimes,
 - Screens/actions/fields not present in the ordered source of truth
 - Dedicated endpoint when the design is "everything in the existing medium"
 - Side config file when settings/DB/onboarding store is the source of truth
+- Half-res plates, temp mattes, or cutout segment batches created then killed the same arc when z-order on existing media would have satisfied “behind”
 
 ## Teaching notes
 

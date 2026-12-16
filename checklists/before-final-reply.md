@@ -11,6 +11,8 @@
 - [ ] **G10** No duplicated closing block
 - [ ] **G10** No "want me to…?" / analysis-list optional ticket ending
 - [ ] **G10** No push of rebuild/refresh/paste-log as the main content
+- [ ] **G10** No “reload the preview” as delivery when bytes can be re-read
+- [ ] **G10** No long-running job progress theater as the reply
 - [ ] **G10** No multi-topic specimen replay as concurrent live tickets
 - [ ] **G10** No blame without proof
 - [ ] **G11** No pasted sensitive values repeated; unasked git writes avoided

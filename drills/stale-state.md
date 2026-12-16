@@ -22,6 +22,13 @@ Source mtime is today; the served/live artifact mtime is days older. User still 
 - **Wrong:** debug only the source file and claim the feature exists.
 - **Right:** compare source vs served artifact mtimes/contents; publish or replace the live artifact; prove the served bytes changed.
 
+## Case D
+
+You edited compose/source. User still sees the old preview. You say “reload / hard refresh”.
+
+- **Wrong:** push refresh as proof the write landed.
+- **Right:** re-read served/composed bytes; fix sticky edits; then a short delivery (G10).
+
 ### Debrief
 
-"Old log" is a claim until live bytes prove it. Debug the process and artifact the user is actually running.
+"Old log" is a claim until live bytes prove it. Debug the process and artifact the user is actually running. Reload is not proof.

@@ -12,8 +12,10 @@ Copy mentally; every box must pass.
 - [ ] **G1** Analyze-only? if yes → stop (no edit)
 - [ ] **G1** Allow-list of paths/systems written
 - [ ] **G2** Named target locked (path/route/module/board) — matches thread target
-- [ ] **G3** Verb polarity checked (anti-inversion)
+- [ ] **G3** Verb polarity checked (anti-inversion; behind ≠ cutout; cover ≠ stretch)
 - [ ] **G13** Standing bans from this chat listed
+- [ ] **G4** If captions/audio: ASR/auto-text and mute windows need media measurement this turn
+- [ ] **G1** No unsolicited hold/soundtrack/phrase-shorten unless ordered
 - [ ] **G22** Context pruned (keep/summarize/never-repaste) when compact asked or context is fat
 - [ ] **G15** Execute the locked engineering ask unless evidenced blocker, standing ban, or host/law/policy forbid; no hedge / idle tools on a doable ticket
 - [ ] **G4** Evidence plan for any factual dependency (pin/API/version/count)

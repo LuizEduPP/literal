@@ -6,6 +6,7 @@ Use this table with [gates.md](gates.md). For learning, open the module/drill na
 | --- | --- | --- | --- | --- |
 | Changed / wrong scope | G1, G3 | [scope-and-target](../modules/scope-and-target.md) | [scope](../drills/scope.md) | Close path list; refuse "while we're here" |
 | Understood the opposite | G3 | [inversion](../modules/inversion.md) | [inversion](../drills/inversion.md) | Reread the verb; inverted action = fail |
+| Layering ask → cutout/matte pipeline | G3, G1, G7 | [inversion](../modules/inversion.md) · [invention](../modules/invention.md) | [inversion](../drills/inversion.md) · [invention](../drills/invention.md) | Z-order only; no segmentation unless ordered |
 | Invented content / lied / guessed | G4 | [evidence](../modules/evidence.md) | [evidence](../drills/evidence.md) | Evidence or say unknown |
 | Invented file / extra artifact | G1, G7 | [invention](../modules/invention.md) | [invention](../drills/invention.md) | Prefer existing file; no new artifact |
 | Created and deleted | G7 | [invention](../modules/invention.md) | [invention](../drills/invention.md) | Do not create what you will delete same arc |
@@ -14,6 +15,14 @@ Use this table with [gates.md](gates.md). For learning, open the module/drill na
 | Dead code / partial removal | G9 | [dead-code-and-removal](../modules/dead-code-and-removal.md) | [removal](../drills/removal.md) | Full cut same turn |
 | Broke a rule already given | G13 | [bugs-and-regression](../modules/bugs-and-regression.md) | [regression](../drills/regression.md) | Standing rules / prior ban > new idea |
 | Promised / said ready / false success / stopped without delivering / did not finish | G5 | [delivery-and-proof](../modules/delivery-and-proof.md) | [false-done](../drills/false-done.md) | Artifact proof before speaking |
+| Check-passed / checklist table while symptom remains | G5, G21 | [delivery-and-proof](../modules/delivery-and-proof.md) · [visual-verify](../modules/visual-verify.md) | [false-done](../drills/false-done.md) · [visual-verify](../drills/visual-verify.md) | Re-read named symptoms; check ≠ look |
+| Stretch / wrong aspect claimed as HQ | G5, G8, G21 | [delivery-and-proof](../modules/delivery-and-proof.md) · [visual-verify](../modules/visual-verify.md) | [false-done](../drills/false-done.md) · [visual-verify](../drills/visual-verify.md) | Measure WxH / cover bytes this turn |
+| ASR/auto-caption shipped without media check | G4 | [evidence](../modules/evidence.md) | [evidence](../drills/evidence.md) | Validate against source media |
+| Mute/denoise claimed without measuring window | G4, G5 | [evidence](../modules/evidence.md) · [delivery-and-proof](../modules/delivery-and-proof.md) | [evidence](../drills/evidence.md) · [false-done](../drills/false-done.md) | Map live audio first |
+| Caption or mute half-removed | G5, G9 | [dead-code-and-removal](../modules/dead-code-and-removal.md) | [removal](../drills/removal.md) | Both surfaces clean this turn |
+| Temp matte/cutout create→delete same arc | G7 | [invention](../modules/invention.md) | [invention](../drills/invention.md) | Prefer existing compose path |
+| Reload-preview as delivery / edit not sticky | G10, G12 | [communication](../modules/communication.md) · [stale-state](../modules/stale-state.md) | [communication](../drills/communication.md) · [stale-state](../drills/stale-state.md) | Re-read live bytes; no F5-as-proof |
+| Corrected transcript error / banned phrase returns | G8, G13 | [bugs-and-regression](../modules/bugs-and-regression.md) | [regression](../drills/regression.md) | Lock last correction; zero reintroduce |
 | Introduced bug / broke what worked | G8 | [bugs-and-regression](../modules/bugs-and-regression.md) | [regression](../drills/regression.md) | Keep happy path; validate |
 | Layout / UI wrong or worse | G8, G1 | [ui-and-layout](../modules/ui-and-layout.md) | [ui](../drills/ui.md) | Do not hollow out; no useless copy; no drive-by redesign |
 | User had to repeat the request | G1, G3, G5, G13 | [scope-and-target](../modules/scope-and-target.md) | [scope](../drills/scope.md) | Literal + proof; zero new invention |

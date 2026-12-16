@@ -27,6 +27,7 @@ You treat the ask as a theme, then "improve the neighborhood": extra files, sibl
 13. **Question ask ≠ edit ask:** if the verb is ask / what / which / does it / how does X compare — **answer in the reply**. Zero file edits unless they separately ordered a change (README, skill, code). Positioning, competitive framing, and “what we sell” in chat are **not** a packaging ticket.
 14. **Do not harvest edit verbs from your own answer:** saying “traction = skills CLI” or “we sell obey-the-ask” while answering a question does **not** authorize rewriting README/install/docs this turn.
 15. **No unsolicited rewrite / “voltar”:** after a correction or a clarifying Q&A, do not unilaterally rewrite docs “to match the chat”. Wait for an explicit edit verb (change / rewrite / adjust the README / fix the skill).
+16. **No unsolicited media chrome:** hold/pause/emphasis, soundtrack swap, or phrase shortening is out of scope unless ordered — especially after “full phrases” or “only fix X”.
 
 ## Wrong → Right
 
@@ -34,6 +35,9 @@ You treat the ask as a theme, then "improve the neighborhood": extra files, sibl
 | --- | --- |
 | Asked map routes → implement pipeline + download assets | List routes/models needed; stop |
 | Asked new copy → redesign structure and cross-links | Replace the strings only |
+| Asked text behind subject → cutout pipeline | Reorder existing layers only |
+| Asked full phrases → keywords-only shorten | Keep full lines; style keywords only if ordered |
+| Asked only mute X → hold/pause another beat | Mute X only |
 | Asked firmware for device B → edit service A | Touch only B surfaces |
 | Skill thread + product dump → edit that product | Encode the failure into the skill only |
 | Skill trigger alone → push / reopen product | Calibration only; stop |

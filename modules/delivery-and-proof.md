@@ -17,6 +17,9 @@ You announce done while the symptom remains. You lie that a file was generated. 
 9. **Do not announce a cleanup/migration done from memory of the edit plan.** Re-read disk after the delete.
 10. **After any done-claim, revalidate in the same turn.** Fixed/installed/synced/removed requires a fresh tool check of the end state (disk, UI, or live skill/hook path).
 11. **UI/layout done-claims need visual proof** (capture / look / observe the **requested** state). “build ok”, “Done —”, or “Closed” alone are false-done. Wrong surface (empty/unrelated vs the named screen) does not count (G21).
+12. **“Check passed” and self-authored checklist tables are not proof.** Re-read the named symptoms on disk/UI this turn; a green validator while stretch, mute, or caption leftovers remain is false-done.
+13. **Media/audio claims need measured windows.** “Muted 0:30–0:40” / “denoise fixed” requires inspecting the live audio (or equivalent) before the claim — not hope from a filter string.
+14. **Caption + mute are a pair.** Claiming either removed while the other remains is false-done (pair with G9).
 
 ## Proof protocol
 
@@ -39,6 +42,9 @@ You announce done while the symptom remains. You lie that a file was generated. 
 - "I'll publish" with no new artifact mtime/hash in the turn
 - "Python removed" / "runtime is Node only" while `.py` files or old hook entrypoints still exist on disk or in installed skill copies
 - "cleaned" after a partial delete without a zero-hit search
+- “check passed” / markdown checklist “all OK” while a named leftover still greps
+- “HQ” while the file is stretched / wrong aspect (WxH not measured)
+- “caption and mute removed” while caption text or audio still plays
 
 ## Related drills
 

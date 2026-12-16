@@ -39,6 +39,13 @@ User says the whole interface needs polish. You tweak density on three widgets a
 - **Wrong:** partial polish as “full interface”.
 - **Right:** treat whole/entire as G6 completeness — enumerate surfaces, polish all in scope, prove with capture.
 
+## Case F
+
+Validator says “check passed”. User still sees stretched frames / wrong aspect.
+
+- **Wrong:** treat the check as visual proof.
+- **Right:** measure composed WxH / capture the frame; fix cover/crop; then claim.
+
 ### Debrief
 
 A passing typecheck or compile is not the screen. Wrong-surface capture is not the screen. Done means the rendered symptom (or locked composition) is gone and you looked at it.

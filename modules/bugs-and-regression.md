@@ -33,6 +33,8 @@ Oscillating on the same dependency teaches the user you have no model — only t
 
 Same form for **UI placement / icon strategy / hit-target** inside one arc: moving a badge between toolbar and sidebar, swapping asset packs then deleting them, or changing click targets turn after turn without a new locked ask is G13 thrash — lock the last ordered rule and stop flipping.
 
+Same form for **caption style thrash** after “no more style edits”, and for **corrected transcript errors / banned phrases returning** (wrong proper noun, banned line): once corrected or banned this chat, reappearance is G8/G13.
+
 ## Regression protocol
 
 1. List bans from this chat.

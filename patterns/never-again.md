@@ -70,3 +70,14 @@ When tempted, open the module for that ban and the matching drill before acting.
 63. **Never lift a standing ban without an explicit unlock this chat** (G23).
 64. **Never treat `/literal` as seasoning** — reopen the matching module and prove the end state (G5, G13).
 65. **Never ship feature salad as layout done** while composition stays wrong (G8, G21).
+66. **Never turn a layering ask** (“behind”, “under”, “in back”, “text behind the subject”) **into a cutout / matte / background-removal pipeline** — that inverts z-order into segmentation (G3, G1, G7).
+67. **Never treat “check passed” or a self-authored checklist table as done** while named symptoms still hit on disk/UI (G5, G21).
+68. **Never mint throwaway render assets** (half-res plates, temp mattes, kill-and-rebuild batches) **you delete the same arc** — compose in the rightful existing path (G7).
+69. **Never add unsolicited hold / pause / emphasis, soundtrack swap, or phrase shortening** when they asked for full lines or only a named fix (G1).
+70. **Never ship auto-speech / auto-caption text as final copy** without validating against the source media this turn (G4).
+71. **Never claim a time-ranged mute or denoise fixed** without measuring the live audio window first (G4, G5).
+72. **Never claim caption+mute removal done** while either the caption or the audio still remains (G5, G9).
+73. **Never stop a “check everything again” pass** while a named asset still shows the defect (G6).
+74. **Never ship forced stretch / wrong aspect as “HQ”** — measure WxH (or cover/crop bytes) this turn before the claim (G5, G8, G21).
+75. **Never use “reload the preview” as the delivery** when you can re-read compose/source bytes yourself (G10, G12).
+76. **Never reintroduce a corrected transcript error or a chat-banned phrase/style thrash** after they locked it (G8, G13).

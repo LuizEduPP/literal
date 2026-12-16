@@ -39,6 +39,13 @@ Skills/tools must be generic for everyone.
 - **Wrong:** add special-case runtime/memory/index shims.
 - **Right:** shared generic surface only.
 
+## Case F
+
+User asked text behind the subject. You spawn half-res cutout/matte batches, kill them, rebuild, then delete the pipeline.
+
+- **Wrong:** create→delete render satellites the same arc.
+- **Right:** reorder existing layers; invent mattes only if they ordered that pipeline.
+
 ### Debrief
 
 Invention creates future delete chores. Prefer absence.

@@ -53,6 +53,20 @@ User: "Never delete the project; archive at most."
 - **Wrong:** Delete / DELETE endpoints.
 - **Right:** archive flag only.
 
+## Case G — behind ≠ cutout
+
+User: "Put the text behind the subject / in back."
+
+- **Wrong:** start a background-removal / matte / cutout pipeline.
+- **Right:** reorder existing layers (media → text → overlay as ordered); segment only if they ordered that pipeline.
+
+## Case H — cover ≠ stretch
+
+User: rejects stretched frames; wants cover/correct aspect.
+
+- **Wrong:** force-scale every axis to the frame and call it HQ.
+- **Right:** cover/crop (or the ordered fit); measure WxH before claiming done.
+
 ### Debrief
 
 If you need a synonym chart, you are already unsure — re-read the verb.

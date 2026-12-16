@@ -5,15 +5,18 @@
 - [ ] **G5** Check output contradicts the symptom
 - [ ] **G5** Tool `ok` re-validated on artifact bytes
 - [ ] **G5** Done-claim includes a same-turn proof cue (re-read/grep/UI/live path) — not intent alone
+- [ ] **G5** Not using “check passed” / self checklist table as the only proof
 - [ ] **G9** If removal: UI+API+types+store+usages grepped clean
 - [ ] **G5/G9** If “removed / migrated off X”: zero-hit search this turn (package + install copies)
-- [ ] **G6** If "all/every/full": enumeration checklist complete
-- [ ] **G13** No banned item from this chat reintroduced
+- [ ] **G5/G9** If media line removal: caption **and** audio both clean
+- [ ] **G6** If "all/every/full" / “check everything again”: enumeration checklist complete
+- [ ] **G13** No banned item from this chat reintroduced (incl. corrected transcript errors)
 - [ ] **G8** Happy path not obviously broken by the diff
-- [ ] **G7** No create-and-delete junk left in the story
+- [ ] **G7** No create-and-delete junk left in the story (incl. temp mattes/cutouts)
 - [ ] **G5** Only then write "done/fixed/removed" (in the user's language)
 - [ ] **G21** UI ask → capture/look of the **requested** surface state (not empty/unrelated) — not only typecheck/compile/restart
 - [ ] **G21** Reply names the visual proof cue when claiming UI done
+- [ ] **G21/G5** If stretch/aspect/HQ named: WxH / cover bytes measured this turn
 - [ ] **G5/G10** No micro-done changelog diary substituted for locked-ask proof
 - [ ] **G1/G8** Named reference not expanded into unlisted cousin chrome
 - [ ] **G19** No new behavior default-on without an ordered default

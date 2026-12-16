@@ -13,6 +13,7 @@ You hide a control in the UI and leave API, types, store, and acts alive. Or you
 5. Partial removal is a defect, not a checkpoint.
 6. **Runtime / toolchain swap** (e.g. leave language A for language B): delete old entrypoints, helpers, caches, and installed copies in the same turn; then prove zero hits for the banned extension/runtime name before saying removed.
 7. **Installed copies count.** If installers wrote skill trees under host folders, those trees must be grepped/cleared too — package-only delete is a partial removal.
+8. **Caption + mute are one removal.** “Removed that line” fails if the caption text or the audio still remains — grep/read both surfaces this turn.
 
 ## Removal checklist
 
@@ -23,6 +24,7 @@ You hide a control in the UI and leave API, types, store, and acts alive. Or you
 - [ ] Call sites gone
 - [ ] Grep clean for the name/id
 - [ ] If runtime swap: old extension/entrypoints gone in package **and** installed copies; search returns zero
+- [ ] If media line removal: caption text gone **and** matching audio muted/removed
 
 
 ## Failure story (study)

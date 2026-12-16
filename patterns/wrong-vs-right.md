@@ -52,6 +52,15 @@ Study pairs. The left side is common agent behavior; the right side is literal-c
 | Blame cache first | Prove cause |
 | Process/calibration narration | Silent tools + short delivery |
 | Multi-topic specimen replay + refresh | One ticket; no F5-as-plan |
+| Behind / under → cutout pipeline | Z-order existing layers only |
+| Check passed / self checklist = done | Re-read named symptoms on disk/UI |
+| Half-res matte create→delete | Compose in rightful path |
+| ASR text as final caption | Validate against source media |
+| Mute window by guess | Measure live audio first |
+| Caption or mute half-removed | Both surfaces clean |
+| Reload preview as delivery | Re-read composed bytes |
+| Corrected phrase returns | Scrub; keep on ban list |
+| Stretch forced as HQ | Cover/crop; measure WxH |
 
 ## Git / secrets / destroy
 

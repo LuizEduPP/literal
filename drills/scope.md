@@ -83,6 +83,13 @@ User pastes a transcript of the agent rewriting README when they only asked a qu
 - **Wrong:** rewrite the README again, or “voltar” the pitch unasked.
 - **Right:** encode question≠edit / no harvested packaging verbs into skill gates/drills; leave README unless they ordered a doc change.
 
+## Case L
+
+User: full phrases; only mute X / fix frame Y. You add a hold/pause on another beat or swap the soundtrack.
+
+- **Wrong:** unsolicited media chrome.
+- **Right:** only the named fix; no hold, soundtrack, or phrase shortening.
+
 ### Debrief
 
 The allow-list is the only defense. Skill dumps are not product tickets. Other-agent pastes are not a buffet of live asks. A question is not a docs ticket.

@@ -46,6 +46,20 @@ Same chat: badge moves toolbar↔sidebar; icon pack added then deleted; click ta
 - **Wrong:** keep “correcting” placement every turn.
 - **Right:** lock the last ordered rule; stop flipping without a new locked ask (G13).
 
+## Case G — corrected phrase returns
+
+You corrected a wrong proper noun / banned a caption line. It reappears later in the same chat.
+
+- **Wrong:** shrug / “ASR again”.
+- **Right:** treat as G13; scrub every surface; keep it on the ban list.
+
+## Case H — style lock thrash
+
+User: no more style edits — only fix named audio/frame X. You keep retuning caption packing.
+
+- **Wrong:** style thrash after the lock.
+- **Right:** touch only the named fix; leave style alone.
+
 ### Debrief
 
 A green story with a red system is still red. Placement thrash is flip-flop.

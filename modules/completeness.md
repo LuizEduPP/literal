@@ -11,6 +11,7 @@ They say all modules / every interface / full DRY / full redesign. You touch a c
 3. If the set is large, still cover it — use systematic enumeration (module list, route list, screen list), not vibes.
 4. "Stop being lazy" means widen coverage, not defend the slice.
 5. Wireframe-only asks stay in wireframe; code-only asks stay in code — completeness is inside the ordered medium.
+6. **“Check everything again” / revalidate all named asks** binds the full enumeration — stopping while a named asset still shows the defect fails G6.
 
 ## Enumeration pattern
 

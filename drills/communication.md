@@ -43,6 +43,13 @@ User asks a yes/no question.
 - **Wrong:** “Recording the signal: target = skill…” then pages of blank lines / meta captions.
 - **Right:** one short delivery line, or silent tool work then the skill diff result.
 
+## Case G2 — job progress theater
+
+Long batch still running.
+
+- **Wrong:** reply with segment-by-segment status as the delivery.
+- **Right:** wait/tools silently; when done, one end-state line (or a real blocker).
+
 ## Case H — pasted self-failure
 
 User pastes your prior wrong progress lines and says adjust the skill.

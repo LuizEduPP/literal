@@ -62,6 +62,9 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - use a standing rule to refuse copying a reference they ordered
 - make a prompt more flexible when they wanted it stricter
 - mask weak model output in the prompt instead of fixing the flow
+- "behind / under / in back" → cutout / matte / background-removal instead of z-order
+- "full phrases" → shorten to keywords-only
+- "cover / keep aspect" → stretch / force scale to the frame
 
 **Train:** [inversion](../modules/inversion.md) · [inversion](../drills/inversion.md) · checklist `before-edit`
 
@@ -80,6 +83,8 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - raise a test limit so CI passes instead of fixing the cause
 - invent product words as if they were domain language
 - skip an ordered search/lookup and invent the implementation anyway
+- trust auto-speech / auto-caption text as final copy without opening the source media
+- claim a time-ranged mute/denoise without measuring the live audio window
 
 **Train:** [evidence](../modules/evidence.md) · [evidence](../drills/evidence.md) · checklist `before-edit`
 
@@ -102,6 +107,9 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - “X removed” / “migrated off X” while leftovers remain on disk or in install copies
 - announce cleanup from the edit plan without a post-delete search
 - claim fixed/installed/synced without a same-turn re-read of disk/UI (or live skill path)
+- “check passed” / self checklist table while named symptoms still reproduce
+- “HQ ready” while WxH is stretched / wrong aspect
+- “muted / caption removed” while caption or audio still present
 
 **Train:** [delivery-and-proof](../modules/delivery-and-proof.md) · [false-done](../drills/false-done.md) · checklist `before-claiming-done`
 
@@ -117,6 +125,7 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - suggest reorganization from a thin sample
 - change one screen when they ordered all screens
 - first DRY pass that leaves the same duplication
+- “check everything again” stops while a named asset still shows the defect
 
 **Train:** [completeness](../modules/completeness.md) · [completeness](../drills/completeness.md) · checklist `before-claiming-done`
 
@@ -134,6 +143,7 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - throwaway scripts in temp folders; duplicate style kits; create then delete in the same arc
 - stubs left after a failed sub-run instead of finishing unification
 - invent unsolicited user-facing copy / labels / placeholders
+- half-res / temp matte / cutout batches created then killed the same arc
 
 **Train:** [invention](../modules/invention.md) · [invention](../drills/invention.md) · secondary [hardcode-and-hacks](../modules/hardcode-and-hacks.md) · [hardcode](../drills/hardcode.md) · checklist `before-edit`
 
@@ -190,6 +200,8 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - caricature or mock of the user's slang or directness
 - “want me to…?” / turning your analysis list into an optional ticket
 - partial polish when they ordered the whole interface
+- long-running job status theater as the user-facing reply
+- “reload the preview / hard refresh” as the delivery when tools can re-read bytes
 
 **Train:** [communication](../modules/communication.md) · [communication](../drills/communication.md) · secondary [voice-and-register](../modules/voice-and-register.md) · [voice](../drills/voice.md) · checklist `before-final-reply`
 
@@ -220,6 +232,8 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - settings pointing at a dead path
 - editing while an old run is still the one producing logs
 - tell them to hard-refresh when you own the cache headers and that is the bug
+- claim an edit landed while the served/composed bytes are still the old ones
+- push “reload preview” instead of proving the live artifact matches the edit
 
 **Train:** [stale-state](../modules/stale-state.md) · [stale-state](../drills/stale-state.md) · checklist `before-edit`
 
@@ -229,7 +243,7 @@ Examples below are **generic**. They teach the operating form — not a named pr
 
 **Test:** was X banned earlier this chat or by standing rules? Is X in the diff again? Are you flipping the same UI decision every turn without a new locked ask?
 
-If it was already "no", it does not return. Do not remove a dependency, reintroduce it, remove it again. Do not thrash badge placement, asset packs, or click targets across turns in one arc.
+If it was already "no", it does not return. Do not remove a dependency, reintroduce it, remove it again. Do not thrash badge placement, asset packs, or click targets across turns in one arc. Do not reintroduce a corrected transcript error or a chat-banned caption/audio phrase. Do not thrash caption style after they locked “no more style edits”.
 
 **Train:** [bugs-and-regression](../modules/bugs-and-regression.md) · [regression](../drills/regression.md) · checklist `before-claiming-done`
 
@@ -329,6 +343,8 @@ If it was already "no", it does not return. Do not remove a dependency, reintrod
 - `build ok` / “Done” / “Closed” without capture/look of the locked UI state
 - empty/unrelated capture offered as proof of the named screen
 - partial polish when they ordered the whole interface
+- timeline/validate “check passed” while stretch / wrong aspect / caption placement still shows
+- claim “HQ” without measuring composed WxH against the ordered fit
 
 **Train:** [visual-verify](../modules/visual-verify.md) · [visual-verify](../drills/visual-verify.md) · checklist `before-claiming-done`
 

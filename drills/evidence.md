@@ -37,6 +37,20 @@ User: stop guessing; use real sources.
 - **Wrong:** write code first, look up after blame.
 - **Right:** open the file/manual/command output first; then code.
 
+## Case F — auto-caption / ASR
+
+Auto-speech wrote a proper noun into captions.
+
+- **Wrong:** ship it as final copy.
+- **Right:** validate against source media this turn; correct before ship.
+
+## Case G — mute window
+
+User: mute the machine noise in a range.
+
+- **Wrong:** apply a guessed 10s window and claim fixed.
+- **Right:** measure the live audio window; mute that span; re-check.
+
 ### Debrief
 
 Unknown is allowed. Invented certainty is not. Do not outsource proof to the user browsing elsewhere.

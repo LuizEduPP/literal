@@ -28,6 +28,13 @@ Runtime swap: leave language A for language B. You edited the new path and said 
 - **Wrong:** leave A entrypoints in the package or in installed skill copies; claim removed.
 - **Right:** delete A files everywhere you wrote them; search returns zero; then claim.
 
+## Case E
+
+User: remove that spoken line (caption + audio).
+
+- **Wrong:** delete the caption and leave the audio (or mute and leave the caption).
+- **Right:** both surfaces clean this turn; re-read before claiming.
+
 ### Debrief
 
-Partial removal is a defect, not a checkpoint. Installed copies count.
+Partial removal is a defect, not a checkpoint. Installed copies count. Caption + mute are one removal.

@@ -11,6 +11,8 @@ You dismiss current symptoms as "old log". You reason on dead mount UUIDs, old a
 3. "Your log is old" is forbidden as a reflex — prove version skew.
 4. When you own cache headers and "change takes forever", fix headers — do not only tell them to hard refresh.
 5. Settings paths must point at mounts that exist now.
+6. **An edit that does not stick is stale state** — re-read the served/composed bytes; do not blame the user’s preview first.
+7. **“Reload the preview” does not prove your write** — confirm the live artifact matches; then a short delivery. Pushing refresh alone fails G10 + G12.
 
 
 ## Teaching notes

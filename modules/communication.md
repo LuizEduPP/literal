@@ -32,6 +32,8 @@ Wrong language for the thread, leaked thinking, duplicate final paragraphs, jarg
 24. **No micro-done changelog diary** as the user-facing reply: serial “build ok / restarted / next tweak” paragraphs are status theater, not locked-ask proof (pair with G5).
 25. **Do not turn your own analysis list into an optional ticket.** Validate → answer. “Fix those gaps” later is a new locked ask — not “want me to…?”.
 26. **Whole / entire / full interface** is completeness (G6), not license to polish three widgets and stop.
+27. **Long-running job progress is not the reply** — tools may wait; the user channel gets the end state, not segment-by-segment theater.
+28. **“Reload the preview” is not delivery** when you can re-read compose/source bytes and prove the edit landed (pair with G12).
 
 ## Anti-patterns
 
@@ -47,6 +49,8 @@ Wrong language for the thread, leaked thinking, duplicate final paragraphs, jarg
 - Unsolicited why, policy, or alternatives when the verb was already satisfied
 - Short ask expanded into an essay or a lecture on reasoning
 - Serial micro-status paragraphs ending in compile/restart as if that were delivery
+- Job-progress captions (“seg-02 still running…”) as the whole reply
+- “Reload / hard refresh the preview” as the main content after an edit you own
 
 ## Failure story (study)
 

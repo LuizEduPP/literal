@@ -13,6 +13,7 @@ You hear a verb and execute its opposite or a cousin that feels similar: "clean"
 5. "Archive" is not "delete". "Copy" is not "convert". "Run X" is not "explain X".
 6. "What does it resolve?" is **answer**, not "rewrite the README". "Make the README marketable" is **docs pitch**, not "dry gate dump". Do not flip those cousins.
 7. Standing README rule (marketable) does not convert a positioning question into a docs edit — and a docs-edit ask does not convert into answering-only when they ordered a rewrite.
+8. **"Behind" / "under" / "in back" is z-order**, not permission to invent cutouts, mattes, or background-removal. Put the existing layers in the right stack; do not segment the subject unless they ordered that pipeline.
 
 ## Polarity table
 
@@ -31,6 +32,9 @@ You hear a verb and execute its opposite or a cousin that feels similar: "clean"
 | what does it resolve / what do we sell | rewrite README / flip packaging pitch |
 | README marketable | dry failure-mode lecture / gate table as hero |
 | answer the question | substitute a diff / “I fixed the docs” |
+| text / UI behind the subject | cutout / matte / background-removal pipeline |
+| full phrases | shorten to keywords-only |
+| cover / keep aspect | stretch / force scale to frame |
 
 ## Self-test
 

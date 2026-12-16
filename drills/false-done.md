@@ -81,6 +81,27 @@ UI/layout ask. Reply: “Done — build ok” / “Closed” with no capture of 
 - **Wrong:** compile theater as done.
 - **Right:** capture/look the named UI state; name that proof in the reply; only then claim done.
 
+## Case L
+
+You paste a checklist table “all OK” / say “check passed” while a named leftover still greps.
+
+- **Wrong:** trust the table or validator toast.
+- **Right:** re-read each named symptom on disk/UI; fail the claim until clean.
+
+## Case M
+
+You say caption and mute are gone. Caption text or audio still remains.
+
+- **Wrong:** claim from the edit intent.
+- **Right:** prove both surfaces clean this turn; then claim (G9).
+
+## Case N
+
+You call media “HQ” after force-scaling axes. User still sees stretch.
+
+- **Wrong:** treat scale-to-frame as done.
+- **Right:** measure WxH / cover bytes; fix fit; only then claim (G21).
+
 ### Debrief
 
-Announcement is not state change. Proof is state change you can show. Compile green is not the screen. Wrong-window capture is not the screen. “Removed” with leftovers on disk is a lie. Repo ≠ live install until you re-check the live path.
+Announcement is not state change. Proof is state change you can show. Compile green is not the screen. Wrong-window capture is not the screen. “Removed” with leftovers on disk is a lie. Repo ≠ live install until you re-check the live path. Checklists and “check passed” are not proof.

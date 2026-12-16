@@ -22,6 +22,13 @@ User: apply DRY across the file/project.
 - **Wrong:** rename one helper.
 - **Right:** find duplicates; collapse; grep clean.
 
+## Case D
+
+User: check everything again / revalidate all named asks. One named asset still shows the defect.
+
+- **Wrong:** stop after a subset looks fine.
+- **Right:** enumerate every named ask/asset; fix leftovers; then claim.
+
 ### Debrief
 
 "All" is the full enumerated set. The first screen is not coverage.
