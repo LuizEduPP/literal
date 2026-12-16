@@ -90,16 +90,17 @@ Gates, not suggestions. Skip one → the turn failed. Full text: [hub/gates.md](
 
 ## Hooks (G1–G25 on every hook host)
 
-Install registers host hooks that bind **all 25 gates** on Cursor, Claude Code, Codex, Gemini CLI, Copilot, Windsurf, Cline, Kiro, and Factory Droid.
+Install registers host hooks that bind **all 25 gates** on Cursor, Claude Code, Codex, Gemini CLI, Copilot, Windsurf, Cline, Kiro, and Factory Droid — full host event surfaces (Cursor incl. Tab; Claude ~30 lifecycle events; peer lists on the rest). Command hooks + soft `type: prompt` judges (`default ok:true`) where the host supports them. No reply-text regex classifiers.
 
 | Channel | What binds |
 | --- | --- |
-| stop / agentStop / AfterAgent / TaskComplete | Full **G1–G25** audit (followup / block / agent inject; `loop_limit` 5 where supported) |
-| prompt submit | G1–G4, G15, G23 (+ `type: prompt` judge where supported) |
-| shell / Bash|Execute | G7, G11, G17, G18 (+ prompt judge; no reply-text regex) |
-| edit Write|Edit | G1, G7–G9, G13–G14, G16, G19–G20, G24 |
+| stop / agentStop / AfterAgent / TaskComplete | **G1–G25** — Cursor: short `followup_message` once + prompt judge (`loop_limit` 5; deny ignored). Peers: context / block / agent inject |
+| prompt submit | G1–G4, G15, G23 (+ soft prompt judge) |
+| shell / Bash|Execute | G7, G11, G17, G18 (+ soft prompt judge) |
+| edit Write|Edit | G1–G2, G7–G9, G13–G14, G16, G19–G20, G24 (+ soft prompt judge) |
 | compact | G22 |
-| session start | card + session gates |
+| session start | operating card + session gates |
+| Tab / afterResponse·Thought | Registered on Cursor; no gate-wall spam |
 
 Catalog: [hooks/shared/gates.json](hooks/shared/gates.json) · [hooks/README.md](hooks/README.md) · [SECURITY.md](SECURITY.md). Other Agent Skills hosts get skill files only.
 

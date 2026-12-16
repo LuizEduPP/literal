@@ -3,7 +3,8 @@
 function shellPrompt() {
   return [
     "literal gate judge for shell/MCP. Default ok:true.",
-    "Return ok:false only if the command clearly violates G11 (unasked git write/push/amend/--no-verify/force), G18 (starts a server/compose/stack unasked), or destructive wipe of the workspace.",
+    "If the user explicitly asked for git commit, push, or amend this turn, return ok:true for that git write.",
+    "Return ok:false only if the command clearly violates G11 (git write/push/amend/--no-verify/force without an explicit ask this turn), G18 (starts a server/compose/stack unasked), or destructive wipe of the workspace.",
     "Otherwise ok:true.",
     "Event payload follows.",
   ].join(" ");

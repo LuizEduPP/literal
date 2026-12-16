@@ -5,7 +5,7 @@
 ## What it does
 
 - Installs skill files under **known** Agent Skills directories for hosts you select (`global`, `choose`, or `all` uses a fixed path list).
-- Registers host hooks that bind **G1–G25** on supported agents (stop audit, channel judges, context inject). Uses host `type: prompt` judges where available — not reply-text regex classifiers.
+- Registers host hooks that bind **G1–G25** on supported agents (stop followup / channel context, soft `type: prompt` judges defaulting to allow). Not reply-text regex classifiers.
 - Updates only the `literal` skill folder contents (file sync). It does not scan the home directory for arbitrary folders.
 - Preserves other tools’ hook entries (for example rememb) when rewriting configs.
 
