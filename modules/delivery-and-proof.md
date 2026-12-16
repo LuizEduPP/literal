@@ -11,6 +11,8 @@ You announce done while the symptom remains. You lie that a file was generated. 
 3. Do not claim success on a partial pipeline (migrate, deploy, or any long job) until the end state is observed.
 4. Do not stop with silence that forces `?`.
 5. Offering "want me to…" is not delivery.
+6. **Compile / typecheck / build / "dev restarted" is not UI proof.** Green compile is allowed as a regression check; it does not prove icons, hit targets, active states, clipping, or layout. For UI asks, also satisfy G21.
+7. **A changelog diary is not done.** Serial micro-status paragraphs ("X ok", "Y ok", "build ok") do not replace proof that the locked ask's end state holds.
 
 ## Proof protocol
 
@@ -26,6 +28,8 @@ You announce done while the symptom remains. You lie that a file was generated. 
 - "Tool ok" — the artifact is missing on disk
 - "Corrected" — the same visual defect remains next turn
 - typecheck passes while the visual ask is still wrong
+- build / compile / "dev restarted" while the visual ask is still wrong
+- a multi-paragraph progress diary instead of locked-ask proof
 - "I'll publish" with no new artifact mtime/hash in the turn
 
 ## Related drills
@@ -35,7 +39,7 @@ You announce done while the symptom remains. You lie that a file was generated. 
 
 ## Failure story (study)
 
-"Removed the control" but a sibling control remains. "Fixed the visual defect" but it still renders. Tool returned ok while the artifact is missing. Typecheck green while the visual ask is red. Silence until the user sends `?`.
+"Removed the control" but a sibling control remains. "Fixed the visual defect" but it still renders. Tool returned ok while the artifact is missing. Typecheck or compile green while the visual ask is red. A diary of micro-dones ends the turn while the locked ask is unfinished. Silence until the user sends `?`.
 
 Each case shares one bug in the agent: **the claim was about intent, not about observed state.**
 

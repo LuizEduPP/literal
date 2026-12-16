@@ -46,6 +46,20 @@ You narrate “I’ll publish the live artifact.” Turn ends without publish pr
 - **Wrong:** leave the narration as if delivery happened.
 - **Right:** publish; show new artifact mtime/hash; or report the blocker with evidence.
 
+## Case G
+
+UI ask. You end with “build ok” / “dev restarted”.
+
+- **Wrong:** treat compile or restart as done.
+- **Right:** observe the rendered surface for the named defects; only then claim done (G21).
+
+## Case H
+
+Reply is a serial diary of micro-fixes, each ending “ok”.
+
+- **Wrong:** the diary as delivery.
+- **Right:** one proof that the locked ask’s end state holds; no changelog theater.
+
 ### Debrief
 
-Announcement is not state change. Proof is state change you can show.
+Announcement is not state change. Proof is state change you can show. Compile green is not the screen.

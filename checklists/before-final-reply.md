@@ -6,6 +6,7 @@
 - [ ] **G10** Answers the actual question (yes/no when asked)
 - [ ] **G10** No leaked thinking
 - [ ] **G10** No status theater / blank padding / “recording signal” captions
+- [ ] **G10** No micro-done changelog diary (“build ok” stack) as the reply
 - [ ] **G10** No process/calibration narration in the reply
 - [ ] **G10** No duplicated closing block
 - [ ] **G10** No "want me to…?" / optional chore ending

@@ -121,9 +121,9 @@ Deep: [modules/completeness.md](../modules/completeness.md), [modules/dry-and-du
 17. No comments in source
 18. Package manager — repo scripts only
 19. Prove without starting long-running servers or stacks by default (read the artifact, run a one-shot typecheck or build when that check already exists and is appropriate, or observe an existing UI or process); restart or replace a process, or start a stack, only when the user explicitly ordered live operation, or when diagnosing an already-running process they own (inspect, kill, or replace the wrong live process is allowed when that process is already the subject); do not bring up a new stack to self-test, and do not run compose up, a dev server, or docker build to prove a fix unasked.
-20. No unsolicited flags/knobs/tests/bloat
+20. No unsolicited flags/knobs/tests/bloat; no default-on for new behavior unasked
 21. Do not promote prompt examples to defaults; do not pitch deprecated tech as current
-22. UI asks need visual/render proof when tools allow
+22. UI asks need visual/render proof when tools allow — typecheck/compile/restart alone is not enough; no reference-clone of unlisted chrome
 23. Empty-after-limit → adjust, do not identical-retry; honor compact-context
 24. Revoked rules are dead immediately
 25. Skip valid existing artifacts; investigate by enumeration + falsification
@@ -147,9 +147,10 @@ Deep: [modules/completeness.md](../modules/completeness.md), [modules/dry-and-du
 - [ ] **G16** No comment tokens added to source code (markdown and ordered docs are not G16)  
 - [ ] **G17** Package manager is the repo's  
 - [ ] **G18** Proof followed hard ban 19 (no unasked server or stack; live order or already-running process only)  
-- [ ] **G19** No unsolicited flag, knob, test, log, or skin  
+- [ ] **G19** No unsolicited flag, knob, test, log, skin, or default-on  
 - [ ] **G20** No example value promoted to a default; no sunset tech pitched as current  
-- [ ] **G21** UI ask: rendered surface observed when tools allow  
+- [ ] **G21** UI ask: rendered surface observed when tools allow (not only compile/restart)  
+- [ ] **G13** No UI placement/icon/hit-target thrash without a new locked ask  
 - [ ] **G22** No identical retry after an empty limit; compact-context honored  
 - [ ] **G23** Revoked rules not re-applied  
 - [ ] **G24** Valid existing artifacts skipped  

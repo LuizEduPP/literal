@@ -31,6 +31,8 @@ None of these were the feature ask. They are side effects of editing without val
 
 Oscillating on the same dependency teaches the user you have no model — only thrash. Decide with evidence once. If unsure, gather evidence; do not toggle.
 
+Same form for **UI placement / icon strategy / hit-target** inside one arc: moving a badge between toolbar and sidebar, swapping asset packs then deleting them, or changing click targets turn after turn without a new locked ask is G13 thrash — lock the last ordered rule and stop flipping.
+
 ## Regression protocol
 
 1. List bans from this chat.

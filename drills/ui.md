@@ -40,6 +40,12 @@ Redesign drops ordered surface tokens. A prior note said tokens were fine.
 - **Wrong:** trust the prior note.
 - **Right:** verify the rendered path against the ordered tokens; restore; re-check.
 
+## Case G
+User: toolbar icons like a named editor. They listed specific controls.
+
+- **Wrong:** also ship that editor’s full SCM chrome, overview ruler, collapse rules, and defaults unlisted in the ask.
+- **Right:** only the listed controls/defects; reference is a style bound, not a product clone license.
+
 ### Debrief
 
-Layout, copy, and brand are the ask. A control that fires on the wrong geometry is still wrong.
+Layout, copy, and brand are the ask. A control that fires on the wrong geometry is still wrong. A named reference does not unlock unlisted cousin chrome.

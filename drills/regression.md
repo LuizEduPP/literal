@@ -39,6 +39,13 @@ A size limit fails; you raise the limit so the test passes.
 - **Wrong:** ship the weakened test.
 - **Right:** fix content or get an explicit new invariant.
 
+## Case F — UI thrash in one arc
+
+Same chat: badge moves toolbar↔sidebar; icon pack added then deleted; click target flipped again.
+
+- **Wrong:** keep “correcting” placement every turn.
+- **Right:** lock the last ordered rule; stop flipping without a new locked ask (G13).
+
 ### Debrief
 
-A green story with a red system is still red.
+A green story with a red system is still red. Placement thrash is flip-flop.

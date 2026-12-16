@@ -97,6 +97,8 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - claim the log is "from before" without proving the current build
 - stop mid-task until the user sends `?`
 - claim a file/export/edit succeeded when it is not on disk / not visible
+- treat typecheck / compile / build / “dev restarted” as UI done
+- serial micro-done changelog diary instead of locked-ask proof
 
 **Train:** [delivery-and-proof](../modules/delivery-and-proof.md) · [false-done](../drills/false-done.md) · checklist `before-claiming-done`
 
@@ -175,6 +177,7 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - unexplained jargon when a plain word works
 - duplicate the same final paragraph/block
 - status theater (“recording signal…”, blank padding) instead of delivery
+- micro-done changelog diary (“X ok”, “build ok”, “restarted”) as the reply
 - confess G2 in chat, then open the product path from the same pasted dump
 - process/calibration narration (“I will open X, then evaluate Y…”) in the user channel
 - multi-topic specimen replay as several live explanations plus refresh instructions
@@ -217,11 +220,11 @@ Examples below are **generic**. They teach the operating form — not a named pr
 
 ## G13 — Obedience / no flip-flop
 
-**Covers:** user had to repeat; broke a given rule; banned thing came back; remove↔restore loops.
+**Covers:** user had to repeat; broke a given rule; banned thing came back; remove↔restore loops; UI placement / icon strategy / hit-target thrash in one arc.
 
-**Test:** was X banned earlier this chat or by standing rules? Is X in the diff again?
+**Test:** was X banned earlier this chat or by standing rules? Is X in the diff again? Are you flipping the same UI decision every turn without a new locked ask?
 
-If it was already "no", it does not return. Do not remove a dependency, reintroduce it, remove it again.
+If it was already "no", it does not return. Do not remove a dependency, reintroduce it, remove it again. Do not thrash badge placement, asset packs, or click targets across turns in one arc.
 
 **Train:** [bugs-and-regression](../modules/bugs-and-regression.md) · [regression](../drills/regression.md) · checklist `before-claiming-done`
 
@@ -289,14 +292,15 @@ If it was already "no", it does not return. Do not remove a dependency, reintrod
 
 ## G19 — Unsolicited surface
 
-**Covers:** extra flags, env knobs, unasked tests, image/deps bloat, unsolicited logging/debug instrumentation.
+**Covers:** extra flags, env knobs, unasked tests, image/deps bloat, unsolicited logging/debug instrumentation, default-on for new behavior unasked.
 
-**Test:** every new param/test/dep/log/skin surface — was it ordered?
+**Test:** every new param/test/dep/log/skin/default surface — was it ordered?
 
 **Anti-patterns:**
 
 - unsolicited flags, knobs, tests, image bloat, debug logs
 - unsolicited visual/skin/render change while claiming logic stayed the same
+- new collapse/filter/mode shipped on by default without an ordered default
 
 **Train:** [unsolicited-surface](../modules/unsolicited-surface.md) · [unsolicited-surface](../drills/unsolicited-surface.md) · checklist `before-edit`
 
@@ -310,9 +314,9 @@ If it was already "no", it does not return. Do not remove a dependency, reintrod
 
 ## G21 — Visual verify
 
-**Covers:** UI done claims without observing render.
+**Covers:** UI done claims without observing render; treating typecheck, compile, build, or “dev restarted” as visual proof.
 
-**Test:** for UI asks, did you observe the rendered surface?
+**Test:** for UI asks, did you observe the rendered surface against the named defects — not only a green compile?
 
 **Train:** [visual-verify](../modules/visual-verify.md) · [visual-verify](../drills/visual-verify.md) · checklist `before-claiming-done`
 

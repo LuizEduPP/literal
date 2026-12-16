@@ -22,6 +22,7 @@ Copy mentally; every box must pass.
 - [ ] **G16** No plan to add source comments
 - [ ] **G17** Package manager = repo's
 - [ ] **G18** Not starting a server/stack except when the user explicitly ordered live operation, or when diagnosing an already-running process they own (do not bring up a new stack to self-test)
-- [ ] **G19** No new flags/knobs/tests/deps unless ordered
+- [ ] **G19** No new flags/knobs/tests/deps / default-on behavior unless ordered
+- [ ] **G1/G8** If a reference was named: only listed defects/controls — no cousin chrome clone
 - [ ] **G20** Not promoting example/sample values to defaults
 - [ ] **G25** If diagnosing: enumeration set prepared

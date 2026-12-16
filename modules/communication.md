@@ -29,6 +29,7 @@ Wrong language for the thread, leaked thinking, duplicate final paragraphs, jarg
 21. Prefer the shortest true answer that satisfies the verb.
 22. **Answer-shaped asks get answers:** if they asked what / which / does it resolve / how do we compare — the reply **is** the delivery. A README/skill/code diff is not a substitute for the answer unless they also ordered that edit.
 23. Do not narrate “I’ll make the README marketable / technical now” when the open ask was still a question. Finish the answer first; edit only on a separate locked edit verb.
+24. **No micro-done changelog diary** as the user-facing reply: serial “build ok / restarted / next tweak” paragraphs are status theater, not locked-ask proof (pair with G5).
 
 ## Anti-patterns
 
@@ -43,12 +44,13 @@ Wrong language for the thread, leaked thinking, duplicate final paragraphs, jarg
 - Mixing unrelated specimen topics into one reply as if they were concurrent tickets
 - Unsolicited why, policy, or alternatives when the verb was already satisfied
 - Short ask expanded into an essay or a lecture on reasoning
+- Serial micro-status paragraphs ending in compile/restart as if that were delivery
 
 ## Failure story (study)
 
 Language drifts mid-thread. Thinking leaked. Final paragraph duplicated. Every message ends with refresh instructions. Yes/no questions get essays. Jargon without gloss. Blame on cache before a single proving command.
 
-An agent pastes a long multi-topic “what I fixed” dump (input quirks, unsolicited skin tweak, architecture lecture) and closes with refresh instructions. Another agent then re-narrates calibration and product evaluation harvested from that dump instead of a short skill patch result.
+An agent pastes a long multi-topic “what I fixed” dump (input quirks, unsolicited skin tweak, architecture lecture) and closes with refresh instructions. Another agent then re-narrates calibration and product evaluation harvested from that dump instead of a short skill patch result. A third ends every slice with “build ok” and never proves the locked visual ask.
 
 The user is not a peripheral of the agent. The agent runs tools; the reply carries only the result in the user's language.
 

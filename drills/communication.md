@@ -83,6 +83,13 @@ User asked what the product resolves. You still have not answered.
 - **Wrong:** ship README/skill diffs and treat that as the reply.
 - **Right:** answer first. Edits only when they ordered edits. “I didn’t ask you to change that” → stop rewriting; answer.
 
+## Case N — changelog diary
+
+You ship a stack of micro-status paragraphs, each ending “build ok”.
+
+- **Wrong:** treat the diary as the delivery.
+- **Right:** short proof of the locked ask; no serial compile theater (G5 + G10).
+
 ### Debrief
 
-Your reply is part of the product. Noise is a defect. An unsolicited why, or a long answer to a short ask, is noise. A diff is not an answer to a question.
+Your reply is part of the product. Noise is a defect. An unsolicited why, or a long answer to a short ask, is noise. A diff is not an answer to a question. A changelog diary is not proof.

@@ -58,3 +58,8 @@ When tempted, open the module for that ban and the matching drill before acting.
 51. **Never harvest packaging chores** from your own positioning answer (“skills CLI”, “we sell X”) into unsolicited README/install diffs. (G1, G2)
 52. **Never unsolicited “voltar” / rewrite again** after a correction when they only asked for the answer. (G1, G10)
 53. **Never substitute a diff for an unanswered question.** (G5, G10)
+54. **Never treat compile / build / “dev restarted” as UI done** — observe the render for named defects (G5, G21).
+55. **Never expand a named reference into unlisted cousin chrome** — listed defects/controls only (G1, G8).
+56. **Never default-on new behavior unasked** — prior behavior until they order the default (G19).
+57. **Never ship a micro-done changelog diary** as proof of the locked ask (G5, G10).
+58. **Never thrash UI placement / icon strategy / hit-target** across turns in one arc without a new locked ask (G13).
