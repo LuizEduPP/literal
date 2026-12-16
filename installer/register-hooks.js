@@ -88,7 +88,11 @@ function registerCursor({ skillDir, nodeBin, hooksJson, plan }) {
     hooks[event] = entries;
   };
   put("sessionStart", "session-start");
+  put("beforeSubmitPrompt", "before-submit-prompt");
+  put("preCompact", "pre-compact");
   put("beforeShellExecution", "before-shell", { matcher: "git" });
+  put("preToolUse", "pre-tool-use", { matcher: "Shell" });
+  put("afterAgentResponse", "after-agent-response");
   put("stop", "stop");
   if (plan) {
     console.log(`plan cursor hooks -> ${file}`);
@@ -105,6 +109,7 @@ function registerClaude({ skillDir, nodeBin, settings, plan }) {
   data.hooks = hooks;
   putClaudeEvent(hooks, "SessionStart", hookCmd(nodeBin, skillDir, "claude", "session-start"));
   putClaudeEvent(hooks, "UserPromptSubmit", hookCmd(nodeBin, skillDir, "claude", "prompt-submit"));
+  putClaudeEvent(hooks, "PreCompact", hookCmd(nodeBin, skillDir, "claude", "pre-compact"));
   putClaudeEvent(hooks, "Stop", hookCmd(nodeBin, skillDir, "claude", "stop"));
   putClaudeEvent(hooks, "PreToolUse", hookCmd(nodeBin, skillDir, "claude", "pre-bash"), "Bash");
   if (plan) {
@@ -122,6 +127,7 @@ function registerCodex({ skillDir, nodeBin, hooksJson, plan }) {
   data.hooks = hooks;
   putClaudeEvent(hooks, "SessionStart", hookCmd(nodeBin, skillDir, "codex", "session-start"));
   putClaudeEvent(hooks, "UserPromptSubmit", hookCmd(nodeBin, skillDir, "codex", "prompt-submit"));
+  putClaudeEvent(hooks, "PreCompact", hookCmd(nodeBin, skillDir, "codex", "pre-compact"));
   putClaudeEvent(hooks, "Stop", hookCmd(nodeBin, skillDir, "codex", "stop"));
   putClaudeEvent(hooks, "PreToolUse", hookCmd(nodeBin, skillDir, "codex", "pre-bash"), "Bash");
   if (plan) {
@@ -137,9 +143,7 @@ function registerGemini({ skillDir, nodeBin, settings, plan }) {
   const data = fs.existsSync(file) ? loadsLenient(fs.readFileSync(file, "utf8")) : {};
   const hooks = data.hooks && typeof data.hooks === "object" ? data.hooks : {};
   data.hooks = hooks;
-  // Gemini uses BeforeTool / SessionStart naming in settings.
   putClaudeEvent(hooks, "SessionStart", hookCmd(nodeBin, skillDir, "gemini", "session-start"));
-  // Broad matcher — Gemini tool names vary by version; tighten later if the host rejects ".*".
   putClaudeEvent(hooks, "BeforeTool", hookCmd(nodeBin, skillDir, "gemini", "before-tool"), ".*");
   putClaudeEvent(hooks, "AfterAgent", hookCmd(nodeBin, skillDir, "gemini", "after-agent"));
   if (plan) {
@@ -187,7 +191,6 @@ function registerWindsurf({ skillDir, nodeBin, hooksJson, plan }) {
     kept.push({ command: hookCmd(nodeBin, skillDir, "windsurf", eventName), show_output: false });
     hooks[event] = kept;
   };
-  // Cascade has no SessionStart; map prompt/response + shell/write.
   put("pre_user_prompt", "pre-user-prompt");
   put("post_cascade_response", "post-cascade-response");
   put("pre_run_command", "pre-run-command");
@@ -206,7 +209,6 @@ function writeExecWrapper(file, body) {
 }
 
 function registerCline({ skillDir, nodeBin, hooksDir, plan }) {
-  // Global user hooks + common project path (Cline docs use .clinerules/hooks in-repo).
   const dirs = hooksDir
     ? [hooksDir]
     : [home("Documents", "Cline", "Hooks"), home(".clinerules", "hooks")];

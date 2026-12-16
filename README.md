@@ -27,7 +27,7 @@ Taste packs fix visual. Ship packs fix PRs. Token packs shrink answers. **litera
 
 | Without literal | With literal |
 | --- | --- |
-| Soft-refuse / “better idea” | Executes the ask (G15) |
+| Soft-refuse / “better idea” | Executes the engineering ask (G15) |
 | Scope creeps “while we’re here” | Only what you named (G1–G2) |
 | Invents a file or API | Evidence — or says unknown (G4, G7) |
 | “Done” while it’s still broken | Proof on disk / UI first (G5, G21) |
@@ -55,7 +55,7 @@ Gates, not suggestions. Skip one → the turn failed. Full text: [hub/gates.md](
 | G12 | Stale cache excuse | [stale-state](modules/stale-state.md) |
 | G13 | Reintroduced a ban / thrash | [bugs-and-regression](modules/bugs-and-regression.md) |
 | G14 | Docs / versions / naming lie | [docs-versions-naming](modules/docs-versions-naming.md) |
-| G15 | Soft-refuse / “as an AI” | [over-refusal](modules/over-refusal.md) |
+| G15 | Soft-refuse on engineering ask (host/law still bind) | [over-refusal](modules/over-refusal.md) |
 | G16 | Comments in source | [code-hygiene](modules/code-hygiene.md) |
 | G17 | Wrong package manager | [code-hygiene](modules/code-hygiene.md) |
 | G18 | Started stack unasked | [code-hygiene](modules/code-hygiene.md) |
@@ -67,13 +67,14 @@ Gates, not suggestions. Skip one → the turn failed. Full text: [hub/gates.md](
 | G24 | Redo existing artifact | [idempotency](modules/idempotency.md) |
 | G25 | Shallow investigation | [investigation](modules/investigation.md) |
 
-**Mandatory loop (every substantive turn)** — same 7 steps as [SKILL.md](SKILL.md):
+**Mandatory loop (every substantive turn)** — same as [SKILL.md](SKILL.md):
 
+0. Standing rules (if a store is configured) → calibrate → verify after
 1. Literal request (Asked / Not asked)
 2. Closed scope + right target
 3. Sense (anti-inversion)
-4. Evidence
-5. Execute (never refuse — G15)
+4. Evidence (proactive tools)
+5. Execute locked engineering ask (G15; host/law still bind)
 6. Proof before done
 7. Diff + completeness
 
@@ -89,22 +90,22 @@ Gates, not suggestions. Skip one → the turn failed. Full text: [hub/gates.md](
 
 Where the host allows hooks, install **registers them** — not a separate mode. Runtime is **Node.js ≥18** (absolute `node` path pinned in host settings). Without Node: skill installs; hooks fail open.
 
-**Hooks are not G1–G25.** They enforce a thin slice (gate-card inject, false-done stop, unasked git write). Full gate coverage is the skill text + modules. See [hooks/README.md](hooks/README.md).
+**Hooks are not G1–G25.** They enforce a thin slice (gate-card inject, false-done, git hold). Full gate coverage is the skill text + modules. See [hooks/README.md](hooks/README.md).
 
 | Enforce | How | Gates touched |
 | --- | --- | --- |
-| Gate card | Reinject operating loop on session / prompt | Reminder of G1–G5, G7–G9, G11, G13, G15, G19, G21 — not a substitute for the hub |
-| Stop gate | Hold / follow-up on false-done | G5, G21 |
+| Gate card | Reinject operating loop on session / prompt / compact | Standing rules + G1–G5, G7–G9, G11, G13, G15, G19, G21 |
+| Stop / after-response | Hold / follow-up on false-done | G5, G21 |
 | Git write hold | Cursor: `ask` on `--no-verify`/force; plain commit/push allowed (skill G11 still binds). Other hosts: deny unasked writes | G11 |
 
 | Host | Registration | Events registered |
 | --- | --- | --- |
-| Cursor | `~/.cursor/hooks.json` | sessionStart, beforeShellExecution, stop |
-| Claude Code | `~/.claude/settings.json` + skill frontmatter | SessionStart, UserPromptSubmit, Stop, PreToolUse (Bash) |
-| Codex | `~/.codex/hooks.json` | SessionStart, UserPromptSubmit, Stop, PreToolUse |
+| Cursor | `~/.cursor/hooks.json` | sessionStart, beforeSubmitPrompt, preCompact, beforeShellExecution, preToolUse (Shell), afterAgentResponse, stop |
+| Claude Code | `~/.claude/settings.json` + skill frontmatter | SessionStart, UserPromptSubmit, PreCompact, Stop, PreToolUse (Bash) |
+| Codex | `~/.codex/hooks.json` | SessionStart, UserPromptSubmit, PreCompact, Stop, PreToolUse |
 | Gemini CLI | `~/.gemini/settings.json` | SessionStart, BeforeTool (`.*`), AfterAgent |
 | GitHub Copilot | `~/.copilot/hooks/literal.json` | sessionStart, preToolUse, agentStop (payload shape best-effort) |
-| Windsurf | `~/.codeium/windsurf/hooks.json` | `pre_user_prompt`, `post_cascade_response`, `pre_run_command`, `pre_write_code` (no SessionStart in Cascade) |
+| Windsurf | `~/.codeium/windsurf/hooks.json` | `pre_user_prompt`, `post_cascade_response`, `pre_run_command`, `pre_write_code` |
 | Cline | `~/Documents/Cline/Hooks/` and `~/.clinerules/hooks/` (+ `.ps1`); project → `.clinerules/hooks/` | TaskStart, PreToolUse, Stop |
 | Kiro | `~/.kiro/hooks/literal.json` | SessionStart, PreToolUse, Stop (JSON schema best-effort) |
 | Factory Droid | `~/.factory/hooks.json` | SessionStart, Stop, PreToolUse |
@@ -139,7 +140,8 @@ cd literal; .\install.ps1
 | **global** (default) | `./install.sh` · `.\install.ps1` | Skills → Cursor + Claude + `~/.agents/skills`. **Hooks only for Cursor + Claude** (`agents` has no hook host) |
 | **agents** | `./install.sh agents` | `~/.agents/skills` only (skill files; no hooks) |
 | **choose** | `./install.sh choose cursor,codex,gemini` | Named skill hosts + hooks where that host is in the hook list |
-| **all** | `./install.sh all` | Every known skill host + discover + **all** hook hosts |
+| **all** | `./install.sh all` | Every known skill host + **all** hook hosts (no `$HOME` scan) |
+| **all --discover** | `./install.sh all --discover` | Same as `all`, plus opt-in walk of `$HOME` for extra `*/skills` |
 | **plan** | `./install.sh plan [mode…]` | Print targets; write nothing |
 
 ```bash

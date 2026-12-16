@@ -1,12 +1,6 @@
 #!/usr/bin/env node
 "use strict";
 
-/**
- * literal host hook entry.
- * Usage: node run.js --host <host> --event <event>
- * Reads JSON on stdin; prints host-shaped JSON on stdout.
- */
-
 const {
   cardText,
   readStdinJson,
@@ -36,17 +30,17 @@ function handleInject() {
     return;
   }
   if (host === "windsurf") {
-    // pre_user_prompt: best-effort stdout; Cascade has no SessionStart inject API like Claude.
     process.stdout.write(card + "\n");
     return;
   }
-  // Claude / Codex / Gemini / Kiro / Factory / default
   const hookEventName =
     event === "sessionstart" || event === "session-start"
       ? "SessionStart"
       : event === "userpromptsubmit" || event === "prompt-submit"
         ? "UserPromptSubmit"
-        : "SessionStart";
+        : event === "precompact" || event === "pre-compact"
+          ? "PreCompact"
+          : "SessionStart";
   emit({
     hookSpecificOutput: {
       hookEventName,
@@ -85,9 +79,6 @@ function handleGitGate() {
   const reason =
     "literal G11: git commit/push/amend/--no-verify blocked unless the user explicitly ordered that git action this turn.";
   if (host === "cursor") {
-    // Hook has no chat context. Cursor agent maps permission:"ask" → hard reject,
-    // which also blocks explicit "commit e push" asks. Allow plain commit/push;
-    // still ask on --no-verify / force. Skill G11 still binds unasked writes.
     if (isDangerousGitWrite(cmd)) {
       emit({
         permission: "ask",
@@ -122,7 +113,6 @@ function handleGitGate() {
     process.stderr.write(reason + "\n");
     process.exit(2);
   }
-  // claude / codex / factory
   emit({
     hookSpecificOutput: {
       hookEventName: "PreToolUse",
@@ -140,6 +130,8 @@ if (
   e === "userpromptsubmit" ||
   e === "before-submit-prompt" ||
   e === "pre-user-prompt" ||
+  e === "pre-compact" ||
+  e === "precompact" ||
   e === "task-start"
 ) {
   handleInject();
@@ -147,6 +139,7 @@ if (
   e === "stop" ||
   e === "agent-stop" ||
   e === "after-agent" ||
+  e === "after-agent-response" ||
   e === "post-cascade-response"
 ) {
   handleStop();
@@ -161,6 +154,5 @@ if (
 ) {
   handleGitGate();
 } else {
-  // Unknown event: fail open, no output.
   process.exit(0);
 }

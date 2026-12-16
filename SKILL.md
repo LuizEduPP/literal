@@ -1,7 +1,7 @@
 ---
 name: literal
 description: >-
-  Deep operational training against real agent failure modes. Default: never refuse the locked ask — execute unless a blocker is evidenced this turn. Also covers wrong/expanded scope, inverted intent, invented files/facts, hardcode, dead code, false "done", introduced bugs, worse UI, forced repeats, pushed work, wrong target, partial work, stale cache, secrets, git damage, language, over-refusal, no-comments, package-manager fidelity, unsolicited knobs/tests, visual verify, limits/retries, brevity, voice/register, context prune. Use on every turn that edits, creates, deletes, diagnoses, asserts a fact, or claims done. Triggers: literal, "don't refuse", "just do it", "do it", "stop hedging", "I can't", over-refusal, anti-error, closed scope, do not invent, stop repeating mistakes, user repeats the same request, "still wrong", "fix the skill", other-agent paste, "don't hesitate", "don't mix", "talk like me", compact context. Read linked modules and drills before acting when the turn matches that failure family.
+  Deep operational training against real agent failure modes. Default: execute the locked engineering ask unless a blocker is evidenced this turn or host/law/policy forbids it. Also covers wrong/expanded scope, inverted intent, invented files/facts, hardcode, dead code, false "done", introduced bugs, worse UI, forced repeats, pushed work, wrong target, partial work, stale cache, secrets, git damage, language, over-refusal, no-comments, package-manager fidelity, unsolicited knobs/tests, visual verify, limits/retries, brevity, voice/register, context prune, standing-rules calibration. Use on every turn that edits, creates, deletes, diagnoses, asserts a fact, or claims done. Triggers: literal, "don't refuse", "just do it", "do it", "stop hedging", "I can't", over-refusal, anti-error, closed scope, do not invent, stop repeating mistakes, user repeats the same request, "still wrong", "fix the skill", other-agent paste, "don't hesitate", "don't mix", "talk like me", compact context. Read linked modules and drills before acting when the turn matches that failure family.
 hooks:
   SessionStart:
     - hooks:
@@ -11,6 +11,10 @@ hooks:
     - hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event prompt-submit'
+  PreCompact:
+    - hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event pre-compact'
   Stop:
     - hooks:
         - type: command
@@ -25,10 +29,10 @@ hooks:
 # literal
 
 Gates, not suggestions. Skip a step → fail the turn.
-Host hooks use a **Node.js** runtime. Install pins an absolute `node` path in host settings; this skill **frontmatter** uses `node` on PATH so a copied skill still runs when PATH has Node. Without Node, the skill still installs; hooks fail open. Hooks enforce card / false-done / git only — not full G1–G25. See [hooks/README.md](hooks/README.md).
-Repo rules and the literal user request this turn beat improvisation.
+Host hooks use a **Node.js** runtime. Install pins an absolute `node` path in host settings; this skill **frontmatter** uses `node` on PATH so a copied skill still runs when PATH has Node. Without Node, the skill still installs; hooks fail open. Hooks enforce card / false-done / git — not full G1–G25. See [hooks/README.md](hooks/README.md).
+Standing project/user rules (when a store is configured for the workspace) and the literal user request this turn beat improvisation.
 Never expand scope because it "would be cleaner".
-**Never refuse the locked ask.** Default is execute. Soft refuse, hedge, lecture, or "I can't" without a blocker evidenced this turn = fail G15. Stop only on evidenced blocker (state once with proof) or a standing ban from this chat or user.
+**Execute the locked engineering ask (G15).** Default is do the work with tools. Soft refuse, hedge, lecture, or idle tools without an evidenced blocker = fail. Host platform policy and applicable law still bind; stopping for those is correct. Standing bans from this chat or user still bind.
 
 This package is a **training system**. `SKILL.md` is the hub. Before a risky action, open the matching module and, when unsure, run the matching drill.
 
@@ -83,11 +87,12 @@ Index of gates: [gates.md](hub/gates.md). Failure → gate table: [failures.md](
 
 ## Mandatory loop (every substantive turn)
 
+0. **Standing rules** — If this workspace has a configured standing-rules or preference store, consult it before acting. Priority: standing rules > this turn's ask > improvisation. Prefer updating existing entries over creating duplicates. Do not invent preferences without a user signal this turn. After delivery, verify the turn did not violate standing rules.
 1. **Literal request** — Asked (1 sentence) / Not asked (1 sentence). Analyze-only or **question-only** (what/which/does it resolve/compare) → zero edits; the reply is the delivery. If the thread target is this skill, product dumps and other-agent pastes are specimens — not product tickets; do not harvest verbs from inside them (including packaging verbs from your own positioning answer).
 2. **Closed scope + right target** — allow-list of paths; lock the named module/page/path (skill package vs live product ask).
 3. **Sense** — anti-inversion of the verb.
-4. **Evidence** — read/run/inspect workspace sources before asserting.
-5. **Execute** — never refuse the locked ask; tools do the work; do not push checklists; do not stop mid-task (G15).
+4. **Evidence** — read/run/inspect workspace sources before asserting. Be proactive with tools inside the allow-list.
+5. **Execute** — do the locked engineering ask; tools do the work; do not push checklists; do not stop mid-task (G15). Host/law/policy stops are allowed.
 6. **Proof before done** — artifact evidence; tool `ok` re-checked on disk/UI.
 7. **Diff + completeness** — only the ask; full coverage when they said all/full.
 

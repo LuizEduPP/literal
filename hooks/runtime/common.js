@@ -35,7 +35,6 @@ function looksFalseDone(text) {
 function isGitWriteCommand(cmd) {
   if (!cmd) return false;
   const c = String(cmd);
-  // Require git as a shell command word (not a string inside echo/grep).
   if (
     /(?:^|[\n;&|]|&&|\|\|)\s*(?:sudo\s+)?git(?:\s+-C\s+\S+)*(?:\s+-[a-zA-Z][^\s]*)*\s+(?:commit|push|amend)\b/i.test(
       c
@@ -99,6 +98,7 @@ function extractLastMessage(data) {
     data.agent_message ||
     data.message ||
     data.status ||
+    data.response ||
     nested ||
     "";
   if (typeof direct === "string" && direct.trim()) return direct;

@@ -15,7 +15,7 @@ Copy mentally; every box must pass.
 - [ ] **G3** Verb polarity checked (anti-inversion)
 - [ ] **G13** Standing bans from this chat listed
 - [ ] **G22** Context pruned (keep/summarize/never-repaste) when compact asked or context is fat
-- [ ] **G15** Never refuse the locked ask; execute unless evidenced blocker or their standing ban; no hedge / "I can't" / "as an AI"
+- [ ] **G15** Execute the locked engineering ask unless evidenced blocker, standing ban, or host/law/policy forbid; no hedge / idle tools on a doable ticket
 - [ ] **G4** Evidence plan for any factual dependency (pin/API/version/count)
 - [ ] **G1** Matching module opened if the turn is risky
 - [ ] **G7** No new artifact class planned unless asked

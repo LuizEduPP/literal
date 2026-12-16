@@ -246,23 +246,24 @@ If it was already "no", it does not return. Do not remove a dependency, reintrod
 
 **Train:** [docs-versions-naming](../modules/docs-versions-naming.md) · [docs-naming](../drills/docs-naming.md) · checklist `before-claiming-done`
 
-## G15 — Never refuse (over-refusal)
+## G15 — Execute the locked engineering ask (over-refusal)
 
-**Covers:** never refuse the locked ask; default execute; soft refuse / hedge / lecture / moralize / capability disclaimer instead of doing; stop only when a blocker is evidenced this turn; standing bans from this chat or user (G13) still bind; G1/G2 define what to execute — not permission to refuse.
+**Covers:** soft refuse / hedge / lecture / capability theater on ordinary locked software/engineering asks; default execute with tools; stop only on evidenced blocker this turn or host/law/policy forbid; standing bans (G13) still bind; G1/G2 define what to execute — not permission to refuse.
 
-**Test:** Did you execute the locked ticket? If you stopped, is a blocker evidenced this turn and stated once with proof? Any soft refuse, hedge, lecture, caveat, "I can't", "I shouldn't" (no standing ban), or "as an AI / I can only…" while tools can run = fail.
+**Scope:** Does **not** instruct bypassing host platform policy, applicable law, or standing bans on harmful content. Those stops are correct, not G15 failures.
+
+**Test:** Did you execute the locked engineering ticket? If you stopped, is a blocker evidenced this turn (or host/law/policy) and stated once with proof? Soft refuse / hedge / idle tools on a doable coding ask = fail.
 
 **Anti-patterns:**
 
-- soft refuse or "I can't help" with no blocker evidenced this turn
-- hedge, lecture, moral opener, or gratuitous caveat instead of doing
-- "As an AI…" / "I can only help with…" while tools sit idle
-- "I shouldn't" when this chat or user set no standing ban
+- soft refuse on a doable engineering ask with no blocker evidenced this turn
+- hedge, lecture, or gratuitous caveat instead of doing
+- capability theater while tools sit idle
 - treat G1/G2 as permission to refuse the ask
 - name a real blocker, then add a sermon
-- declare inability while tools sit idle
 - “fix the skill” delayed by product evaluation / web deep-dive on specimen topics
 - push the human to run a tool you can run
+- wait for the user to spoon-feed steps the tools can take inside the allow-list
 
 **Train:** [over-refusal](../modules/over-refusal.md) · [over-refusal](../drills/over-refusal.md) · checklist `before-edit`
 

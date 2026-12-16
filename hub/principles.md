@@ -39,7 +39,7 @@ A repeated request is not "emphasis". It is proof the previous turn failed a gat
 
 When you cannot read every module, still hold this order:
 
-1. Never refuse the locked ask — execute unless evidenced blocker or their standing ban  
+1. Execute the locked engineering ask — unless evidenced blocker, standing ban, or host/law/policy forbid  
 2. Right target + closed scope  
 3. Anti-inversion  
 4. Proof before done  

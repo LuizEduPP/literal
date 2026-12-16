@@ -1,11 +1,6 @@
 #!/usr/bin/env node
 "use strict";
 
-/**
- * literal installer — skills + host hooks (Node canonical runtime).
- * Fail-open on hooks when Node cannot be resolved for registration pin.
- */
-
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -34,6 +29,7 @@ function usage() {
   node installer/install.js agents
   node installer/install.js choose cursor,gemini
   node installer/install.js all
+  node installer/install.js all --discover
   node installer/install.js plan [mode…]
   node installer/install.js project [mode…]
 
@@ -44,10 +40,11 @@ Modes:
   global  — skills: cursor + claude + agents; hooks: cursor + claude only (agents = skill files, no hook host)
   agents  — ~/.agents/skills only (no hooks)
   choose  — named skill hosts; hooks only if that name is a hook host
-  all     — every known skill host + discover + all hook hosts
+  all     — every known skill host + all hook hosts (no home scan)
+  all --discover — also walk $HOME for extra */skills dirs (opt-in)
 
 Hook hosts: ${Object.keys(HOOK_HOSTS).join(", ")}
-Hooks enforce gate-card / false-done stop / git write hold — not full G1–G25.
+Hooks enforce gate-card / false-done / git hold — not full G1–G25.
 `);
 }
 
@@ -126,7 +123,6 @@ function projectSkillRoots(host) {
 
 function resolveNodeBin() {
   if (process.env.LITERAL_HOOK_NODE) return process.env.LITERAL_HOOK_NODE;
-  // Prefer this process's execPath (absolute) so Dock/Start Menu agents find it.
   if (process.execPath && /node(\.exe)?$/i.test(process.execPath)) {
     return process.execPath;
   }
@@ -143,9 +139,6 @@ function resolveNodeBin() {
 }
 
 function copySkill(dest) {
-  fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.rmSync(dest, { recursive: true, force: true });
-  fs.mkdirSync(dest, { recursive: true });
   const exclude = new Set([
     ".git",
     "node_modules",
@@ -158,27 +151,58 @@ function copySkill(dest) {
     ".gitignore",
     "cover.png",
   ]);
-  const walk = (src, out) => {
+  const wanted = new Set();
+  const collect = (src, rel) => {
+    for (const ent of fs.readdirSync(src, { withFileTypes: true })) {
+      if (exclude.has(ent.name)) continue;
+      const from = path.join(src, ent.name);
+      const key = rel ? `${rel}/${ent.name}` : ent.name;
+      if (ent.isDirectory()) collect(from, key);
+      else if (ent.isFile()) wanted.add(key.replace(/\\/g, "/"));
+    }
+  };
+  collect(ROOT, "");
+  fs.mkdirSync(dest, { recursive: true });
+  const writeTree = (src, out, rel) => {
     for (const ent of fs.readdirSync(src, { withFileTypes: true })) {
       if (exclude.has(ent.name)) continue;
       const from = path.join(src, ent.name);
       const to = path.join(out, ent.name);
+      const key = rel ? `${rel}/${ent.name}` : ent.name;
       if (ent.isDirectory()) {
         fs.mkdirSync(to, { recursive: true });
-        walk(from, to);
+        writeTree(from, to, key);
       } else if (ent.isFile()) {
+        fs.mkdirSync(path.dirname(to), { recursive: true });
         fs.copyFileSync(from, to);
         if (ent.name.endsWith(".js") || ent.name.endsWith(".sh") || ent.name.endsWith(".ps1")) {
           try {
             fs.chmodSync(to, 0o755);
-          } catch {
-            /* ignore on Windows */
-          }
+          } catch {}
         }
       }
     }
   };
-  walk(ROOT, dest);
+  writeTree(ROOT, dest, "");
+  const prune = (dir, rel) => {
+    if (!fs.existsSync(dir)) return;
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      const key = rel ? `${rel}/${ent.name}` : ent.name;
+      const norm = key.replace(/\\/g, "/");
+      if (ent.isDirectory()) {
+        prune(full, norm);
+        try {
+          if (!fs.readdirSync(full).length) fs.rmdirSync(full);
+        } catch {}
+      } else if (ent.isFile() && !wanted.has(norm)) {
+        try {
+          fs.unlinkSync(full);
+        } catch {}
+      }
+    }
+  };
+  prune(dest, "");
   console.log(`installed -> ${dest}`);
 }
 
@@ -221,19 +245,28 @@ function parseArgs(argv) {
   }
   let plan = false;
   let scope = "home";
-  if (args[0] === "plan") {
+  let discoverOptIn = false;
+  const filtered = [];
+  for (const a of args) {
+    if (a === "--discover") {
+      discoverOptIn = true;
+      continue;
+    }
+    filtered.push(a);
+  }
+  if (filtered[0] === "plan") {
     plan = true;
-    args.shift();
+    filtered.shift();
   }
-  if (args[0] === "project") {
+  if (filtered[0] === "project") {
     scope = "project";
-    args.shift();
+    filtered.shift();
   }
-  let mode = args[0] || "global";
+  let mode = filtered[0] || "global";
   let choiceList = "";
   if (mode === "todo") mode = "all";
   if (mode === "agent") mode = "agents";
-  if (mode === "choose" && args[1]) choiceList = args.slice(1).join(",");
+  if (mode === "choose" && filtered[1]) choiceList = filtered.slice(1).join(",");
   if (!["global", "agents", "choose", "all"].includes(mode)) {
     if (hostToGlobalRoots(mode)) {
       choiceList = mode;
@@ -242,14 +275,14 @@ function parseArgs(argv) {
       die(`unknown mode '${mode}' (global|agents|choose|all|todo)`);
     }
   }
-  return { plan, scope, mode, choiceList };
+  return { plan, scope, mode, choiceList, discoverOptIn };
 }
 
 function main() {
   if (!fs.existsSync(path.join(ROOT, "SKILL.md"))) {
     die("SKILL.md not found next to installer");
   }
-  const { plan, scope, mode, choiceList } = parseArgs(process.argv.slice(2));
+  const { plan, scope, mode, choiceList, discoverOptIn } = parseArgs(process.argv.slice(2));
 
   let hosts = [];
   let discover = false;
@@ -257,15 +290,12 @@ function main() {
   else if (mode === "agents") hosts = ["agents"];
   else if (mode === "all") {
     hosts = [...KNOWN_HOSTS];
-    discover = true;
+    discover = discoverOptIn;
   } else if (mode === "choose") {
     if (!choiceList.trim()) die("choose needs an explicit list: choose cursor,gemini");
     hosts = choiceList.split(",").map((s) => s.trim()).filter(Boolean);
+    discover = discoverOptIn;
   }
-
-  // Always include hook-capable companions when those hosts are selected via skill ids.
-  // copilot/windsurf/factory may not have skill folders on every machine; still register hooks
-  // when explicitly chosen or when mode is all / when global (cursor+claude already).
 
   const roots = [];
   const seen = new Set();
@@ -325,7 +355,6 @@ function main() {
       copySkill(dest);
       installed += 1;
     }
-    // Map root → host for hook registration skill path.
     for (const host of Object.keys(HOOK_HOSTS)) {
       const gr = hostToGlobalRoots(host) || [];
       const pr = projectSkillRoots(host) || [];
@@ -333,12 +362,10 @@ function main() {
     }
   }
 
-  // Register hooks for every requested host that supports them.
   const hookTargets = new Set();
   for (const h of hosts) {
     if (HOOK_HOSTS[h]) hookTargets.add(h);
   }
-  // global installs cursor+claude → hooks; also register when all.
   if (mode === "global") {
     hookTargets.add("cursor");
     hookTargets.add("claude");
@@ -357,7 +384,6 @@ function main() {
     if (!nodeBin) continue;
     let skillDir = skillByHost[host];
     if (!skillDir) {
-      // Install skill into a sensible folder if missing, then hook.
       const gr = hostToGlobalRoots(host);
       if (gr && gr[0] && !plan) {
         const dest = path.join(gr[0], NAME);
