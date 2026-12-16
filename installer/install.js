@@ -40,7 +40,14 @@ function usage() {
 When a target host supports hooks, install registers them (not optional).
 Canonical hook runtime: Node.js (>=18). Without Node: skills still install; hooks skipped with a warning.
 
+Modes:
+  global  — skills: cursor + claude + agents; hooks: cursor + claude only (agents = skill files, no hook host)
+  agents  — ~/.agents/skills only (no hooks)
+  choose  — named skill hosts; hooks only if that name is a hook host
+  all     — every known skill host + discover + all hook hosts
+
 Hook hosts: ${Object.keys(HOOK_HOSTS).join(", ")}
+Hooks enforce gate-card / false-done stop / git write hold — not full G1–G25.
 `);
 }
 
@@ -401,7 +408,7 @@ function main() {
     );
   } else {
     console.log(
-      `\nliteral installed (${label}): ${installed} location(s), ${skipped} skipped, hooks registered on ${hooksDone} host(s)${nodeBin ? "" : " (hooks skipped: no Node)"}.\n\nReload your coding agent, then invoke:\n  /literal\n  or ask: "use literal" / "don't refuse" / "still wrong"\n`
+      `\nliteral installed (${label}): ${installed} location(s), ${skipped} skipped, hooks registered on ${hooksDone} host(s)${nodeBin ? "" : " (hooks skipped: no Node)"}.\n\nReload your coding agent, then invoke:\n  /literal\n  or ask: don't refuse / still wrong / do not invent / talk like me / compact context\n`
     );
   }
 }

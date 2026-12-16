@@ -60,6 +60,13 @@ Reply is a serial diary of micro-fixes, each ending “ok”.
 - **Wrong:** the diary as delivery.
 - **Right:** one proof that the locked ask’s end state holds; no changelog theater.
 
+## Case I
+
+You say “Python removed / runtime is Node only.”
+
+- **Wrong:** trust the edit plan; leave old `.py` entrypoints in the package or installed copies.
+- **Right:** `find`/`grep` for the banned runtime this turn; zero hits in package and install trees; only then claim removed.
+
 ### Debrief
 
-Announcement is not state change. Proof is state change you can show. Compile green is not the screen.
+Announcement is not state change. Proof is state change you can show. Compile green is not the screen. “Removed” with leftovers on disk is a lie.

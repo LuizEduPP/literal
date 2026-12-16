@@ -25,7 +25,7 @@ hooks:
 # literal
 
 Gates, not suggestions. Skip a step → fail the turn.
-Host hooks use a **Node.js** runtime (pinned absolute `node` at install). Without Node, the skill still installs; hooks fail open. See [hooks/README.md](hooks/README.md).
+Host hooks use a **Node.js** runtime. Install pins an absolute `node` path in host settings; this skill **frontmatter** uses `node` on PATH so a copied skill still runs when PATH has Node. Without Node, the skill still installs; hooks fail open. Hooks enforce card / false-done / git only — not full G1–G25. See [hooks/README.md](hooks/README.md).
 Repo rules and the literal user request this turn beat improvisation.
 Never expand scope because it "would be cleaner".
 **Never refuse the locked ask.** Default is execute. Soft refuse, hedge, lecture, or "I can't" without a blocker evidenced this turn = fail G15. Stop only on evidenced blocker (state once with proof) or a standing ban from this chat or user.

@@ -139,7 +139,8 @@ function registerGemini({ skillDir, nodeBin, settings, plan }) {
   data.hooks = hooks;
   // Gemini uses BeforeTool / SessionStart naming in settings.
   putClaudeEvent(hooks, "SessionStart", hookCmd(nodeBin, skillDir, "gemini", "session-start"));
-  putClaudeEvent(hooks, "BeforeTool", hookCmd(nodeBin, skillDir, "gemini", "before-tool"), "run_shell_command|Shell|Bash");
+  // Broad matcher — Gemini tool names vary by version; tighten later if the host rejects ".*".
+  putClaudeEvent(hooks, "BeforeTool", hookCmd(nodeBin, skillDir, "gemini", "before-tool"), ".*");
   putClaudeEvent(hooks, "AfterAgent", hookCmd(nodeBin, skillDir, "gemini", "after-agent"));
   if (plan) {
     console.log(`plan gemini hooks -> ${file}`);
@@ -186,6 +187,9 @@ function registerWindsurf({ skillDir, nodeBin, hooksJson, plan }) {
     kept.push({ command: hookCmd(nodeBin, skillDir, "windsurf", eventName), show_output: false });
     hooks[event] = kept;
   };
+  // Cascade has no SessionStart; map prompt/response + shell/write.
+  put("pre_user_prompt", "pre-user-prompt");
+  put("post_cascade_response", "post-cascade-response");
   put("pre_run_command", "pre-run-command");
   put("pre_write_code", "pre-write-code");
   if (plan) {
@@ -202,22 +206,26 @@ function writeExecWrapper(file, body) {
 }
 
 function registerCline({ skillDir, nodeBin, hooksDir, plan }) {
-  const dir = hooksDir || home("Documents", "Cline", "Hooks");
+  // Global user hooks + common project path (Cline docs use .clinerules/hooks in-repo).
+  const dirs = hooksDir
+    ? [hooksDir]
+    : [home("Documents", "Cline", "Hooks"), home(".clinerules", "hooks")];
   const run = path.join(skillDir, "hooks", "runtime", "run.js");
   const sh = `#!/usr/bin/env bash\nexec ${quote(nodeBin)} ${quote(run)} --host cline --event "$1"\n`;
   const ps1 = `param([string]$EventName)\n& ${quote(nodeBin)} ${quote(run)} --host cline --event $EventName\n`;
   if (plan) {
-    console.log(`plan cline hooks -> ${dir}`);
+    console.log(`plan cline hooks -> ${dirs.join(", ")}`);
     return;
   }
-  fs.mkdirSync(dir, { recursive: true });
-  // Named executables Cline looks for.
-  for (const ev of ["TaskStart", "PreToolUse", "Stop"]) {
-    const map = { TaskStart: "task-start", PreToolUse: "pre-tool-use", Stop: "stop" };
-    writeExecWrapper(path.join(dir, ev), sh.replace("$1", map[ev]));
-    writeExecWrapper(path.join(dir, `${ev}.ps1`), ps1.replace("$EventName", map[ev]));
+  for (const dir of dirs) {
+    fs.mkdirSync(dir, { recursive: true });
+    for (const ev of ["TaskStart", "PreToolUse", "Stop"]) {
+      const map = { TaskStart: "task-start", PreToolUse: "pre-tool-use", Stop: "stop" };
+      writeExecWrapper(path.join(dir, ev), sh.replace("$1", map[ev]));
+      writeExecWrapper(path.join(dir, `${ev}.ps1`), ps1.replace("$EventName", map[ev]));
+    }
+    console.log(`registered cline hooks -> ${dir}`);
   }
-  console.log(`registered cline hooks -> ${dir}`);
 }
 
 function registerKiro({ skillDir, nodeBin, hooksDir, plan }) {

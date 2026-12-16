@@ -51,6 +51,25 @@ function isGitWriteCommand(cmd) {
   return false;
 }
 
+function isDangerousGitWrite(cmd) {
+  if (!cmd) return false;
+  const c = String(cmd);
+  if (/(?:^|[\n;&|]|&&|\|\|)\s*(?:sudo\s+)?git\b[^\n;|&]*--no-verify\b/i.test(c)) {
+    return true;
+  }
+  if (
+    /(?:^|[\n;&|]|&&|\|\|)\s*(?:sudo\s+)?git(?:\s+-C\s+\S+)*(?:\s+-[a-zA-Z][^\s]*)*\s+push\b[^\n;|&]*\s--force(-with-lease)?\b/i.test(
+      c
+    ) ||
+    /(?:^|[\n;&|]|&&|\|\|)\s*(?:sudo\s+)?git(?:\s+-C\s+\S+)*(?:\s+-[a-zA-Z][^\s]*)*\s+push\b[^\n;|&]*\s-f\b/i.test(
+      c
+    )
+  ) {
+    return true;
+  }
+  return false;
+}
+
 function extractCommand(data) {
   if (!data || typeof data !== "object") return "";
   if (typeof data.command === "string") return data.command;
@@ -69,12 +88,18 @@ function extractCommand(data) {
 
 function extractLastMessage(data) {
   if (!data || typeof data !== "object") return "";
+  const ti = data.tool_info || data.toolInfo || {};
+  const nested =
+    (ti && typeof ti.response === "string" && ti.response) ||
+    (ti && typeof ti.last_assistant_message === "string" && ti.last_assistant_message) ||
+    "";
   const direct =
     data.last_assistant_message ||
     data.lastAssistantMessage ||
     data.agent_message ||
     data.message ||
     data.status ||
+    nested ||
     "";
   if (typeof direct === "string" && direct.trim()) return direct;
   return JSON.stringify(data);
@@ -86,6 +111,7 @@ module.exports = {
   emit,
   looksFalseDone,
   isGitWriteCommand,
+  isDangerousGitWrite,
   extractCommand,
   extractLastMessage,
 };

@@ -11,6 +11,8 @@ You hide a control in the UI and leave API, types, store, and acts alive. Or you
 3. Do not delete symbols you do not understand — prove unused first.
 4. Hiding ≠ removing.
 5. Partial removal is a defect, not a checkpoint.
+6. **Runtime / toolchain swap** (e.g. leave language A for language B): delete old entrypoints, helpers, caches, and installed copies in the same turn; then prove zero hits for the banned extension/runtime name before saying removed.
+7. **Installed copies count.** If installers wrote skill trees under host folders, those trees must be grepped/cleared too — package-only delete is a partial removal.
 
 ## Removal checklist
 
@@ -20,17 +22,18 @@ You hide a control in the UI and leave API, types, store, and acts alive. Or you
 - [ ] Store/state keys gone
 - [ ] Call sites gone
 - [ ] Grep clean for the name/id
+- [ ] If runtime swap: old extension/entrypoints gone in package **and** installed copies; search returns zero
 
 
 ## Failure story (study)
 
-"Remove X" becomes hide X. Payload fields remain without columns. WS acts remain without buttons. Helpers become orphans. Later, something calls the zombie and you get "impossible" bugs.
+"Remove X" becomes hide X. Payload fields remain without columns. WS acts remain without buttons. Helpers become orphans. Later, something calls the zombie and you get "impossible" bugs. A skill claims "Python removed; Node only" while old `.py` hook files remain in the repo and under installed skill directories — the user finds them next turn.
 
 Opposite failure: aggressive cleanup deletes a live constant that is still referenced, because you did not prove unused. Prove with references, not vibes.
 
 ## Grep discipline
 
-Search multiple forms: symbol, string id, route path, i18n key, CSS class. One clean grep is not enough when the name is split across layers.
+Search multiple forms: symbol, string id, route path, i18n key, CSS class, file extension, shebang. One clean grep is not enough when the name is split across layers or install copies.
 
 ## Related drills
 

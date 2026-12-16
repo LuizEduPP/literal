@@ -5,6 +5,7 @@
 - [ ] **G5** Check output contradicts the symptom
 - [ ] **G5** Tool `ok` re-validated on artifact bytes
 - [ ] **G9** If removal: UI+API+types+store+usages grepped clean
+- [ ] **G5/G9** If “removed / migrated off X”: zero-hit search this turn (package + install copies)
 - [ ] **G6** If "all/every/full": enumeration checklist complete
 - [ ] **G13** No banned item from this chat reintroduced
 - [ ] **G8** Happy path not obviously broken by the diff

@@ -105,7 +105,7 @@ Deep: [modules/completeness.md](../modules/completeness.md), [modules/dry-and-du
 1. Scope / target — no expand, invert, wrong path, "while we're here"
 2. Invention — no phantom artifact/fact/term/feature
 3. Hardcode / hack — no silent fallback, test-limit cheat, prompt-masking
-4. Dead code — full cut same turn
+4. Dead code — full cut same turn; “removed/migrated” needs zero-hit search on package + install copies
 5. Prior rule — standing rules / earlier chat ban > cleverness
 6. Regression — no reintroduce banned items; no flip-flop
 7. Bugs — do not break happy path; do not hollow features

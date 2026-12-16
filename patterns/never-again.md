@@ -63,3 +63,5 @@ When tempted, open the module for that ban and the matching drill before acting.
 56. **Never default-on new behavior unasked** — prior behavior until they order the default (G19).
 57. **Never ship a micro-done changelog diary** as proof of the locked ask (G5, G10).
 58. **Never thrash UI placement / icon strategy / hit-target** across turns in one arc without a new locked ask (G13).
+59. **Never claim “X removed” / “migrated off X” without a zero-hit search** this turn on package and install copies (G5, G9).
+60. **Never treat an edit plan as proof of deletion** — re-read disk after the delete (G4, G5).

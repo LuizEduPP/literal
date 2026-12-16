@@ -13,6 +13,8 @@ You announce done while the symptom remains. You lie that a file was generated. 
 5. Offering "want me to…" is not delivery.
 6. **Compile / typecheck / build / "dev restarted" is not UI proof.** Green compile is allowed as a regression check; it does not prove icons, hit targets, active states, clipping, or layout. For UI asks, also satisfy G21.
 7. **A changelog diary is not done.** Serial micro-status paragraphs ("X ok", "Y ok", "build ok") do not replace proof that the locked ask's end state holds.
+8. **"X removed" / "migrated off X" / "no longer depends on X" requires a clean search this turn** — `find`/`grep` (or equivalent) over the package and every install copy you wrote. Intent to delete is not deletion. Saying it while leftovers exist is a lie (G4 + G5).
+9. **Do not announce a cleanup/migration done from memory of the edit plan.** Re-read disk after the delete.
 
 ## Proof protocol
 
@@ -31,6 +33,8 @@ You announce done while the symptom remains. You lie that a file was generated. 
 - build / compile / "dev restarted" while the visual ask is still wrong
 - a multi-paragraph progress diary instead of locked-ask proof
 - "I'll publish" with no new artifact mtime/hash in the turn
+- "Python removed" / "runtime is Node only" while `.py` files or old hook entrypoints still exist on disk or in installed skill copies
+- "cleaned" after a partial delete without a zero-hit search
 
 ## Related drills
 
@@ -39,7 +43,7 @@ You announce done while the symptom remains. You lie that a file was generated. 
 
 ## Failure story (study)
 
-"Removed the control" but a sibling control remains. "Fixed the visual defect" but it still renders. Tool returned ok while the artifact is missing. Typecheck or compile green while the visual ask is red. A diary of micro-dones ends the turn while the locked ask is unfinished. Silence until the user sends `?`.
+"Removed the control" but a sibling control remains. "Fixed the visual defect" but it still renders. Tool returned ok while the artifact is missing. Typecheck or compile green while the visual ask is red. A diary of micro-dones ends the turn while the locked ask is unfinished. "Runtime migrated; Python gone" while leftover `.py` hook files remain in the package and installed copies. Silence until the user sends `?`.
 
 Each case shares one bug in the agent: **the claim was about intent, not about observed state.**
 

@@ -1,7 +1,7 @@
 {
   "name": "literal",
   "version": "1.0.0",
-  "description": "Agent skill: gates against failure modes. Literal ask, closed scope, evidence, execute, proof.",
+  "description": "Agent skill + Node (≥18) host hooks: G1–G25 gates, closed scope, evidence, execute, proof. Hooks = card/stop/git slice only.",
   "license": "MIT",
   "bin": {
     "literal": "./install.sh"
@@ -31,6 +31,8 @@
     "claude-code",
     "codex",
     "gates",
+    "hooks",
+    "nodejs",
     "anti-error"
   ]
 }

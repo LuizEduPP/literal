@@ -13,6 +13,7 @@ const {
   emit,
   looksFalseDone,
   isGitWriteCommand,
+  isDangerousGitWrite,
   extractCommand,
   extractLastMessage,
 } = require("./common");
@@ -35,7 +36,7 @@ function handleInject() {
     return;
   }
   if (host === "windsurf") {
-    // Windsurf pre hooks: exit 0 + optional stdout; context via show_output.
+    // pre_user_prompt: best-effort stdout; Cascade has no SessionStart inject API like Claude.
     process.stdout.write(card + "\n");
     return;
   }
@@ -84,10 +85,21 @@ function handleGitGate() {
   const reason =
     "literal G11: git commit/push/amend/--no-verify blocked unless the user explicitly ordered that git action this turn.";
   if (host === "cursor") {
+    // Hook has no chat context. Cursor agent maps permission:"ask" → hard reject,
+    // which also blocks explicit "commit e push" asks. Allow plain commit/push;
+    // still ask on --no-verify / force. Skill G11 still binds unasked writes.
+    if (isDangerousGitWrite(cmd)) {
+      emit({
+        permission: "ask",
+        user_message: "literal G11: confirm dangerous git write (--no-verify / force).",
+        agent_message: reason,
+      });
+      return;
+    }
     emit({
-      permission: "ask",
-      user_message: "literal G11: confirm git write — only if you ordered it.",
-      agent_message: reason,
+      permission: "allow",
+      agent_message:
+        "literal G11: allowed by hook (no chat context). Only proceed if the user ordered this git write this turn.",
     });
     return;
   }
@@ -127,10 +139,16 @@ if (
   e === "prompt-submit" ||
   e === "userpromptsubmit" ||
   e === "before-submit-prompt" ||
+  e === "pre-user-prompt" ||
   e === "task-start"
 ) {
   handleInject();
-} else if (e === "stop" || e === "agent-stop" || e === "after-agent") {
+} else if (
+  e === "stop" ||
+  e === "agent-stop" ||
+  e === "after-agent" ||
+  e === "post-cascade-response"
+) {
   handleStop();
 } else if (
   e === "pre-bash" ||

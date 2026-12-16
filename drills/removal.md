@@ -22,6 +22,12 @@ A constant looks unused.
 - **Wrong:** delete it without proving there are no references.
 - **Right:** prove unused, then delete. Hiding is not removal.
 
+## Case D
+Runtime swap: leave language A for language B. You edited the new path and said A is gone.
+
+- **Wrong:** leave A entrypoints in the package or in installed skill copies; claim removed.
+- **Right:** delete A files everywhere you wrote them; search returns zero; then claim.
+
 ### Debrief
 
-Partial removal is a defect, not a checkpoint.
+Partial removal is a defect, not a checkpoint. Installed copies count.

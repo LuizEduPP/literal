@@ -99,6 +99,8 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - claim a file/export/edit succeeded when it is not on disk / not visible
 - treat typecheck / compile / build / “dev restarted” as UI done
 - serial micro-done changelog diary instead of locked-ask proof
+- “X removed” / “migrated off X” while leftovers remain on disk or in install copies
+- announce cleanup from the edit plan without a post-delete search
 
 **Train:** [delivery-and-proof](../modules/delivery-and-proof.md) · [false-done](../drills/false-done.md) · checklist `before-claiming-done`
 
@@ -153,11 +155,11 @@ Examples below are **generic**. They teach the operating form — not a named pr
 
 ## G9 — Full removal
 
-**Covers:** dead code; partial removal; cut-total rule broken.
+**Covers:** dead code; partial removal; cut-total rule broken; runtime/toolchain leftovers after a claimed migration.
 
-**Test:** does search for the symbol/field/act still find leftovers?
+**Test:** does search for the symbol/field/act/extension still find leftovers in the package and install copies?
 
-"Remove X" = same turn UI + API + types + store + usages. Hiding in the UI ≠ removal.
+"Remove X" = same turn UI + API + types + store + usages. Hiding in the UI ≠ removal. "Migrated off runtime A" with A files still on disk = fail.
 
 **Train:** [dead-code-and-removal](../modules/dead-code-and-removal.md) · [removal](../drills/removal.md) · checklist `before-claiming-done`
 
