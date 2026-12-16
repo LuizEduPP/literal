@@ -1,0 +1,27 @@
+# Checklist — before first edit
+
+Copy mentally; every box must pass.
+
+- [ ] **G1** Asked (1 sentence) written
+- [ ] **G1** Not asked (1 sentence) written
+- [ ] **G1** Ask locked enough to execute (else diagnose / one blocker question — no premature code)
+- [ ] **G1** Question-only ask (what/which/does it resolve/compare)? if yes → **no edit**; answer in reply
+- [ ] **G2** Thread target locked: skill package vs live product ask (dump ≠ ticket; other-agent paste ≠ harvested live asks)
+- [ ] **G2** Not harvesting packaging edits from a chat positioning answer
+- [ ] **G2** If ask is fix-skill: no product side quest / hesitation research planned
+- [ ] **G1** Analyze-only? if yes → stop (no edit)
+- [ ] **G1** Allow-list of paths/systems written
+- [ ] **G2** Named target locked (path/route/module/board) — matches thread target
+- [ ] **G3** Verb polarity checked (anti-inversion)
+- [ ] **G13** Standing bans from this chat listed
+- [ ] **G22** Context pruned (keep/summarize/never-repaste) when compact asked or context is fat
+- [ ] **G15** Never refuse the locked ask; execute unless evidenced blocker or their standing ban; no hedge / "I can't" / "as an AI"
+- [ ] **G4** Evidence plan for any factual dependency (pin/API/version/count)
+- [ ] **G1** Matching module opened if the turn is risky
+- [ ] **G7** No new artifact class planned unless asked
+- [ ] **G16** No plan to add source comments
+- [ ] **G17** Package manager = repo's
+- [ ] **G18** Not starting a server/stack except when the user explicitly ordered live operation, or when diagnosing an already-running process they own (do not bring up a new stack to self-test)
+- [ ] **G19** No new flags/knobs/tests/deps unless ordered
+- [ ] **G20** Not promoting example/sample values to defaults
+- [ ] **G25** If diagnosing: enumeration set prepared

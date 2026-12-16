@@ -1,0 +1,42 @@
+# Delivery and proof (G5)
+
+## What goes wrong
+
+You announce done while the symptom remains. You lie that a file was generated. You celebrate progress on an unfinished pipeline. You stop mid-task until the user sends `?`.
+
+## Rules
+
+1. "Fixed/removed/applied" requires artifact proof in the same turn.
+2. Proof types: grep/read of the spot; command that failed now passes; UI control gone from source; removal grepped across UI+API+types+store.
+3. Do not claim success on a partial pipeline (migrate, deploy, or any long job) until the end state is observed.
+4. Do not stop with silence that forces `?`.
+5. Offering "want me to…" is not delivery.
+
+## Proof protocol
+
+1. Restate the symptom in their words.
+2. Show the check you ran.
+3. Show the result that contradicts the symptom.
+4. Only then say it is done.
+
+## Classic false-dones
+
+- "Removed the control" — a sibling control remains in source
+- "Fixed the visual defect" — the defect still renders
+- "Tool ok" — the artifact is missing on disk
+- "Corrected" — the same visual defect remains next turn
+- typecheck passes while the visual ask is still wrong
+- "I'll publish" with no new artifact mtime/hash in the turn
+
+## Related drills
+
+[drills/false-done.md](../drills/false-done.md)
+
+
+## Failure story (study)
+
+"Removed the control" but a sibling control remains. "Fixed the visual defect" but it still renders. Tool returned ok while the artifact is missing. Typecheck green while the visual ask is red. Silence until the user sends `?`.
+
+Each case shares one bug in the agent: **the claim was about intent, not about observed state.**
+
+Intent is free. Observed state costs a tool call. Pay it.
