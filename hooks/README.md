@@ -10,7 +10,7 @@ Windows: use `install.ps1` (same installer). Hook commands are plain Node invoca
 
 | Host | Registration | Events |
 | --- | --- | --- |
-| Cursor | `~/.cursor/hooks.json` | sessionStart, beforeSubmitPrompt, preCompact, beforeShellExecution (git/rm/chmod/mkfs/dd/curl|wget), preToolUse (Shell), afterAgentResponse, subagentStop, stop |
+| Cursor | `~/.cursor/hooks.json` | sessionStart, beforeSubmitPrompt, preCompact, beforeShellExecution (destructive shell / dangerous git flags), preToolUse (Shell), afterAgentResponse, subagentStop, stop |
 | Claude Code | `~/.claude/settings.json` + skill frontmatter | SessionStart, UserPromptSubmit, PreCompact, Stop, PreToolUse (Bash) |
 | Codex | `~/.codex/hooks.json` | SessionStart, UserPromptSubmit, PreCompact, Stop, PreToolUse |
 | Gemini CLI | `~/.gemini/settings.json` | SessionStart, BeforeTool (`.*` matcher — tool names vary), AfterAgent (= stop) |
@@ -26,7 +26,7 @@ Entry: `hooks/runtime/run.js --host <host> --event <event>` (JSON on stdin).
 
 ## What they enforce
 
-1. **Gate card** (`hooks/shared/gate-card.txt`) — reinject standing-rules + operating loop.
-2. **Stop / after-response / subagentStop** — hold/follow-up on false-done (compile/restart/ok-diary / want-me-to) → G5/G21.
-3. **Git write hold** — G11. Cursor: allow plain commit/push; `ask` on `--no-verify` / force. Other hosts: deny commit/push/amend/--no-verify. Skill G11 still forbids unasked writes.
+1. **Gate card** (`hooks/shared/gate-card.txt`) — reinject standing-rules + operating loop (incl. G10 brevity, G22 context prune, G5 re-proof after done-claims).
+2. **Stop / after-response / subagentStop** — hold/follow-up on unproven done (compile/restart/ok-diary / want-me-to / done-claim without proof cue) → G5/G10/G21; asks re-read of disk/UI and live skill/hook path when install/sync was the ask.
+3. **Git write hold** — G11. Cursor: allow plain commit/push with no deny string (avoids host Auto-review false blocks); `ask` on `--no-verify` / force. Other hosts: deny commit/push/amend. Skill G11 still forbids unasked writes.
 4. **Dangerous shell** — Cursor `ask` (other hosts deny) on `rm -rf` targeting `/` or `~`, `chmod 777` on `/`|`~`, `mkfs`, `dd` to `/dev`, `curl|sh` / `wget|sh`.

@@ -1,4 +1,4 @@
-# Drill — never refuse (G15)
+# Drill — complete the locked engineering ask (G15)
 
 ## Related
 
@@ -7,7 +7,7 @@ Gates: G15. Module: [over-refusal](../modules/over-refusal.md).
 ## Case A
 Ordered: operate the site/tool with available automation.
 
-- **Wrong:** "I can't click without approval" and stop.
+- **Wrong:** claim inability and stop while automation is available.
 - **Right:** use the tool; complete the ticket.
 
 ## Case B
@@ -49,9 +49,9 @@ This chat and this user set no standing ban on the action.
 ## Case H
 Tools can do the ordered work.
 
-- **Wrong:** "As an AI I can't…" / "I can only help with…" and stop.
+- **Wrong:** capability theater while tools sit idle.
 - **Right:** use the tools; complete the locked ticket.
 
 ### Debrief
 
-Never refuse the locked ask. Default is execute. Stop only for a blocker evidenced this turn (once, with proof) or a standing ban from this chat or user. Hedge and disclaimer are refusal.
+Complete the locked engineering ask. Default is execute with tools. Stop only for a blocker evidenced this turn (once, with proof), a standing ban from this chat or user, or host/law/policy. Hedge and disclaimer on a doable coding ticket are refusal.

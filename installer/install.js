@@ -29,22 +29,21 @@ function usage() {
   node installer/install.js agents
   node installer/install.js choose cursor,gemini
   node installer/install.js all
-  node installer/install.js all --discover
   node installer/install.js plan [mode…]
   node installer/install.js project [mode…]
 
 When a target host supports hooks, install registers them (not optional).
 Canonical hook runtime: Node.js (>=18). Without Node: skills still install; hooks skipped with a warning.
+Install only writes the \`literal\` skill under known Agent Skills paths (and matching hook configs). No home-directory scan.
 
 Modes:
   global  — skills: cursor + claude + agents; hooks: cursor + claude only (agents = skill files, no hook host)
   agents  — ~/.agents/skills only (no hooks)
   choose  — named skill hosts; hooks only if that name is a hook host
-  all     — every known skill host + all hook hosts (no home scan)
-  all --discover — also walk $HOME for extra */skills dirs (opt-in)
+  all     — every known skill host + all hook hosts (fixed path list only)
 
 Hook hosts: ${Object.keys(HOOK_HOSTS).join(", ")}
-Hooks enforce gate-card / false-done / git hold — not full G1–G25.
+Hooks enforce gate-card / false-done / git hold / dangerous-shell — not full G1–G25.
 `);
 }
 
@@ -212,31 +211,6 @@ function rootEligible(root) {
   return fs.existsSync(root) || fs.existsSync(parent);
 }
 
-function discoverExtra() {
-  const out = [];
-  const maxDepth = 4;
-  const walk = (dir, depth) => {
-    if (depth > maxDepth) return;
-    let ents;
-    try {
-      ents = fs.readdirSync(dir, { withFileTypes: true });
-    } catch {
-      return;
-    }
-    for (const ent of ents) {
-      if (!ent.isDirectory()) continue;
-      if (["node_modules", ".git", ".cache"].includes(ent.name)) continue;
-      const full = path.join(dir, ent.name);
-      if (ent.name === "skills" && !full.includes(`${path.sep}.cursor${path.sep}skills-cursor`)) {
-        out.push(full);
-      }
-      if (ent.name.startsWith(".") || depth < 2) walk(full, depth + 1);
-    }
-  };
-  walk(home(), 0);
-  return out;
-}
-
 function parseArgs(argv) {
   const args = [...argv];
   if (!args.length || ["-h", "--help", "help"].includes(args[0])) {
@@ -245,11 +219,12 @@ function parseArgs(argv) {
   }
   let plan = false;
   let scope = "home";
-  let discoverOptIn = false;
   const filtered = [];
   for (const a of args) {
     if (a === "--discover") {
-      discoverOptIn = true;
+      console.error(
+        "literal install: --discover was removed (no home-directory scan). Use choose <hosts> or all for the known path list."
+      );
       continue;
     }
     filtered.push(a);
@@ -275,26 +250,23 @@ function parseArgs(argv) {
       die(`unknown mode '${mode}' (global|agents|choose|all|todo)`);
     }
   }
-  return { plan, scope, mode, choiceList, discoverOptIn };
+  return { plan, scope, mode, choiceList };
 }
 
 function main() {
   if (!fs.existsSync(path.join(ROOT, "SKILL.md"))) {
     die("SKILL.md not found next to installer");
   }
-  const { plan, scope, mode, choiceList, discoverOptIn } = parseArgs(process.argv.slice(2));
+  const { plan, scope, mode, choiceList } = parseArgs(process.argv.slice(2));
 
   let hosts = [];
-  let discover = false;
   if (mode === "global") hosts = [...GLOBAL_DEFAULT_HOSTS];
   else if (mode === "agents") hosts = ["agents"];
   else if (mode === "all") {
     hosts = [...KNOWN_HOSTS];
-    discover = discoverOptIn;
   } else if (mode === "choose") {
     if (!choiceList.trim()) die("choose needs an explicit list: choose cursor,gemini");
     hosts = choiceList.split(",").map((s) => s.trim()).filter(Boolean);
-    discover = discoverOptIn;
   }
 
   const roots = [];
@@ -318,14 +290,6 @@ function main() {
       if (!gr) die(`unknown host '${host}'`);
       gr.forEach(addRoot);
     }
-  }
-
-  if (scope === "home" && discover) {
-    for (const h of KNOWN_HOSTS) {
-      const gr = hostToGlobalRoots(h);
-      if (gr) gr.forEach(addRoot);
-    }
-    discoverExtra().forEach(addRoot);
   }
 
   const nodeBin = resolveNodeBin();
@@ -434,7 +398,7 @@ function main() {
     );
   } else {
     console.log(
-      `\nliteral installed (${label}): ${installed} location(s), ${skipped} skipped, hooks registered on ${hooksDone} host(s)${nodeBin ? "" : " (hooks skipped: no Node)"}.\n\nReload your coding agent, then invoke:\n  /literal\n  or ask: don't refuse / still wrong / do not invent / talk like me / compact context\n`
+      `\nliteral installed (${label}): ${installed} location(s), ${skipped} skipped, hooks registered on ${hooksDone} host(s)${nodeBin ? "" : " (hooks skipped: no Node)"}.\n\nReload your coding agent, then invoke:\n  /literal\n  or ask: still wrong / do not invent / talk like me / compact context\n`
     );
   }
 }

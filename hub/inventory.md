@@ -20,7 +20,7 @@ Never-again cells are ban numbers from [patterns/never-again.md](../patterns/nev
 | G12 | [stale-state](../modules/stale-state.md) | [stale-state](../drills/stale-state.md) | Cache / stale state | 13 | — | [before-edit](../checklists/before-edit.md) |
 | G13 | [bugs-and-regression](../modules/bugs-and-regression.md) | [regression](../drills/regression.md) | Broke a rule already given | 8, 58 | Regression | [before-claiming-done](../checklists/before-claiming-done.md) |
 | G14 | [docs-versions-naming](../modules/docs-versions-naming.md) | [docs-naming](../drills/docs-naming.md) | Naming / wrong-language filenames | — | — | [before-claiming-done](../checklists/before-claiming-done.md) |
-| G15 | [over-refusal](../modules/over-refusal.md) | [over-refusal](../drills/over-refusal.md) | Never refuse / soft refuse / hedge / "as an AI" | 9, 21, 41, 48 | Over-refusal / hygiene / depth | [before-edit](../checklists/before-edit.md) |
+| G15 | [over-refusal](../modules/over-refusal.md) | [over-refusal](../drills/over-refusal.md) | Soft refuse / hedge / false inability on engineering ask | 9, 21, 41, 48 | Over-refusal / hygiene / depth | [before-edit](../checklists/before-edit.md) |
 | G16 | [code-hygiene](../modules/code-hygiene.md) | [code-hygiene](../drills/code-hygiene.md) | Comments added to source | 22 | — | [before-edit](../checklists/before-edit.md) |
 | G17 | [code-hygiene](../modules/code-hygiene.md) | [code-hygiene](../drills/code-hygiene.md) | Wrong package manager / CLI | 23 | — | [before-edit](../checklists/before-edit.md) |
 | G18 | [code-hygiene](../modules/code-hygiene.md) | [code-hygiene](../drills/code-hygiene.md) | Started server/stack unasked | 24 | — | [before-edit](../checklists/before-edit.md) |

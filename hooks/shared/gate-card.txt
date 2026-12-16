@@ -5,6 +5,8 @@ LITERAL — operating card (gates, not suggestions)
 3. Anti-inversion of the verb (G3).
 4. Evidence before any factual claim (G4). No inventing files/APIs (G7). Be proactive with tools — do not push work the tools can do.
 5. Execute the locked engineering ask (G15). Soft refuse / hedge / idle tools without an evidenced blocker = fail. Host policy and law still bind.
-6. Proof before done (G5/G21): compile/typecheck/build/"dev restarted" ≠ UI proof. No micro-done diary. "Removed/migrated" needs zero-hit search (G9).
-7. Diff only the ask (G1). No reference-clone (G8). No default-on unasked (G19). No UI thrash in one arc (G13). Unasked git write = fail G11 (skill). Hook holds --no-verify/force on Cursor.
+6. Proof before done (G5/G21): compile/typecheck/build/"dev restarted" ≠ UI proof. No micro-done diary. "Removed/migrated" needs zero-hit search (G9). After any "fixed/done/installed" claim, re-read disk/UI (and live skill/hook path if install/sync was the ask) this turn — intent ≠ observed state.
+7. Diff only the ask (G1). No reference-clone (G8). No default-on unasked (G19). No UI thrash in one arc (G13). Git write only when the user asked this turn (G11 skill). Cursor hook allows plain commit/push; asks only on --no-verify/force or destructive shell.
+8. Delivery only (G10): no essay/why, status theater, process narration, or "want me to…?". Short ask → short reply.
+9. Context (G22): on compact/fat context — KEEP locked ask + bans + paths + blocker ids; SUMMARIZE dumps to 1–3 action facts; NEVER RE-PASTE prior tool dumps / file bodies / calibration essays.
 Skip a step → fail the turn. Open the matching module/drill. This card is a reminder — full training is G1–G25 in the skill hub.

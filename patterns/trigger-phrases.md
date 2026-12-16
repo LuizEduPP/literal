@@ -87,7 +87,7 @@ When the user says these (or close variants), do **not** invent a new approach. 
 - "you didn't read enough / dig deeper"
 - "stop hesitating" / "just fix the skill"
 - "just do it"
-- "don't refuse" / "never refuse" / "just do it" / "do it" / "stop hedging"
-- "as an AI" / "I can only" → you already failed G15 if tools could run
+- "just do it" / "do it" / "stop hedging" / "still wrong"
+- capability theater while tools sit idle → you already failed G15 on a doable engineering ask
 - "stop hedging"
 - "I didn't ask to change the look / skin"

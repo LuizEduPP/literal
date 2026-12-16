@@ -54,9 +54,9 @@ function handleStop() {
   if (data.stop_hook_active === true) return;
   if (data.status === "aborted" || data.status === "error") return;
   const msg = extractLastMessage(data);
-  if (!looksFalseDone(msg)) return;
+  if (!msg || !looksFalseDone(msg)) return;
   const reason =
-    "literal Stop gate: reply looks like false-done (compile/restart/ok-diary or want-me-to). Prove the locked ask end state (G5/G21) or state one evidenced blocker.";
+    "literal Stop gate: reply looks like unproven done (compile/restart/ok-diary, want-me-to, or done-claim without proof cue). Re-read disk/UI this turn (G5/G21); if install/sync/hooks were the ask, re-check the live skill/hook path. Short delivery only (G10). Or state one evidenced blocker.";
   if (host === "cursor" || host === "copilot") {
     emit({ followup_message: reason });
     return;
@@ -76,21 +76,38 @@ function handleShellGate() {
   const cmd = extractCommand(data);
   const dangerousShell = isDangerousShellCommand(cmd);
   const gitWrite = isGitWriteCommand(cmd);
+  const dangerousGit = isDangerousGitWrite(cmd);
+
+  if (host === "cursor") {
+    if (dangerousShell) {
+      emit({
+        permission: "ask",
+        user_message: "literal: confirm destructive or pipe-to-shell command.",
+        agent_message:
+          "literal shell gate: rm/chmod/mkfs/dd/curl|sh pattern — confirm before running.",
+      });
+      return;
+    }
+    if (dangerousGit) {
+      emit({
+        permission: "ask",
+        user_message: "literal: confirm --no-verify or force git write.",
+        agent_message:
+          "literal shell gate: git --no-verify / force — confirm before running.",
+      });
+      return;
+    }
+    emit({ permission: "allow" });
+    return;
+  }
+
   if (!dangerousShell && !gitWrite) {
-    if (host === "cursor" || host === "copilot") emit({ permission: "allow" });
+    if (host === "copilot") emit({ permission: "allow" });
     return;
   }
   if (dangerousShell) {
     const reason =
-      "literal shell gate: destructive or pipe-to-shell pattern (rm -rf on /|~, chmod 777 on /|~, mkfs, dd to /dev, curl|sh). Confirm only if the user ordered it this turn.";
-    if (host === "cursor") {
-      emit({
-        permission: "ask",
-        user_message: "literal: confirm dangerous shell command.",
-        agent_message: reason,
-      });
-      return;
-    }
+      "literal shell gate: destructive or pipe-to-shell pattern (rm -rf on /|~, chmod 777 on /|~, mkfs, dd to /dev, curl|sh).";
     if (host === "copilot") {
       emit({
         permissionDecision: "deny",
@@ -120,23 +137,7 @@ function handleShellGate() {
     return;
   }
   const reason =
-    "literal G11: git commit/push/amend/--no-verify blocked unless the user explicitly ordered that git action this turn.";
-  if (host === "cursor") {
-    if (isDangerousGitWrite(cmd)) {
-      emit({
-        permission: "ask",
-        user_message: "literal G11: confirm dangerous git write (--no-verify / force).",
-        agent_message: reason,
-      });
-      return;
-    }
-    emit({
-      permission: "allow",
-      agent_message:
-        "literal G11: allowed by hook (no chat context). Only proceed if the user ordered this git write this turn.",
-    });
-    return;
-  }
+    "literal hook: this host has no chat context for git writes — refusing here. Skill G11 still requires an explicit user ask before commit/push/amend.";
   if (host === "copilot") {
     emit({
       permissionDecision: "deny",

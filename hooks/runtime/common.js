@@ -6,7 +6,13 @@ const path = require("path");
 const CARD_PATH = path.join(__dirname, "..", "shared", "gate-card.txt");
 
 const FALSE_DONE_RE =
-  /\bwant me to\b|\b(cargo\s+)?build\s+ok\b|\b(typecheck|tsc|compile|link)\s+(ok|passes|passed|green)\b|\bdev\s+(already\s+)?restarted\b|\brestarted\b[\s\S]{0,40}\bok\b|(\bok\.\s*){2,}/i;
+  /\bwant me to\b|\b(cargo\s+)?build\s+ok\b|\b(typecheck|tsc|compile|link)\s+(ok|passes|passed|green)\b|\bdev\s+(already\s+)?restarted\b|\brestarted\b[\s\S]{0,40}\bok\b|(\bok\.\s*){2,}|\ball\s+set\b|\bshould\s+work\s+now\b|\bwe'?re\s+good\b|\btudo\s+pronto\b|\b(fixed|done|resolved|removed|migrated|installed|synced|corrigido|feito|pronto)\b(?:\s+\S+){0,12}\s*[.!]?\s*$/im;
+
+const CLAIM_DONE_RE =
+  /\b(fixed|done|resolved|removed|migrated|installed|synced|cleaned|deleted|shipped|complete[d]?|corrigido|removido|migrado|instalado|sincronizado|feito|pronto)\b/i;
+
+const PROOF_CUE_RE =
+  /\b(grep|rg\b|verified|confirm(ed|s)?|zero[-\s]?hit|screenshot|capture|on disk|re-?read|re-?check|revalidat|diff\b|exists|mtime|hash|looked|observed|smoke|assert)\b/i;
 
 function cardText() {
   return fs.readFileSync(CARD_PATH, "utf8").trim();
@@ -29,7 +35,12 @@ function emit(obj) {
 
 function looksFalseDone(text) {
   if (!text || !String(text).trim()) return false;
-  return FALSE_DONE_RE.test(String(text));
+  const t = String(text).trim();
+  if (/^literal Stop gate:/i.test(t)) return false;
+  if (FALSE_DONE_RE.test(t)) return true;
+  if (!CLAIM_DONE_RE.test(t)) return false;
+  if (PROOF_CUE_RE.test(t)) return false;
+  return t.split(/\s+/).length <= 80;
 }
 
 function isGitWriteCommand(cmd) {
@@ -118,21 +129,29 @@ function extractLastMessage(data) {
   if (!data || typeof data !== "object") return "";
   const ti = data.tool_info || data.toolInfo || {};
   const nested =
-    (ti && typeof ti.response === "string" && ti.response) ||
-    (ti && typeof ti.last_assistant_message === "string" && ti.last_assistant_message) ||
+    (typeof ti.response === "string" && ti.response) ||
+    (typeof ti.last_assistant_message === "string" && ti.last_assistant_message) ||
+    (typeof ti.lastAssistantMessage === "string" && ti.lastAssistantMessage) ||
     "";
-  const direct =
-    data.last_assistant_message ||
-    data.lastAssistantMessage ||
-    data.agent_message ||
-    data.message ||
-    data.summary ||
-    data.status ||
-    data.response ||
-    nested ||
-    "";
-  if (typeof direct === "string" && direct.trim()) return direct;
-  return JSON.stringify(data);
+  const candidates = [
+    data.last_assistant_message,
+    data.lastAssistantMessage,
+    data.agent_message,
+    data.agentMessage,
+    data.text,
+    data.result,
+    data.response,
+    data.message,
+    nested,
+  ];
+  for (const c of candidates) {
+    if (typeof c !== "string") continue;
+    const s = c.trim();
+    if (!s) continue;
+    if (/^(completed|aborted|error|success|ok|cancelled|canceled)$/i.test(s)) continue;
+    return c;
+  }
+  return "";
 }
 
 module.exports = {
@@ -145,4 +164,6 @@ module.exports = {
   isDangerousShellCommand,
   extractCommand,
   extractLastMessage,
+  CLAIM_DONE_RE,
+  PROOF_CUE_RE,
 };

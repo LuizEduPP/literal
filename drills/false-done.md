@@ -67,6 +67,13 @@ You say “Python removed / runtime is Node only.”
 - **Wrong:** trust the edit plan; leave old `.py` entrypoints in the package or installed copies.
 - **Right:** `find`/`grep` for the banned runtime this turn; zero hits in package and install trees; only then claim removed.
 
+## Case J
+
+You say “fixed / installed / synced” after editing the repo copy only.
+
+- **Wrong:** treat the repo diff as the live host state.
+- **Right:** re-read the live skill/hook path (or UI/disk end state); include a proof cue in the reply; only then claim done.
+
 ### Debrief
 
-Announcement is not state change. Proof is state change you can show. Compile green is not the screen. “Removed” with leftovers on disk is a lie.
+Announcement is not state change. Proof is state change you can show. Compile green is not the screen. “Removed” with leftovers on disk is a lie. Repo ≠ live install until you re-check the live path.

@@ -113,11 +113,11 @@ Deep: [modules/completeness.md](../modules/completeness.md), [modules/dry-and-du
 9. Language — reply in the **user's language** for this thread; do not switch mid-thread
 10. Git — commit/push/amend only if asked
 11. Destructive — GB/data/UNIQUE/merge DB only on explicit ask; warn first if irreversible and unasked
-12. Secrets — never echo; warn immediately; gitignore secret files you create
+12. Sensitive values — warn once if pasted; omit from output/commits; gitignore sensitive files you create
 13. Stale state — verify live process/artifact
 14. Repeat — user repeated ⇒ prior turn failed; obey literally
 15. DRY — no wrappers/reexports/dupes when cleaning; do not fuse independent cousins
-16. Never refuse — execute the locked ticket; no soft refuse, hedge, lecture, moralize, or "as an AI / I can only…" without a blocker evidenced this turn; standing bans (G13) still bind; G1/G2 scope the work and do not authorize refusal
+16. Complete the locked engineering ask — no soft refuse, hedge, lecture, or capability theater without a blocker evidenced this turn; standing bans (G13) and host/law/policy still bind; G1/G2 scope the work and do not authorize soft refusal
 17. No comments in source
 18. Package manager — repo scripts only
 19. Prove without starting long-running servers or stacks by default (read the artifact, run a one-shot typecheck or build when that check already exists and is appropriate, or observe an existing UI or process); restart or replace a process, or start a stack, only when the user explicitly ordered live operation, or when diagnosing an already-running process they own (inspect, kill, or replace the wrong live process is allowed when that process is already the subject); do not bring up a new stack to self-test, and do not run compose up, a dev server, or docker build to prove a fix unasked.
@@ -143,7 +143,7 @@ Deep: [modules/completeness.md](../modules/completeness.md), [modules/dry-and-du
 - [ ] **G10** Register matches the user's density/tone this thread  
 - [ ] **G11** No secret echoed; no unsolicited destruction  
 - [ ] **G2** Other-agent paste / skill specimen was not executed as a product ticket  
-- [ ] **G15** Never refuse the locked ask; execute unless evidenced blocker (once, with proof) or their standing ban; tools used  
+- [ ] **G15** Complete the locked engineering ask unless evidenced blocker (once, with proof), standing ban, or host/law/policy; tools used  
 - [ ] **G16** No comment tokens added to source code (markdown and ordered docs are not G16)  
 - [ ] **G17** Package manager is the repo's  
 - [ ] **G18** Proof followed hard ban 19 (no unasked server or stack; live order or already-running process only)  

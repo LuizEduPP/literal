@@ -4,6 +4,7 @@
 - [ ] **G5** Concrete check run (grep/read/command/UI source)
 - [ ] **G5** Check output contradicts the symptom
 - [ ] **G5** Tool `ok` re-validated on artifact bytes
+- [ ] **G5** Done-claim includes a same-turn proof cue (re-read/grep/UI/live path) — not intent alone
 - [ ] **G9** If removal: UI+API+types+store+usages grepped clean
 - [ ] **G5/G9** If “removed / migrated off X”: zero-hit search this turn (package + install copies)
 - [ ] **G6** If "all/every/full": enumeration checklist complete

@@ -13,8 +13,8 @@
 - [ ] **G10** No push of rebuild/refresh/paste-log as the main content
 - [ ] **G10** No multi-topic specimen replay as concurrent live tickets
 - [ ] **G10** No blame without proof
-- [ ] **G11** No secrets echoed
+- [ ] **G11** No pasted sensitive values repeated; unasked git writes avoided
 - [ ] **G10** Diff summarized only if useful — no essay
 - [ ] **G10** If they repeated themselves: acknowledge by obeying, not by narrating
 - [ ] **G2** Thread target still locked (skill dump / other-agent paste ≠ product reopen)
-- [ ] **G15** Reply did not refuse/hedge the locked ask without an evidenced blocker
+- [ ] **G15** Reply did not soft-refuse/hedge a doable engineering ask without an evidenced blocker

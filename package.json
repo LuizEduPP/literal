@@ -1,13 +1,14 @@
 {
   "name": "literal",
   "version": "1.0.0",
-  "description": "Agent skill + Node (≥18) host hooks: G1–G25 gates, closed scope, evidence, execute, proof. Hooks = card/stop/git slice only.",
+  "description": "Agent skill + Node (≥18) host hooks for engineering task fidelity: G1–G25, closed scope, evidence, execute, proof. Does not override host policy/law. Hooks = card/stop/git/shell slice.",
   "license": "MIT",
   "bin": {
     "literal": "./install.sh"
   },
   "files": [
     "SKILL.md",
+    "SECURITY.md",
     "hub/**",
     "cover.png",
     "logo.jpg",

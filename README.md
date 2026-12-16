@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/gates-G1–G25-1a1a1a?style=flat-square" alt="G1–G25">
   <img src="https://img.shields.io/badge/hooks-Node%2018%2B-1a1a1a?style=flat-square" alt="Node hooks">
   <img src="https://img.shields.io/badge/license-MIT-1a1a1a?style=flat-square" alt="MIT">
-  <img src="https://img.shields.io/badge/Agent%20Skills-25%2B%20hosts-1a1a1a?style=flat-square" alt="Agent Skills hosts">
+  <img src="https://img.shields.io/badge/Agent%20Skills-25%20hosts-1a1a1a?style=flat-square" alt="Agent Skills hosts">
 </p>
 
 Coding agents that **do the ask** — not a cleaner plan, not a soft refuse, not “fixed” without proof.
@@ -51,7 +51,7 @@ Gates, not suggestions. Skip one → the turn failed. Full text: [hub/gates.md](
 | G8 | Broke what worked · UI worse (family G8+G21) | [bugs-and-regression](modules/bugs-and-regression.md) · [ui-and-layout](modules/ui-and-layout.md) |
 | G9 | Partial removal / leftovers | [dead-code-and-removal](modules/dead-code-and-removal.md) |
 | G10 | Push / essay / wrong language / register | [communication](modules/communication.md) · [voice-and-register](modules/voice-and-register.md) |
-| G11 | Git / secrets unasked | [git-and-secrets](modules/git-and-secrets.md) |
+| G11 | Git / sensitive values unasked | [git-and-secrets](modules/git-and-secrets.md) |
 | G12 | Stale cache excuse | [stale-state](modules/stale-state.md) |
 | G13 | Reintroduced a ban / thrash | [bugs-and-regression](modules/bugs-and-regression.md) |
 | G14 | Docs / versions / naming lie | [docs-versions-naming](modules/docs-versions-naming.md) |
@@ -80,9 +80,11 @@ Gates, not suggestions. Skip one → the turn failed. Full text: [hub/gates.md](
 
 **How to learn inside a turn:** classify via [hub/failures.md](hub/failures.md) → open module → drill if unsure → checklists before “done”.
 
+### Principles
+
 1. **Literal beat clever** — the typed sentence is the contract.
 2. **Evidence beat confidence** — files and commands beat vibes.
-3. **Proof beat announcement** — “fixed” is not a source.
+3. **Proof beat announcement** — “fixed” is not a source. Full text: [hub/principles.md](hub/principles.md).
 
 ---
 
@@ -90,13 +92,13 @@ Gates, not suggestions. Skip one → the turn failed. Full text: [hub/gates.md](
 
 Where the host allows hooks, install **registers them** — not a separate mode. Runtime is **Node.js ≥18** (absolute `node` path pinned in host settings). Without Node: skill installs; hooks fail open.
 
-**Hooks are not G1–G25.** They enforce a thin slice (gate-card inject, false-done, git hold). Full gate coverage is the skill text + modules. See [hooks/README.md](hooks/README.md).
+**Hooks are not G1–G25.** Thin hard slice: gate-card, false-done (incl. subagentStop), git hold, dangerous-shell ask/deny. Full training is the skill text. See [hooks/README.md](hooks/README.md) · [SECURITY.md](SECURITY.md).
 
 | Enforce | How | Gates touched |
 | --- | --- | --- |
-| Gate card | Reinject operating loop on session / prompt / compact | Standing rules + G1–G5, G7–G9, G11, G13, G15, G19, G21 |
-| Stop / after-response / subagentStop | Hold / follow-up on false-done | G5, G21 |
-| Git write hold | Cursor: `ask` on `--no-verify`/force; plain commit/push allowed (skill G11 still binds). Other hosts: deny unasked writes | G11 |
+| Gate card | Reinject operating loop on session / prompt / compact | Standing rules + G1–G5, G7–G11, G13, G15, G19, G21–G22 |
+| Stop / after-response / subagentStop | Hold / follow-up on unproven done (compile/restart/ok-diary, want-me-to, done-claim without proof cue) | G5, G10, G21 |
+| Git write hold | Cursor: allow plain commit/push (skill G11 still binds the agent); `ask` only on `--no-verify`/force. Other hosts: deny git writes (no chat context) | G11 |
 | Dangerous shell | Cursor `ask` / others deny: wipe of `/` or home, `chmod 777` on `/` or home, `mkfs`, `dd` to `/dev`, pipe-to-shell | safety |
 
 | Host | Registration | Events registered |
@@ -141,8 +143,8 @@ cd literal; .\install.ps1
 | **global** (default) | `./install.sh` · `.\install.ps1` | Skills → Cursor + Claude + `~/.agents/skills`. **Hooks only for Cursor + Claude** (`agents` has no hook host) |
 | **agents** | `./install.sh agents` | `~/.agents/skills` only (skill files; no hooks) |
 | **choose** | `./install.sh choose cursor,codex,gemini` | Named skill hosts + hooks where that host is in the hook list |
-| **all** | `./install.sh all` | Every known skill host + **all** hook hosts (no `$HOME` scan) |
-| **all --discover** | `./install.sh all --discover` | Same as `all`, plus opt-in walk of `$HOME` for extra `*/skills` |
+| **all** | `./install.sh all` | Every known skill host + **all** hook hosts (fixed path list only; no home scan) |
+| **project** | `./install.sh project [mode…]` | Same modes, but under the current project’s skill folders (cursor/claude/agents only) |
 | **plan** | `./install.sh plan [mode…]` | Print targets; write nothing |
 
 ```bash
@@ -156,15 +158,17 @@ Install the literal agent skill from https://github.com/LuizEduPP/literal for me
 Clone into a temp directory, run ./install.sh global, delete the clone, confirm ~/.cursor/skills/literal/SKILL.md exists, then tell me to reload.
 ```
 
-Reload, then `/literal` — or say: `don't refuse` · `just do it` · `do it` · `stop hedging` · `I can't` · `do not invent` · `still wrong` · `fix the skill` · `don't hesitate` · `don't mix` · `talk like me` · `compact context`.
+Reload, then `/literal` — or say: `just do it` · `do it` · `stop hedging` · `do not invent` · `still wrong` · `fix the skill` · `don't hesitate` · `don't mix` · `talk like me` · `compact context`.
 
 ---
 
 ## Works with
 
-Skills install into the usual Agent Skills folders (Cursor, Claude, Codex, Gemini, Cline, Kiro, OpenCode, Trae, … — 25+). `./install.sh all` also discovers other `*/skills` under `$HOME`. Never writes Cursor’s built-in `skills-cursor`.
+Skills install into the **25** known Agent Skills folders in the installer list (Cursor, Claude, Codex, Gemini, Cline, Kiro, OpenCode, Trae, …). `./install.sh all` uses that **fixed path list** only. Never writes Cursor’s built-in `skills-cursor`.
 
-Hook-capable hosts are listed under [Hooks](#hooks-hard-control). OpenCode, Continue, and other skill-only hosts get the skill text — no hard hooks (`HOOK_HOSTS` does not include them).
+Hook-capable hosts are listed under [Hooks](#hooks-hard-control). Other known hosts (OpenCode, Trae, agents, …) get skill files only — no hard hooks (`HOOK_HOSTS` does not include them).
+
+Trust notes: [SECURITY.md](SECURITY.md).
 
 ---
 

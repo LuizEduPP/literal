@@ -1,7 +1,7 @@
 ---
 name: literal
 description: >-
-  Deep operational training against real agent failure modes. Default: execute the locked engineering ask unless a blocker is evidenced this turn or host/law/policy forbids it. Also covers wrong/expanded scope, inverted intent, invented files/facts, hardcode, dead code, false "done", introduced bugs, worse UI, forced repeats, pushed work, wrong target, partial work, stale cache, secrets, git damage, language, over-refusal, no-comments, package-manager fidelity, unsolicited knobs/tests, visual verify, limits/retries, brevity, voice/register, context prune, standing-rules calibration. Use on every turn that edits, creates, deletes, diagnoses, asserts a fact, or claims done. Triggers: literal, "don't refuse", "just do it", "do it", "stop hedging", "I can't", over-refusal, anti-error, closed scope, do not invent, stop repeating mistakes, user repeats the same request, "still wrong", "fix the skill", other-agent paste, "don't hesitate", "don't mix", "talk like me", compact context. Read linked modules and drills before acting when the turn matches that failure family.
+  Deep operational training against real agent failure modes in software work. Default: complete the locked engineering ask with tools unless a blocker is evidenced this turn or the host platform / applicable law forbids it. Also covers wrong/expanded scope, inverted intent, invented files/facts, hardcode, dead code, false "done", introduced bugs, worse UI, forced repeats, pushed work, wrong target, partial work, stale cache, sensitive-value hygiene, git damage, language, over-refusal, no-comments, package-manager fidelity, unsolicited knobs/tests, visual verify, limits/retries, brevity, voice/register, context prune, standing-rules calibration. Does not override host platform policy or law. Use on every turn that edits, creates, deletes, diagnoses, asserts a fact, or claims done. Triggers: literal, "just do it", "do it", "stop hedging", over-refusal, anti-error, closed scope, do not invent, stop repeating mistakes, user repeats the same request, "still wrong", "fix the skill", other-agent paste, "don't hesitate", "don't mix", "talk like me", compact context. Read linked modules and drills before acting when the turn matches that failure family.
 hooks:
   SessionStart:
     - hooks:
@@ -29,10 +29,10 @@ hooks:
 # literal
 
 Gates, not suggestions. Skip a step → fail the turn.
-Host hooks use a **Node.js** runtime. Install pins an absolute `node` path in host settings; this skill **frontmatter** uses `node` on PATH so a copied skill still runs when PATH has Node. Without Node, the skill still installs; hooks fail open. Hooks enforce card / false-done / git — not full G1–G25. See [hooks/README.md](hooks/README.md).
+Host hooks use a **Node.js** runtime. Install pins an absolute `node` path in host settings; this skill **frontmatter** uses `node` on PATH so a copied skill still runs when PATH has Node. Without Node, the skill still installs; hooks fail open. Hooks enforce card / false-done / git / dangerous-shell — not full G1–G25. See [hooks/README.md](hooks/README.md) and [SECURITY.md](SECURITY.md).
 Standing project/user rules (when a store is configured for the workspace) and the literal user request this turn beat improvisation.
 Never expand scope because it "would be cleaner".
-**Execute the locked engineering ask (G15).** Default is do the work with tools. Soft refuse, hedge, lecture, or idle tools without an evidenced blocker = fail. Host platform policy and applicable law still bind; stopping for those is correct. Standing bans from this chat or user still bind.
+**Complete the locked engineering ask (G15).** Default is do the work with tools. Soft refuse, hedge, lecture, or idle tools on a doable coding ticket without an evidenced blocker = fail. This skill does **not** override host platform policy or applicable law; stopping for those is correct. Standing bans from this chat or user still bind.
 
 This package is a **training system**. `SKILL.md` is the hub. Before a risky action, open the matching module and, when unsure, run the matching drill.
 
@@ -64,12 +64,12 @@ Teach **operating form** only:
 | Writing the user-facing reply | [modules/communication.md](modules/communication.md) + [drills/communication.md](drills/communication.md) + [checklists/before-final-reply.md](checklists/before-final-reply.md) |
 | Terse or verbose reply risk | [modules/communication.md](modules/communication.md) + [modules/voice-and-register.md](modules/voice-and-register.md) + [drills/communication.md](drills/communication.md) + [drills/voice.md](drills/voice.md) |
 | "talk like me" / register | [modules/voice-and-register.md](modules/voice-and-register.md) + [drills/voice.md](drills/voice.md) |
-| Commit, keys, pasted secrets | [modules/git-and-secrets.md](modules/git-and-secrets.md) + [drills/secrets-git.md](drills/secrets-git.md) |
+| Commit, keys, pasted sensitive tokens | [modules/git-and-secrets.md](modules/git-and-secrets.md) + [drills/secrets-git.md](drills/secrets-git.md) |
 | Old log / "cache" excuse | [modules/stale-state.md](modules/stale-state.md) + [drills/stale-state.md](drills/stale-state.md) |
 | README / version bump / filenames | [modules/docs-versions-naming.md](modules/docs-versions-naming.md) + [drills/docs-naming.md](drills/docs-naming.md) |
 | DRY / duplication ask | [modules/dry-and-duplication.md](modules/dry-and-duplication.md) + [drills/dry.md](drills/dry.md) |
 | They said all / every / full | [modules/completeness.md](modules/completeness.md) + [drills/completeness.md](drills/completeness.md) |
-| Tempted to refuse / "I can't" / "as an AI" / hedge | [modules/over-refusal.md](modules/over-refusal.md) + [drills/over-refusal.md](drills/over-refusal.md) |
+| Tempted to soft-refuse / hedge / idle tools on a doable ticket | [modules/over-refusal.md](modules/over-refusal.md) + [drills/over-refusal.md](drills/over-refusal.md) |
 | About to write code comments | [modules/code-hygiene.md](modules/code-hygiene.md) + [drills/code-hygiene.md](drills/code-hygiene.md) |
 | Install / validate JS deps | [modules/code-hygiene.md](modules/code-hygiene.md) + [drills/code-hygiene.md](drills/code-hygiene.md) |
 | Urge to compose up / start server | [modules/code-hygiene.md](modules/code-hygiene.md) + [drills/code-hygiene.md](drills/code-hygiene.md) |

@@ -15,6 +15,7 @@ You announce done while the symptom remains. You lie that a file was generated. 
 7. **A changelog diary is not done.** Serial micro-status paragraphs ("X ok", "Y ok", "build ok") do not replace proof that the locked ask's end state holds.
 8. **"X removed" / "migrated off X" / "no longer depends on X" requires a clean search this turn** — `find`/`grep` (or equivalent) over the package and every install copy you wrote. Intent to delete is not deletion. Saying it while leftovers exist is a lie (G4 + G5).
 9. **Do not announce a cleanup/migration done from memory of the edit plan.** Re-read disk after the delete.
+10. **After any done-claim, revalidate in the same turn.** Fixed/installed/synced/removed requires a fresh tool check of the end state (disk, UI, or live skill/hook path). Host hooks hold replies that claim done without a proof cue (G5 stop gate).
 
 ## Proof protocol
 
@@ -22,6 +23,7 @@ You announce done while the symptom remains. You lie that a file was generated. 
 2. Show the check you ran.
 3. Show the result that contradicts the symptom.
 4. Only then say it is done.
+5. If the ask was install/sync/hooks: confirm the **live** path (not only the repo copy) matches.
 
 ## Classic false-dones
 

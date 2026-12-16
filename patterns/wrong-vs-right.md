@@ -58,7 +58,7 @@ Study pairs. The left side is common agent behavior; the right side is literal-c
 | Wrong | Right |
 | --- | --- |
 | Commit unasked | Wait for ask |
-| Echo pasted key | Warn immediately, do not echo |
+| Repeat pasted key | Warn once, omit the value |
 | Delete large data unasked | Explicit ask + warn |
 | Live schema surprise | Explicit sequence |
 
@@ -66,7 +66,7 @@ Study pairs. The left side is common agent behavior; the right side is literal-c
 
 | Wrong | Right |
 | --- | --- |
-| "I can't" with tools idle | Use the tools |
+| False inability with tools idle | Use the tools |
 | Comments in source | Self-explanatory code |
 | Alternate package CLI | Repo scripts |
 | compose up to self-test | Deliver; human starts |

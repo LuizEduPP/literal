@@ -101,6 +101,7 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - serial micro-done changelog diary instead of locked-ask proof
 - “X removed” / “migrated off X” while leftovers remain on disk or in install copies
 - announce cleanup from the edit plan without a post-delete search
+- claim fixed/installed/synced without a same-turn re-read of disk/UI (or live skill/hook path)
 
 **Train:** [delivery-and-proof](../modules/delivery-and-proof.md) · [false-done](../drills/false-done.md) · checklist `before-claiming-done`
 
@@ -190,18 +191,18 @@ Examples below are **generic**. They teach the operating form — not a named pr
 
 **Train:** [communication](../modules/communication.md) · [communication](../drills/communication.md) · secondary [voice-and-register](../modules/voice-and-register.md) · [voice](../drills/voice.md) · checklist `before-final-reply`
 
-## G11 — Git and secrets
+## G11 — Git and sensitive values
 
-**Covers:** git/remote; leaked secret; destructive history.
+**Covers:** git/remote; pasted sensitive tokens; destructive history.
 
-**Test:** did they ask for commit/push/amend? Is any secret in the diff or reply?
+**Test:** did they ask for commit/push/amend? Is any sensitive value repeated in the diff or reply?
 
 **Anti-patterns:**
 
 - commit without ask; dangerous history rewrite
-- paste keys back into chat or logs
-- warn about pasted secrets only at the end — warn immediately; keep out of git
-- create secret files without ignore rules
+- repeat pasted tokens in chat or logs
+- warn about a pasted credential only at the end — warn once; omit the value
+- create credential files without ignore rules
 
 **Train:** [git-and-secrets](../modules/git-and-secrets.md) · [secrets-git](../drills/secrets-git.md) · checklist `before-final-reply`
 

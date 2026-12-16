@@ -24,7 +24,7 @@ Use this table with [gates.md](gates.md). For learning, open the module/drill na
 | Cache / stale state | G12 | [stale-state](../modules/stale-state.md) | [stale-state](../drills/stale-state.md) | Confirm current process/build/bytes |
 | Destructive side effect | G8, G11 | [bugs-and-regression](../modules/bugs-and-regression.md) | [regression](../drills/regression.md) | Explicit ask; warn if irreversible |
 | Git / remote / blob / push | G11 | [git-and-secrets](../modules/git-and-secrets.md) | [secrets-git](../drills/secrets-git.md) | Only if asked |
-| Leaked secret / sensitive data | G11 | [git-and-secrets](../modules/git-and-secrets.md) | [secrets-git](../drills/secrets-git.md) | Never echo; warn immediately; gitignore |
+| Leaked sensitive token / credential paste | G11 | [git-and-secrets](../modules/git-and-secrets.md) | [secrets-git](../drills/secrets-git.md) | Warn once; omit from output/commits; gitignore local sensitive files |
 | Wrong language / leaked thinking | G10 | [communication](../modules/communication.md) | [communication](../drills/communication.md) | Match the user's language; no thinking leak |
 | Duplicated answer | G10 | [communication](../modules/communication.md) | [communication](../drills/communication.md) | One delivery |
 | Outdated / wrong documentation | G14, G4 | [docs-versions-naming](../modules/docs-versions-naming.md) | [docs-naming](../drills/docs-naming.md) | Only if in scope; keep truthful |
@@ -47,7 +47,7 @@ Use this table with [gates.md](gates.md). For learning, open the module/drill na
 | Partial / lazy coverage | G6 | [completeness](../modules/completeness.md) | [completeness](../drills/completeness.md) | Full pass when they said all/full |
 | Naming / wrong-language filenames | G14 | [docs-versions-naming](../modules/docs-versions-naming.md) | [docs-naming](../drills/docs-naming.md) | English identifiers when ordered; correct names |
 | DRY / duplication left behind | G6, G7 | [dry-and-duplication](../modules/dry-and-duplication.md) | [dry](../drills/dry.md) | Real DRY, not a rename pass |
-| Never refuse / soft refuse / hedge / lecture / "as an AI" / false inability | G15 | [over-refusal](../modules/over-refusal.md) | [over-refusal](../drills/over-refusal.md) | Never refuse the locked ask; execute; stop only on evidenced blocker or their standing ban |
+| Soft refuse / hedge / lecture / false inability on a doable engineering ask | G15 | [over-refusal](../modules/over-refusal.md) | [over-refusal](../drills/over-refusal.md) | Complete the locked engineering ask; stop only on evidenced blocker, standing ban, or host/law/policy |
 | Comments added to source | G16 | [code-hygiene](../modules/code-hygiene.md) | [code-hygiene](../drills/code-hygiene.md) | Fail only when the diff adds comment tokens to source code |
 | Wrong package manager / CLI | G17 | [code-hygiene](../modules/code-hygiene.md) | [code-hygiene](../drills/code-hygiene.md) | Repo scripts only |
 | Started server/stack unasked | G18 | [code-hygiene](../modules/code-hygiene.md) | [code-hygiene](../drills/code-hygiene.md) | No new stack to prove a fix; live order or already-running process they own only |
