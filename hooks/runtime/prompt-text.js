@@ -37,9 +37,19 @@ function stopPrompt() {
   ].join(" ");
 }
 
+function compactPrompt() {
+  return [
+    "literal gate judge for compact/summarization. Default ok:true.",
+    "Return ok:false only if the compact clearly drops the locked ask or standing bans (G22/G23), or re-pastes bulk dumps instead of 1–3 action facts.",
+    "Otherwise ok:true.",
+    "Event payload follows.",
+  ].join(" ");
+}
+
 module.exports = {
   shellPrompt,
   submitPrompt,
   editPrompt,
   stopPrompt,
+  compactPrompt,
 };

@@ -98,9 +98,9 @@ Install registers host hooks that bind **all 25 gates** on Cursor, Claude Code, 
 | prompt submit | G1–G4, G15, G23 (+ soft prompt judge) |
 | shell / Bash|Execute | G7, G11, G17, G18 (+ soft prompt judge) |
 | edit Write|Edit | G1–G2, G7–G9, G13–G14, G16, G19–G20, G24 (+ soft prompt judge) |
-| compact | G22 |
-| session start | operating card + session gates |
-| Tab / afterResponse·Thought | Registered on Cursor; no gate-wall spam |
+| compact | G22 KEEP / SUMMARIZE / NEVER RE-PASTE + soft compact judge |
+| session start | operating card once (not per-tool spam) |
+| tool / shell / MCP / Tab | Allow-only — no gate-id injection (context cost) |
 
 Catalog: [hooks/shared/gates.json](hooks/shared/gates.json) · [hooks/README.md](hooks/README.md) · [SECURITY.md](SECURITY.md). Other Agent Skills hosts get skill files only.
 

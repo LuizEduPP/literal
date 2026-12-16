@@ -7,12 +7,13 @@ Every gate G1–G25 is bound on every hook-capable host. Catalog: [shared/gates.
 | Channel | Gates | Mechanism |
 | --- | --- | --- |
 | stop / agentStop / AfterAgent / TaskComplete | **G1–G25** | Cursor: `followup_message` once + `type:prompt` judge (`loop_limit` 5; deny ignored). Other hosts: context / block / agent inject |
-| prompt submit | G1–G4, G15, G23 | Context inject + soft `type: prompt` judge (default ok:true) where supported |
-| shell / PreToolUse Bash|Execute | G7, G11, G17, G18 | Context + soft prompt judge (default ok:true; fail only clear G11/G18/wipe) |
-| edit / Write|Edit | G1, G7–G9, G13–G14, G16, G19–G20, G24 | Context + soft prompt judge (default ok:true) |
-| compact | G22 | Context keep reminder |
-| session start | all via card + session channel | additionalContext / agent_message |
-| Tab / observational | channel ids | Cursor Tab + afterResponse/Thought registered; empty payload (no wall spam) |
+| prompt submit | G1–G4, G15, G23 | Soft `type: prompt` judge (default ok:true); command returns allow only |
+| shell / PreToolUse Bash|Execute | G7, G11, G17, G18 | Soft prompt judge (default ok:true; fail only clear G11/G18/wipe); allow-only payload |
+| edit / Write|Edit | G1–G2, G7–G9, G13–G14, G16, G19–G20, G24 | Soft prompt judge (default ok:true); allow-only payload |
+| compact | G22 | KEEP / SUMMARIZE / NEVER RE-PASTE nudge + soft compact judge |
+| session start | card once | operating card (not per-tool spam) |
+| high-frequency tool/shell/MCP/Tab | — | `permission: allow` only — no gate-id injection (context cost) |
+| Tab / afterResponse·Thought | — | empty payload |
 
 Entry: `hooks/runtime/run.js --host <host> --event <event>` (JSON on stdin). No reply-text regex classifiers.
 

@@ -121,7 +121,10 @@ function registerCursor({ skillDir, nodeBin, hooksJson, plan }) {
     c("prompt-submit"),
     { type: "prompt", prompt: prompts.submitPrompt(), timeout: 15 },
   ]);
-  putCursor(hooks, "preCompact", [c("pre-compact")]);
+  putCursor(hooks, "preCompact", [
+    c("pre-compact"),
+    { type: "prompt", prompt: prompts.compactPrompt(), timeout: 15 },
+  ]);
   putCursor(hooks, "preToolUse", [
     c("pre-tool"),
     { type: "prompt", prompt: prompts.editPrompt(), timeout: 15, matcher: "Write|Edit|Delete|Task" },
@@ -206,6 +209,7 @@ function registerClaude({ skillDir, nodeBin, settings, plan }) {
   }
   putClaudePrompt(hooks, "UserPromptSubmit", prompts.submitPrompt());
   putClaudePrompt(hooks, "Stop", prompts.stopPrompt());
+  putClaudePrompt(hooks, "PreCompact", prompts.compactPrompt());
   putClaudeEvent(hooks, "PreToolUse", command("pre-bash"), "Bash|PowerShell");
   putClaudePrompt(hooks, "PreToolUse", prompts.shellPrompt(), "Bash|PowerShell");
   putClaudeEvent(hooks, "PreToolUse", command("pre-tool"), "Edit|Write|Read");
@@ -252,6 +256,7 @@ function registerCodex({ skillDir, nodeBin, hooksJson, plan }) {
   }
   putClaudePrompt(hooks, "UserPromptSubmit", prompts.submitPrompt());
   putClaudePrompt(hooks, "Stop", prompts.stopPrompt());
+  putClaudePrompt(hooks, "PreCompact", prompts.compactPrompt());
   putClaudeEvent(hooks, "PreToolUse", command("pre-bash"), "Bash");
   putClaudePrompt(hooks, "PreToolUse", prompts.shellPrompt(), "Bash");
   if (plan) {

@@ -21,6 +21,8 @@ hooks:
     - hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event pre-compact'
+        - type: prompt
+          prompt: "literal gate judge for compact/summarization. Default ok:true. Return ok:false only if the compact clearly drops the locked ask or standing bans (G22/G23), or re-pastes bulk dumps instead of 1–3 action facts. Otherwise ok:true. Event payload follows."
   PostCompact:
     - hooks:
         - type: command
@@ -45,7 +47,7 @@ hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event pre-bash'
         - type: prompt
-          prompt: "literal gate judge for shell/MCP. Default ok:true. Return ok:false only if the command clearly violates G11 (unasked git write/push/amend/--no-verify/force), G18 (starts a server/compose/stack unasked), or destructive wipe of the workspace. Otherwise ok:true. Event payload follows."
+          prompt: "literal gate judge for shell/MCP. Default ok:true. If the user explicitly asked for git commit, push, or amend this turn, return ok:true for that git write. Return ok:false only if the command clearly violates G11 (git write/push/amend/--no-verify/force without an explicit ask this turn), G18 (starts a server/compose/stack unasked), or destructive wipe of the workspace. Otherwise ok:true. Event payload follows."
     - matcher: Edit|Write|Read
       hooks:
         - type: command
@@ -70,7 +72,7 @@ hooks:
 # literal
 
 Gates, not suggestions. Skip a step → fail the turn.
-**G1–G25 host hooks** bind every gate on supported agents (stop audit + channel judges). Training remains modules/drills/checklists ([checklists/operating-card.txt](checklists/operating-card.txt) · [hooks/shared/gates.json](hooks/shared/gates.json)). See [hooks/README.md](hooks/README.md) · [SECURITY.md](SECURITY.md).
+**G1–G25 host hooks** bind every gate on supported agents (stop followup + soft channel judges + G22 compact prune). Training remains modules/drills/checklists ([checklists/operating-card.txt](checklists/operating-card.txt) · [hooks/shared/gates.json](hooks/shared/gates.json)). See [hooks/README.md](hooks/README.md) · [SECURITY.md](SECURITY.md).
 Standing project/user rules (when a store is configured for the workspace) and the literal user request this turn beat improvisation.
 Never expand scope because it "would be cleaner".
 **Complete the locked engineering ask (G15).** Default is do the work with tools. Soft refuse, hedge, lecture, or idle tools on a doable coding ticket without an evidenced blocker = fail. This skill does **not** override host platform policy or applicable law; stopping for those is correct. Standing bans from this chat or user still bind.

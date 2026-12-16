@@ -143,6 +143,7 @@ function syncSkillMdPrompts(skillMdPath) {
     [/prompt:\s*"(?:literal gate judge for shell\/MCP\.)[^"]*"/g, prompts.shellPrompt()],
     [/prompt:\s*"(?:literal gate judge for file edits\.)[^"]*"/g, prompts.editPrompt()],
     [/prompt:\s*"(?:literal gate judge for stop\.)[^"]*"/g, prompts.stopPrompt()],
+    [/prompt:\s*"(?:literal gate judge for compact\/summarization\.)[^"]*"/g, prompts.compactPrompt()],
   ];
   for (const [re, value] of pairs) {
     text = text.replace(re, `prompt: ${JSON.stringify(value)}`);

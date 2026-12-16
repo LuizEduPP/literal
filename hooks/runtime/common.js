@@ -37,6 +37,15 @@ function stopNudge() {
   return "literal: before done, verify G1–G25 with evidence this turn. Fail any → keep working; all pass → one-line delivery.";
 }
 
+function compactNudge() {
+  return [
+    "literal G22 context prune:",
+    "KEEP locked ask + standing bans + allow-list paths + blocker ids.",
+    "SUMMARIZE tool dumps to 1–3 action facts.",
+    "NEVER RE-PASTE prior dumps, stack traces, file bodies, or calibration essays.",
+  ].join(" ");
+}
+
 function readStdin() {
   return new Promise((resolve) => {
     const chunks = [];
@@ -101,11 +110,11 @@ function respondCursor(event, payload) {
     return;
   }
   if (event === "prompt-submit" || event === "before-submit-prompt") {
-    writeJson({ permission: "allow", agent_message: shortGateIds("prompt") });
+    writeJson({ permission: "allow" });
     return;
   }
   if (event === "pre-compact") {
-    writeJson({ agent_message: shortGateIds("compact") });
+    writeJson({ agent_message: compactNudge() });
     return;
   }
   if (
@@ -113,25 +122,17 @@ function respondCursor(event, payload) {
     event === "after-shell" ||
     event === "before-mcp" ||
     event === "after-mcp" ||
-    event === "pre-bash"
-  ) {
-    writeJson({ permission: "allow", agent_message: shortGateIds("shell") });
-    return;
-  }
-  if (
+    event === "pre-bash" ||
     event === "pre-tool" ||
     event === "post-tool" ||
     event === "post-tool-failure" ||
     event === "before-read" ||
     event === "after-edit" ||
     event === "after-tab-edit" ||
-    event === "before-tab-read"
+    event === "before-tab-read" ||
+    event === "subagent-start"
   ) {
-    writeJson({ permission: "allow", agent_message: shortGateIds("edit") });
-    return;
-  }
-  if (event === "subagent-start") {
-    writeJson({ permission: "allow", agent_message: shortGateIds("subagent") });
+    writeJson({ permission: "allow" });
     return;
   }
   if (event === "after-response" || event === "after-thought") {
@@ -163,19 +164,10 @@ function respondClaude(event) {
     });
     return;
   }
-  if (event === "prompt-submit") {
-    writeJson({
-      hookSpecificOutput: {
-        hookEventName: "UserPromptSubmit",
-        additionalContext: shortGateIds("prompt"),
-      },
-    });
-    return;
-  }
   if (event === "pre-compact" || event === "post-compact") {
     writeJson({
       hookSpecificOutput: {
-        additionalContext: shortGateIds("compact"),
+        additionalContext: compactNudge(),
       },
     });
     return;
@@ -185,7 +177,6 @@ function respondClaude(event) {
       hookSpecificOutput: {
         hookEventName: "PreToolUse",
         permissionDecision: "allow",
-        additionalContext: shortGateIds("shell"),
       },
     });
     return;
@@ -195,24 +186,11 @@ function respondClaude(event) {
       hookSpecificOutput: {
         hookEventName: "PreToolUse",
         permissionDecision: "allow",
-        additionalContext: shortGateIds("edit"),
       },
     });
     return;
   }
-  if (event === "after-edit" || event === "post-tool" || event === "post-tool-failure") {
-    writeJson({
-      hookSpecificOutput: {
-        additionalContext: shortGateIds("edit"),
-      },
-    });
-    return;
-  }
-  writeJson({
-    hookSpecificOutput: {
-      additionalContext: shortGateIds("stop"),
-    },
-  });
+  writeJson({});
 }
 
 function respondGemini(event) {
@@ -220,23 +198,19 @@ function respondGemini(event) {
     writeJson({ systemMessage: stopNudge() });
     return;
   }
-  if (event === "before-agent") {
-    writeJson({ decision: "allow", systemMessage: shortGateIds("prompt") });
-    return;
-  }
-  if (event === "before-tool" || event === "after-tool") {
-    writeJson({ decision: "allow", systemMessage: shortGateIds("shell") });
-    return;
-  }
   if (event === "session-start") {
     writeJson({ systemMessage: loadCard() || shortGateIds("session") });
+    return;
+  }
+  if (event === "before-agent" || event === "before-tool" || event === "after-tool") {
+    writeJson({ decision: "allow" });
     return;
   }
   if (event === "session-end") {
     writeJson({});
     return;
   }
-  writeJson({ systemMessage: shortGateIds("stop") });
+  writeJson({});
 }
 
 function respondCopilot(event) {
@@ -248,26 +222,15 @@ function respondCopilot(event) {
     writeJson({ additionalContext: loadCard() || shortGateIds("session") });
     return;
   }
-  if (event === "prompt-submit" || event === "user-prompt-submitted") {
-    writeJson({ additionalContext: shortGateIds("prompt") });
+  if (event === "pre-compact") {
+    writeJson({ additionalContext: compactNudge() });
     return;
   }
   if (event === "pre-bash" || event === "pre-tool" || event === "permission-request") {
-    writeJson({
-      permissionDecision: "allow",
-      additionalContext: shortGateIds("shell"),
-    });
+    writeJson({ permissionDecision: "allow" });
     return;
   }
-  if (event === "post-tool" || event === "post-tool-failure") {
-    writeJson({ additionalContext: shortGateIds("edit") });
-    return;
-  }
-  if (event === "pre-compact") {
-    writeJson({ additionalContext: shortGateIds("compact") });
-    return;
-  }
-  writeJson({ additionalContext: shortGateIds("stop") });
+  writeJson({});
 }
 
 function respondCodex(event) {
@@ -279,23 +242,19 @@ function respondFactory(event) {
 }
 
 function respondWindsurf(event) {
-  const map = {
-    "pre-user-prompt": "prompt",
-    "pre-run-command": "shell",
-    "post-run-command": "shell",
-    "pre-write-code": "edit",
-    "post-write-code": "edit",
-    "pre-read-code": "edit",
-    "post-read-code": "edit",
-    "pre-mcp-tool-use": "shell",
-    "post-mcp-tool-use": "shell",
-    "post-cascade-response": "stop",
-    "post-cascade-response-with-transcript": "stop",
-    "post-setup-worktree": "session",
-  };
-  const ch = map[event] || "stop";
-  if (ch === "stop") process.stderr.write(stopNudge() + "\n");
-  else process.stderr.write(shortGateIds(ch) + "\n");
+  if (
+    event === "post-cascade-response" ||
+    event === "post-cascade-response-with-transcript"
+  ) {
+    process.stderr.write(stopNudge() + "\n");
+    process.exitCode = 0;
+    return;
+  }
+  if (event === "post-setup-worktree") {
+    process.stderr.write((loadCard() || shortGateIds("session")) + "\n");
+    process.exitCode = 0;
+    return;
+  }
   process.exitCode = 0;
 }
 
@@ -304,32 +263,29 @@ function respondCline(event) {
     writeJson({ cancel: false, contextModification: stopNudge() });
     return;
   }
-  if (event === "pre-bash" || event === "pre-tool-use") {
-    writeJson({ cancel: false, contextModification: shortGateIds("shell") });
+  if (event === "pre-compact") {
+    writeJson({ cancel: false, contextModification: compactNudge() });
     return;
   }
-  if (event === "post-tool-use") {
-    writeJson({ cancel: false, contextModification: shortGateIds("edit") });
+  if (event === "task-start") {
+    writeJson({
+      cancel: false,
+      contextModification: loadCard() || shortGateIds("session"),
+    });
     return;
   }
   if (
-    event === "task-start" ||
+    event === "pre-bash" ||
+    event === "pre-tool-use" ||
+    event === "post-tool-use" ||
     event === "task-resume" ||
     event === "prompt-submit" ||
     event === "session-shutdown"
   ) {
-    writeJson({
-      cancel: false,
-      contextModification:
-        event === "task-start" ? loadCard() || shortGateIds("session") : shortGateIds("session"),
-    });
+    writeJson({ cancel: false });
     return;
   }
-  if (event === "pre-compact") {
-    writeJson({ cancel: false, contextModification: shortGateIds("compact") });
-    return;
-  }
-  writeJson({ cancel: false, contextModification: shortGateIds("stop") });
+  writeJson({ cancel: false });
 }
 
 function respondKiro(event) {
@@ -338,22 +294,11 @@ function respondKiro(event) {
     process.exitCode = 0;
     return;
   }
-  if (event === "pre-bash") {
-    process.stderr.write(shortGateIds("shell") + "\n");
+  if (event === "session-start") {
+    process.stdout.write((loadCard() || shortGateIds("session")) + "\n");
     process.exitCode = 0;
     return;
   }
-  if (event === "pre-tool" || event === "post-tool") {
-    process.stderr.write(shortGateIds("edit") + "\n");
-    process.exitCode = 0;
-    return;
-  }
-  if (event === "prompt-submit") {
-    process.stdout.write(shortGateIds("prompt") + "\n");
-    process.exitCode = 0;
-    return;
-  }
-  process.stdout.write((loadCard() || shortGateIds("session")) + "\n");
   process.exitCode = 0;
 }
 
@@ -376,6 +321,7 @@ module.exports = {
   allGates,
   gatesForChannel,
   stopNudge,
+  compactNudge,
   shortGateIds,
   loadCard,
 };
