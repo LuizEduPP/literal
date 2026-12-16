@@ -55,6 +55,10 @@ Use this table with [gates.md](gates.md). For learning, open the module/drill na
 | Example value as default / sunset pitched current | G20 | [examples-and-deprecated](../modules/examples-and-deprecated.md) | [examples-and-deprecated](../drills/examples-and-deprecated.md) | Ignore samples; disclose lifecycle |
 | UI claim without render check | G21 | [visual-verify](../modules/visual-verify.md) | [visual-verify](../drills/visual-verify.md) | Observe rendered UI |
 | Compile / build / “dev restarted” as UI proof | G5, G21 | [delivery-and-proof](../modules/delivery-and-proof.md) · [visual-verify](../modules/visual-verify.md) | [false-done](../drills/false-done.md) · [visual-verify](../drills/visual-verify.md) | Render for named defects; compile is not the screen |
+| Wrong-surface capture as layout proof | G5, G21 | [visual-verify](../modules/visual-verify.md) | [visual-verify](../drills/visual-verify.md) | Capture the requested state |
+| “want me to…?” / analysis list as closer | G10 | [communication](../modules/communication.md) | [communication](../drills/communication.md) | Deliver or wait for locked fix ask |
+| Lift standing ban without unlock | G23 | [revoked-rules](../modules/revoked-rules.md) | [revoked-rules](../drills/revoked-rules.md) | Wait for explicit unlock |
+| Feature salad while composition wrong | G8, G21 | [ui-and-layout](../modules/ui-and-layout.md) | [ui](../drills/ui.md) | Composition + capture |
 | Named reference cloned into unlisted cousin chrome | G1, G8 | [ui-and-layout](../modules/ui-and-layout.md) · [scope-and-target](../modules/scope-and-target.md) | [ui](../drills/ui.md) | Listed defects/controls only |
 | New behavior default-on unasked | G19 | [unsolicited-surface](../modules/unsolicited-surface.md) | [unsolicited-surface](../drills/unsolicited-surface.md) | Prior behavior until default ordered |
 | Micro-done changelog diary as delivery | G5, G10 | [delivery-and-proof](../modules/delivery-and-proof.md) · [communication](../modules/communication.md) | [false-done](../drills/false-done.md) · [communication](../drills/communication.md) | Locked-ask proof; no serial status theater |

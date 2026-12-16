@@ -74,6 +74,13 @@ You say “fixed / installed / synced” after editing the repo copy only.
 - **Wrong:** treat the repo diff as the live host state.
 - **Right:** re-read the live skill/hook path (or UI/disk end state); include a proof cue in the reply; only then claim done.
 
+## Case K
+
+UI/layout ask. Reply: “Done — build ok” / “Closed” with no capture of the requested surface.
+
+- **Wrong:** compile theater as done.
+- **Right:** capture/look the named UI state; name that proof in the reply; only then claim done.
+
 ### Debrief
 
-Announcement is not state change. Proof is state change you can show. Compile green is not the screen. “Removed” with leftovers on disk is a lie. Repo ≠ live install until you re-check the live path.
+Announcement is not state change. Proof is state change you can show. Compile green is not the screen. Wrong-window capture is not the screen. “Removed” with leftovers on disk is a lie. Repo ≠ live install until you re-check the live path.

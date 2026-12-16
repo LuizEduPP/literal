@@ -43,7 +43,7 @@ Modes:
   all     — every known skill host + all hook hosts (fixed path list only)
 
 Hook hosts: ${Object.keys(HOOK_HOSTS).join(", ")}
-Hooks enforce gate-card / false-done / git hold / dangerous-shell — not full G1–G25.
+Hooks reinject the gate card on host events (gates via context; no command classifiers).
 `);
 }
 

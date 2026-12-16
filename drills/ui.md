@@ -43,7 +43,7 @@ Redesign drops ordered surface tokens. A prior note said tokens were fine.
 ## Case G
 User: toolbar icons like a named editor. They listed specific controls.
 
-- **Wrong:** also ship that editor’s full SCM chrome, overview ruler, collapse rules, and defaults unlisted in the ask.
+- **Wrong:** also ship the reference product’s full unlisted chrome and defaults.
 - **Right:** only the listed controls/defects; reference is a style bound, not a product clone license.
 
 ### Debrief

@@ -92,14 +92,11 @@ Gates, not suggestions. Skip one → the turn failed. Full text: [hub/gates.md](
 
 Where the host allows hooks, install **registers them** — not a separate mode. Runtime is **Node.js ≥18** (absolute `node` path pinned in host settings). Without Node: skill installs; hooks fail open.
 
-**Hooks are not G1–G25.** Thin hard slice: gate-card, false-done (incl. subagentStop), git hold, dangerous-shell ask/deny. Full training is the skill text. See [hooks/README.md](hooks/README.md) · [SECURITY.md](SECURITY.md).
+**Hooks bind gates to the agent** by reinjecting the operating card on host events (session / prompt / compact / shell / stop). No command classifiers, no reply scanners. Full gate text stays in modules; the card is the runtime reminder. See [hooks/README.md](hooks/README.md) · [SECURITY.md](SECURITY.md).
 
-| Enforce | How | Gates touched |
-| --- | --- | --- |
-| Gate card | Reinject operating loop on session / prompt / compact | Standing rules + G1–G5, G7–G11, G13, G15, G19, G21–G22 |
-| Stop / after-response / subagentStop | Hold / follow-up on unproven done (compile/restart/ok-diary, want-me-to, done-claim without proof cue) | G5, G10, G21 |
-| Git write hold | Cursor: allow plain commit/push (skill G11 still binds the agent); `ask` only on `--no-verify`/force. Other hosts: deny git writes (no chat context) | G11 |
-| Dangerous shell | Cursor `ask` / others deny: wipe of `/` or home, `chmod 777` on `/` or home, `mkfs`, `dd` to `/dev`, pipe-to-shell | safety |
+| Enforce | How |
+| --- | --- |
+| Gate card | Reinject `hooks/shared/gate-card.txt` on registered host events |
 
 | Host | Registration | Events registered |
 | --- | --- | --- |

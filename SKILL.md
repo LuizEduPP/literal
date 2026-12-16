@@ -29,7 +29,7 @@ hooks:
 # literal
 
 Gates, not suggestions. Skip a step → fail the turn.
-Host hooks use a **Node.js** runtime. Install pins an absolute `node` path in host settings; this skill **frontmatter** uses `node` on PATH so a copied skill still runs when PATH has Node. Without Node, the skill still installs; hooks fail open. Hooks enforce card / false-done / git / dangerous-shell — not full G1–G25. See [hooks/README.md](hooks/README.md) and [SECURITY.md](SECURITY.md).
+Host hooks use a **Node.js** runtime. Install pins an absolute `node` path in host settings; this skill **frontmatter** uses `node` on PATH so a copied skill still runs when PATH has Node. Without Node, the skill still installs; hooks fail open. Hooks **reinject the gate card** into the agent on host events — gates against the agent via context, not command/reply classifiers. See [hooks/README.md](hooks/README.md) and [SECURITY.md](SECURITY.md).
 Standing project/user rules (when a store is configured for the workspace) and the literal user request this turn beat improvisation.
 Never expand scope because it "would be cleaner".
 **Complete the locked engineering ask (G15).** Default is do the work with tools. Soft refuse, hedge, lecture, or idle tools on a doable coding ticket without an evidenced blocker = fail. This skill does **not** override host platform policy or applicable law; stopping for those is correct. Standing bans from this chat or user still bind.

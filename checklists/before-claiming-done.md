@@ -12,7 +12,8 @@
 - [ ] **G8** Happy path not obviously broken by the diff
 - [ ] **G7** No create-and-delete junk left in the story
 - [ ] **G5** Only then write "done/fixed/removed" (in the user's language)
-- [ ] **G21** UI ask → render observed (capture/open) when tools allow — not only typecheck/compile/restart
+- [ ] **G21** UI ask → capture/look of the **requested** surface state (not empty/unrelated) — not only typecheck/compile/restart
+- [ ] **G21** Reply names the visual proof cue when claiming UI done
 - [ ] **G5/G10** No micro-done changelog diary substituted for locked-ask proof
 - [ ] **G1/G8** Named reference not expanded into unlisted cousin chrome
 - [ ] **G19** No new behavior default-on without an ordered default

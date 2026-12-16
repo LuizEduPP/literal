@@ -42,7 +42,7 @@ You treat the ask as a theme, then "improve the neighborhood": extra files, sibl
 | One paste with many topics → open every topic as a live ticket | One allow-list; encode forms; ignore harvested asks |
 | “What does this resolve?” → rewrite README / flip pitch | Answer in chat; zero docs unless they ordered a doc change |
 | Chat positioning (“we sell X”) → push a README/marketing diff | Delivery = the answer; packaging only on explicit ask |
-| User said “I didn’t ask you to change that” / “não pedi pra voltar” | Stop rewriting; answer the open question if any |
+| User said “I didn’t ask you to change that” / “I didn’t ask you to go back” | Stop rewriting; answer the open question if any |
 
 ## Failure story (study)
 

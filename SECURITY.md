@@ -5,7 +5,7 @@
 ## What it does
 
 - Installs skill files under **known** Agent Skills directories for hosts you select (`global`, `choose`, or `all` uses a fixed path list).
-- Optionally registers host hooks that reinject an operating checklist, hold false-done stop patterns, and gate dangerous git/shell patterns.
+- Optionally registers host hooks that reinject the operating gate card into the agent on host events (context binding; not command/reply classifiers).
 - Updates only the `literal` skill folder contents (file sync). It does not scan the home directory for arbitrary folders.
 
 ## What it does not do

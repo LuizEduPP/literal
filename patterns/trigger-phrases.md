@@ -17,7 +17,7 @@ When the user says these (or close variants), do **not** invent a new approach. 
 - "that was another agent" / "errors for the skill" + long product paste → specimen; do not harvest evaluate/change/search verbs
 - "don't hesitate" / "don't mix" / "you mixed the asks" → reread literal ask; one allow-list; no side quest
 - "I asked what it resolves" / "you still didn't answer" → answer in chat; stop substituting diffs
-- "I didn't ask you to change that" / "não pedi pra voltar" → stop unsolicited rewrite; one allow-list
+- "I didn't ask you to change that" / "I didn't ask you to go back" → stop unsolicited rewrite; one allow-list
 
 ## Inversion — G3 · [module](../modules/inversion.md) · [drill](../drills/inversion.md)
 
@@ -57,7 +57,7 @@ When the user says these (or close variants), do **not** invent a new approach. 
 - "wrong language" / "not that language"
 - "stop closing with questions"
 - "too long" / "shorter" / "stop explaining" / "just the answer"
-- "you still didn't answer" / "e voce ainda não me respondeu" → answer; a diff is not the answer
+- "you still didn't answer" → answer; a diff is not the answer
 
 ## Voice / register — G10 · [module](../modules/voice-and-register.md) · [drill](../drills/voice.md)
 

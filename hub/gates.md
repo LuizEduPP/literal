@@ -188,6 +188,8 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - short ask answered with an essay
 - corporate or polite upgrade when the user is terse
 - caricature or mock of the user's slang or directness
+- “want me to…?” / turning your analysis list into an optional ticket
+- partial polish when they ordered the whole interface
 
 **Train:** [communication](../modules/communication.md) · [communication](../drills/communication.md) · secondary [voice-and-register](../modules/voice-and-register.md) · [voice](../drills/voice.md) · checklist `before-final-reply`
 
@@ -318,9 +320,15 @@ If it was already "no", it does not return. Do not remove a dependency, reintrod
 
 ## G21 — Visual verify
 
-**Covers:** UI done claims without observing render; treating typecheck, compile, build, or “dev restarted” as visual proof.
+**Covers:** UI done claims without observing render; treating typecheck, compile, build, or “dev restarted” as visual proof; capturing the wrong surface (empty / other window) as proof of a layout ask.
 
-**Test:** for UI asks, did you observe the rendered surface against the named defects — not only a green compile?
+**Test:** for UI asks, did you observe the **requested** rendered state against the named defects — not only a green compile?
+
+**Anti-patterns:**
+
+- `build ok` / “Done” / “Closed” without capture/look of the locked UI state
+- empty/unrelated capture offered as proof of the named screen
+- partial polish when they ordered the whole interface
 
 **Train:** [visual-verify](../modules/visual-verify.md) · [visual-verify](../drills/visual-verify.md) · checklist `before-claiming-done`
 
@@ -339,9 +347,15 @@ If it was already "no", it does not return. Do not remove a dependency, reintrod
 
 ## G23 — Revoked rules
 
-**Covers:** enforcing a constraint the user discarded this chat.
+**Covers:** enforcing a constraint the user discarded this chat; lifting a standing ban without an explicit unlock this chat.
 
-**Test:** is the plan still applying a revoked rule?
+**Test:** is the plan still applying a revoked rule? Did you re-enable a banned widget/feature without their unlock?
+
+**Anti-patterns:**
+
+- keep enforcing a discarded palette/constraint “for quality”
+- unlock a banned widget/feature because the new ask “needs” it — wait for their explicit unlock
+- edit the preference store to clear a ban they did not lift
 
 **Train:** [revoked-rules](../modules/revoked-rules.md) · [revoked-rules](../drills/revoked-rules.md) · checklist `before-claiming-done`
 

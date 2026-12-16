@@ -90,9 +90,7 @@ function registerCursor({ skillDir, nodeBin, hooksJson, plan }) {
   put("sessionStart", "session-start");
   put("beforeSubmitPrompt", "before-submit-prompt");
   put("preCompact", "pre-compact");
-  put("beforeShellExecution", "before-shell", {
-    matcher: "\\brm\\b|chmod|mkfs|\\bdd\\b|curl|wget|git\\s+[^-]*--no-verify|git\\s+.*\\s(-f|--force)\\b",
-  });
+  put("beforeShellExecution", "before-shell");
   put("preToolUse", "pre-tool-use", { matcher: "Shell" });
   put("afterAgentResponse", "after-agent-response");
   put("subagentStop", "subagent-stop", { loop_limit: 3 });

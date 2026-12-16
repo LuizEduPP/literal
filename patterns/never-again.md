@@ -65,3 +65,8 @@ When tempted, open the module for that ban and the matching drill before acting.
 58. **Never thrash UI placement / icon strategy / hit-target** across turns in one arc without a new locked ask (G13).
 59. **Never claim “X removed” / “migrated off X” without a zero-hit search** this turn on package and install copies (G5, G9).
 60. **Never treat an edit plan as proof of deletion** — re-read disk after the delete (G4, G5).
+61. **Never claim UI/layout done without capture/look of the requested state** — wrong surface ≠ proof (G5, G21).
+62. **Never close with “want me to…?” / analysis-list optional tickets** (G10).
+63. **Never lift a standing ban without an explicit unlock this chat** (G23).
+64. **Never treat `/literal` as seasoning** — reopen the matching module and prove the end state (G5, G13).
+65. **Never ship feature salad as layout done** while composition stays wrong (G8, G21).
