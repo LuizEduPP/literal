@@ -2,11 +2,30 @@
 name: literal
 description: >-
   Deep operational training against real agent failure modes. Default: never refuse the locked ask — execute unless a blocker is evidenced this turn. Also covers wrong/expanded scope, inverted intent, invented files/facts, hardcode, dead code, false "done", introduced bugs, worse UI, forced repeats, pushed work, wrong target, partial work, stale cache, secrets, git damage, language, over-refusal, no-comments, package-manager fidelity, unsolicited knobs/tests, visual verify, limits/retries, brevity, voice/register, context prune. Use on every turn that edits, creates, deletes, diagnoses, asserts a fact, or claims done. Triggers: literal, "don't refuse", "just do it", "do it", "stop hedging", "I can't", over-refusal, anti-error, closed scope, do not invent, stop repeating mistakes, user repeats the same request, "still wrong", "fix the skill", other-agent paste, "don't hesitate", "don't mix", "talk like me", compact context. Read linked modules and drills before acting when the turn matches that failure family.
+hooks:
+  SessionStart:
+    - hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event session-start'
+  UserPromptSubmit:
+    - hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event prompt-submit'
+  Stop:
+    - hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event stop'
+  PreToolUse:
+    - matcher: Bash
+      hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event pre-bash'
 ---
 
 # literal
 
 Gates, not suggestions. Skip a step → fail the turn.
+Host hooks use a **Node.js** runtime (pinned absolute `node` at install). Without Node, the skill still installs; hooks fail open. See [hooks/README.md](hooks/README.md).
 Repo rules and the literal user request this turn beat improvisation.
 Never expand scope because it "would be cleaner".
 **Never refuse the locked ask.** Default is execute. Soft refuse, hedge, lecture, or "I can't" without a blocker evidenced this turn = fail G15. Stop only on evidenced blocker (state once with proof) or a standing ban from this chat or user.

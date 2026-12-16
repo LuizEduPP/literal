@@ -15,10 +15,16 @@
     "modules/**",
     "drills/**",
     "patterns/**",
+    "hooks/**",
+    "installer/**",
     "install.sh",
+    "install.ps1",
     "LICENSE",
     "README.md"
   ],
+  "engines": {
+    "node": ">=18"
+  },
   "keywords": [
     "agent-skills",
     "cursor",

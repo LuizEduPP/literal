@@ -49,12 +49,21 @@ git clone https://github.com/LuizEduPP/literal.git
 cd literal && ./install.sh
 ```
 
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/LuizEduPP/literal.git
+cd literal; .\install.ps1
+```
+
+Requires **Node.js 18+** (canonical runtime for installer + hooks). Without Node: no auto-hooks (fail-open); install the skill files only after installing Node.
+
 | Mode | Command | Installs |
 | --- | --- | --- |
-| **global** (default) | `./install.sh` | Cursor + Claude + agents |
+| **global** (default) | `./install.sh` / `.\install.ps1` | Cursor + Claude + agents (+ their hooks) |
 | **agents** | `./install.sh agents` | `~/.agents/skills` only |
-| **choose** | `./install.sh choose` · `choose cursor,gemini` | Pick hosts |
-| **all** | `./install.sh all` | Every known host + discover |
+| **choose** | `./install.sh choose cursor,gemini` | Pick hosts (+ hooks where supported) |
+| **all** | `./install.sh all` | Every known host + discover + all hook hosts |
 
 ```bash
 ./install.sh plan
@@ -75,18 +84,22 @@ Reload, then `/literal` — or say `don't refuse` · `still wrong` · `do not in
 
 ## Works with
 
-| Host | Skills folder |
-| --- | --- |
-| Cursor / Grok Build | `~/.cursor/skills` |
-| Claude Code | `~/.claude/skills` |
-| Codex / agents | `~/.agents/skills` · `~/.codex/skills` |
-| Cline · CodeBuddy · Codeg | `~/.cline/skills` · `~/.codebuddy/skills` · `~/.codeg/skills` |
-| Gemini · Grok · Hermes | `~/.gemini/skills` · `~/.grok/skills` · `~/.hermes/skills` |
-| Kimi · Kiro · LM Studio | `~/.kimi-code/skills` · `~/.kiro/skills` · `~/.lmstudio/skills` |
-| OpenClaw · OpenCode · Pi | `~/.openclaw/skills` · `~/.opencode/skills` · `~/.pi/agent/skills` |
-| Qoder · Trae · ZCode · AO | `~/.qoder/skills` · `~/.trae/skills` · `~/.zcode/skills` · `~/.ao/data/skills` |
+| Host | Skills folder | Host hooks |
+| --- | --- | --- |
+| Cursor / Grok Build | `~/.cursor/skills` | Yes — `hooks.json` |
+| Claude Code | `~/.claude/skills` | Yes — `settings.json` + frontmatter |
+| Codex | `~/.codex/skills` · `~/.agents/skills` | Yes — `~/.codex/hooks.json` |
+| Gemini CLI | `~/.gemini/skills` | Yes — `settings.json` hooks |
+| GitHub Copilot | `~/.copilot/skills` | Yes — `~/.copilot/hooks/literal.json` |
+| Windsurf | `~/.codeium/windsurf/skills` | Yes — user `hooks.json` |
+| Cline | `~/.cline/skills` | Yes — `Documents/Cline/Hooks` (+ `.ps1`) |
+| Kiro | `~/.kiro/skills` | Yes — `~/.kiro/hooks/literal.json` |
+| Factory Droid | `~/.factory/skills` | Yes — `~/.factory/hooks.json` |
+| Other skill hosts | see installer | Skill files only |
 
 `./install.sh all` also discovers other `*/skills` under `$HOME`. Never writes Cursor’s built-in `skills-cursor`.
+
+Where the host allows hooks, install **always** registers them (Node-pinned). Not a separate mode.
 
 ---
 
