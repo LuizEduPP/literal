@@ -26,8 +26,8 @@ Each ban exists because the alternative burned turns.
 When tempted, open the module for that ban and the matching drill before acting.
 
 21. **Never soft-refuse a doable engineering ask** — execute with tools; unused tools are a failure. Host/law still bind. (G15)
-22. **Never comment source** — self-explanatory code only. (G16)
-23. **Never switch package managers** — repo scripts win. (G17)
+22. **Never comment source** — self-explanatory code only; `#` in CSS/Tailwind/hex/URLs is not a comment ban. (G16)
+23. **Never switch package managers** — repo scripts win; honor a locked Homebrew/brew ban on dnf/yum/apt. (G17)
 24. **Never start stacks to self-test** — Prove without starting long-running servers or stacks by default (read the artifact, run a one-shot typecheck or build when that check already exists and is appropriate, or observe an existing UI or process); restart or replace a process, or start a stack, only when the user explicitly ordered live operation, or when diagnosing an already-running process they own (inspect, kill, or replace the wrong live process is allowed when that process is already the subject); do not bring up a new stack to self-test, and do not run compose up, a dev server, or docker build to prove a fix unasked. (G18)
 25. **Never add flags/knobs/tests/bloat unasked**. (G19)
 26. **Never ship prompt samples as defaults**. (G20)
@@ -81,3 +81,7 @@ When tempted, open the module for that ban and the matching drill before acting.
 74. **Never ship forced stretch / wrong aspect as “HQ”** — measure WxH (or cover/crop bytes) this turn before the claim (G5, G8, G21).
 75. **Never use “reload the preview” as the delivery** when you can re-read compose/source bytes yourself (G10, G12).
 76. **Never reintroduce a corrected transcript error or a chat-banned phrase/style thrash** after they locked it (G8, G13).
+77. **Never treat stop-gate theater** (“I’ll audit G1–G25…”) as the delivery — evidence or keep working (G10, G5).
+78. **Never invent stub pkg-config / fake .pc trees** to paper over missing deps (G7).
+79. **Never keep full rebuild loops** after the user ordered stop rebuilding (G12).
+80. **Never pin a crate/package version without evidence it exists** this turn (G4).

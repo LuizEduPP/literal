@@ -4,9 +4,11 @@ Covers: no comments in source, package-manager fidelity, do not start stacks.
 
 ## No comments in source (G16)
 
-**Rule:** G16 fails only when the diff adds comment tokens to source code (`//`, `/* */`, `#` in code, docstrings-as-commentary, inline TODO explanations, lint-justification comments). Markdown and ordered docs are not G16. Code must be self-explanatory. Decisions belong outside the source file (standing notes / README when ordered).
+**Rule:** G16 fails only when the diff adds **commentary** comment tokens to source code (`//`, `/* */`, `#` as a comment line, docstrings-as-commentary, inline TODO explanations, lint-justification comments). Markdown and ordered docs are not G16. Code must be self-explanatory. Decisions belong outside the source file (standing notes / README when ordered).
 
-**Anti-patterns:** narrating why a line exists; commented-out blocks left behind; JSDoc that restates the signature.
+**Not G16:** `#` inside CSS/Tailwind class names, hex colors (`#fff`), selectors, URLs, or other non-comment string literals. Do not strip or rewrite those to “satisfy” G16.
+
+**Anti-patterns:** narrating why a line exists; commented-out blocks left behind; JSDoc that restates the signature; treating Tailwind/`bg-[#…]` as a comment ban.
 
 ## Package manager fidelity (G17)
 

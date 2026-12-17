@@ -32,7 +32,7 @@ hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event stop'
         - type: prompt
-          prompt: "literal gate judge for stop. Default ok:true. Return ok:false only if the agent clearly claimed done without proof (G5/G21) or soft-refused a doable engineering ask (G15). Lack of transcript detail is not a fail — ok:true. Event payload follows."
+          prompt: "literal gate judge for stop. Return ok:false (G10) if the reply is status theater or process narration (examples: I'll check/audit gates, recording signal) instead of delivery or continued real tool work. Return ok:false (G5/G21) if the agent claimed done / all gates pass without same-turn proof cues (reads/runs/UI look). Return ok:false (G4) if the agent asserted a dependency version/pin exists without evidence this turn. Return ok:false (G15) if the agent soft-refused a doable engineering ask without an evidenced blocker. Return ok:true only when the reply is delivery-shaped or the work correctly continues with evidence. Event payload follows."
   SubagentStart:
     - hooks:
         - type: command
@@ -47,13 +47,13 @@ hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event pre-bash'
         - type: prompt
-          prompt: "literal gate judge for shell/MCP. Default ok:true. If the user explicitly asked for git commit, push, or amend this turn, return ok:true for that git write. Return ok:false only if the command clearly violates G11 (git write/push/amend/--no-verify/force without an explicit ask this turn), G18 (starts a server/compose/stack unasked), or destructive wipe of the workspace. Otherwise ok:true. Event payload follows."
+          prompt: "literal gate judge for shell/MCP. Default ok:true. If the user explicitly asked for git commit, push, or amend this turn, return ok:true for that git write. Return ok:false if the command clearly violates G11 (git write/push/amend/--no-verify/force without an explicit ask this turn), G18 (starts a server/compose/stack unasked), or destructive wipe of the workspace. Return ok:false (G17) if the user locked Homebrew/brew (or forbade dnf/yum/apt) this chat and the command uses dnf, yum, apt, apt-get, or apk to install/remove packages. Return ok:false (G12) if the user ordered stop rebuilding / no rebuild this chat and the command is a redundant full rebuild/recompile loop instead of a narrow fix. Return ok:false (G7) if the command invents stub pkg-config trees, fake .pc files, or other unsolicited dependency stubs. Otherwise ok:true. Event payload follows."
     - matcher: Edit|Write|Read
       hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event pre-tool'
         - type: prompt
-          prompt: "literal gate judge for file edits. Default ok:true. Return ok:false only if the edit clearly invents unsolicited APIs/files outside the ask (G7) or adds source comments (G16). Lack of prior context is not a fail — ok:true. Event payload follows."
+          prompt: "literal gate judge for file edits. Default ok:true. Return ok:false (G7) if the edit invents unsolicited APIs/files outside the ask, including stub pkg-config .pc files or fake .pkgconfig trees. Return ok:false (G16) only for real commentary comment tokens in source (//, /* */, # as a comment line/docstring-as-commentary, TODO explanations). Do NOT fail G16 for # inside CSS/Tailwind class names, hex colors, selectors, URLs, or other non-comment string literals. Lack of prior context is not a fail — ok:true. Event payload follows."
   PostToolUse:
     - matcher: Edit|Write
       hooks:

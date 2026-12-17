@@ -286,9 +286,9 @@ If it was already "no", it does not return. Do not remove a dependency, reintrod
 
 ## G16 — No comments in source
 
-**Covers:** `//`, `/* */`, `#` in source code, docstring-as-commentary, TODO explanations, lint-justification comments.
+**Covers:** commentary comment tokens — `//`, `/* */`, `#` as a comment line, docstring-as-commentary, TODO explanations, lint-justification comments.
 
-**Test:** does the diff add comment tokens to source code (`//`, `/* */`, `#` in code, docstring-as-commentary)? If yes, fail. Markdown and docs in the skill or ordered docs are not G16.
+**Test:** does the diff add **commentary** comment tokens to source? If yes, fail. Markdown and ordered docs are not G16. `#` in CSS/Tailwind classes, hex colors, selectors, URLs, or non-comment string literals is **not** G16.
 
 **Train:** [code-hygiene](../modules/code-hygiene.md) · [code-hygiene](../drills/code-hygiene.md) · checklist `before-edit`
 

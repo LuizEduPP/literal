@@ -1,7 +1,6 @@
 "use strict";
 
 const fs = require("fs");
-const os = require("os");
 const path = require("path");
 
 const GATES_PATH = path.join(__dirname, "..", "shared", "gates.json");
@@ -34,7 +33,7 @@ function shortGateIds(channel) {
 }
 
 function stopNudge() {
-  return "literal: before done, verify G1–G25 with evidence this turn. Fail any → keep working; all pass → one-line delivery.";
+  return "literal: before done, verify G1–G25 with evidence this turn. Fail any → keep working; all pass → one-line delivery only. No status theater. No pass claim without same-turn proof.";
 }
 
 function compactNudge() {
@@ -70,21 +69,6 @@ function writeJson(obj) {
   process.stdout.write(JSON.stringify(obj) + "\n");
 }
 
-function sessionKey(payload) {
-  return (
-    (payload &&
-      (payload.session_id ||
-        payload.conversation_id ||
-        payload.generation_id ||
-        payload.cursor_version)) ||
-    "default"
-  );
-}
-
-function stopStatePath(payload) {
-  return path.join(os.tmpdir(), `literal-stop-${String(sessionKey(payload)).replace(/[^\w.-]/g, "_")}`);
-}
-
 function respondCursor(event, payload) {
   if (event === "stop" || event === "subagent-stop") {
     if (payload && payload.status && payload.status !== "completed") {
@@ -92,11 +76,7 @@ function respondCursor(event, payload) {
       return;
     }
     const n = Number(payload && payload.loop_count) || 0;
-    const stamp = stopStatePath(payload);
-    if (n === 0 && !fs.existsSync(stamp)) {
-      try {
-        fs.writeFileSync(stamp, String(Date.now()));
-      } catch {}
+    if (n === 0) {
       writeJson({ followup_message: stopNudge() });
       return;
     }
