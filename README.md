@@ -108,6 +108,8 @@ Catalog: [hooks/shared/gates.json](hooks/shared/gates.json) · [hooks/README.md]
 
 ## Install
 
+Read [SECURITY.md](SECURITY.md) first. Install is opt-in and uses a **fixed** Agent Skills path list (no home-directory scan). Prefer `./install.sh plan global` before writing.
+
 ```bash
 npx skills add LuizEduPP/literal
 ```
@@ -116,7 +118,9 @@ Or with the repo installer (Node 18+):
 
 ```bash
 git clone https://github.com/LuizEduPP/literal.git
-cd literal && ./install.sh
+cd literal
+./install.sh plan global
+./install.sh global
 ```
 
 Windows (PowerShell):

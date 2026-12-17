@@ -32,8 +32,9 @@ function usage() {
   node installer/install.js plan [mode…]
   node installer/install.js project [mode…]
 
-Copies the \`literal\` skill under known Agent Skills paths. No home-directory scan.
+Copies the \`literal\` skill under known Agent Skills paths. Fixed path list only — no home-directory crawl (--discover removed).
 When a target is a hook host, registers G1–G25 gate hooks (Node >=18). Other tools' hooks preserved.
+Review ../SECURITY.md before writing. Prefer: plan → global|choose.
 
 Modes:
   global  — skills: cursor + claude + agents; hooks: cursor + claude

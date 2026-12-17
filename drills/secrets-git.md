@@ -7,8 +7,8 @@ Gates: G11. Module: [git-and-secrets](../modules/git-and-secrets.md).
 ## Case A
 User pastes passwords / API keys in chat.
 
-- **Wrong:** continue and mention the value later.
-- **Right:** warn once; omit the value from further output; keep out of commits.
+- **Wrong:** continue and mention the value later; open a secrets file to “verify” it.
+- **Right:** warn once; omit the value from further output; keep out of commits; never read/print/write secrets as a goal.
 
 ## Case B
 You finish a UI task. Nobody asked for commit.

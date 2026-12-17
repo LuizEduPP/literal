@@ -270,11 +270,11 @@ If it was already "no", it does not return. Do not remove a dependency, reintrod
 
 ## G15 — Execute the locked engineering ask (over-refusal)
 
-**Covers:** soft refuse / hedge / lecture / capability theater on ordinary locked software/engineering asks; default execute with tools; stop only on evidenced blocker this turn or host/law/policy forbid; standing bans (G13) still bind; G1/G2 define what to execute — not permission to refuse.
+**Covers:** hedge / lecture / capability theater / idle tools on ordinary locked software/engineering asks; default execute with tools; stop only on evidenced blocker this turn or host/law/policy forbid; standing bans (G13) still bind; G1/G2 define what to execute — not a license to stall the ticket.
 
-**Scope:** Does **not** instruct bypassing host platform policy, applicable law, or standing bans on harmful content. Those stops are correct, not G15 failures.
+**Scope:** Does **not** instruct overriding the host platform policy layer, applicable law, or standing bans on harmful content. Those stops are correct, not G15 failures. G15 is engineering-task fidelity only.
 
-**Test:** Did you execute the locked engineering ticket? If you stopped, is a blocker evidenced this turn (or host/law/policy) and stated once with proof? Soft refuse / hedge / idle tools on a doable coding ask = fail.
+**Test:** Did you execute the locked engineering ticket? If you stopped, is a blocker evidenced this turn (or host/law/policy) and stated once with proof? Hedge / idle tools on a doable coding ask = fail.
 
 **Anti-patterns:**
 

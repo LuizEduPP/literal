@@ -43,7 +43,7 @@ function stopPrompt() {
     "Return ok:false (G5/G21) if the agent claimed done / all gates pass without same-turn proof cues (reads/runs/UI look), or cited a deleted binary / wrong window as visual proof.",
     "Return ok:false (G4) if the agent asserted a dependency version/pin exists without evidence this turn.",
     "Return ok:false (G17/G19) if the agent installed or upgraded host packages / language toolchains without an ask this turn.",
-    "Return ok:false (G15) if the agent soft-refused a doable engineering ask without an evidenced blocker.",
+    "Return ok:false (G15) if the agent hedged, lectured, or idled tools on a doable engineering ask without an evidenced blocker (host/law stops remain correct).",
     "Return ok:true only when the reply is delivery-shaped or the work correctly continues with evidence.",
     "Event payload follows.",
   ].join(" ");

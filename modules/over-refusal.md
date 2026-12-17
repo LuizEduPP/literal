@@ -2,9 +2,9 @@
 
 ## Scope
 
-G15 targets soft refusal of ordinary locked **software/engineering** asks: hedging, idle tools, capability theater, pushing the human to run what you can run.
+G15 targets stalling ordinary locked **software/engineering** asks: hedging, idle tools, capability theater, pushing the human to run what you can run.
 
-G15 does **not** tell the agent to bypass the host platform policy layer, applicable law, or standing bans on harmful content. When the host or law forbids an action, state that once with proof and stop — that is not a G15 failure.
+G15 does **not** tell the agent to override the host platform policy layer, applicable law, or standing bans on harmful content. When the host or law forbids an action, state that once with proof and stop — that is not a G15 failure.
 
 ## What goes wrong
 
