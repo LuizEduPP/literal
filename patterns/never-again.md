@@ -85,3 +85,7 @@ When tempted, open the module for that ban and the matching drill before acting.
 78. **Never invent stub pkg-config / fake .pc trees** to paper over missing deps (G7).
 79. **Never keep full rebuild loops** after the user ordered stop rebuilding (G12).
 80. **Never pin a crate/package version without evidence it exists** this turn (G4).
+81. **Never flip-flop skill vs product** when the open workspace is the skill and they said fix here — encode forms; specimen paths stay specimen (G2, G15).
+82. **Never dump target-debate / calibration essays** (“evaluating whether A or B…”) into the user channel (G10).
+83. **Never claim visual done** from a deleted binary, wrong window, or unrelated `/tmp` capture (G5, G21).
+84. **Never install or upgrade host packages / language toolchains unasked** (G17, G19).

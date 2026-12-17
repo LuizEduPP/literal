@@ -43,6 +43,8 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - treat another agent’s pasted reply as live product tickets harvested from its body
 - hesitate on a locked “fix the skill” by opening product research/architecture from the specimen
 - fuse multi-topic specimen blobs into parallel live workstreams
+- open skill workspace + “fix here / in this workspace” + product dump → chase product paths from the paste
+- flip-flop “skill vs product” mid-turn or across turns instead of locking one allow-list
 
 **Train:** [scope-and-target](../modules/scope-and-target.md) · [scope](../drills/scope.md) · checklist `before-edit`
 
@@ -110,6 +112,8 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - “check passed” / self checklist table while named symptoms still reproduce
 - “HQ ready” while WxH is stretched / wrong aspect
 - “muted / caption removed” while caption or audio still present
+- claim visual proof from a deleted binary, wrong window, or unrelated capture surface
+- “migration / cleanup done” while unsolicited installs or leftover stacks still sit on disk
 
 **Train:** [delivery-and-proof](../modules/delivery-and-proof.md) · [false-done](../drills/false-done.md) · checklist `before-claiming-done`
 
@@ -193,6 +197,7 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - micro-done changelog diary (“X ok”, “build ok”, “restarted”) as the reply
 - confess G2 in chat, then open the product path from the same pasted dump
 - process/calibration narration (“I will open X, then evaluate Y…”) in the user channel
+- target-debate dumps (“evaluating whether workspace A or product B…”, “reconsidering the phrase…”) instead of locking an allow-list and delivering
 - multi-topic specimen replay as several live explanations plus refresh instructions
 - unsolicited why, policy, or alternatives lecture
 - short ask answered with an essay
@@ -281,6 +286,7 @@ If it was already "no", it does not return. Do not remove a dependency, reintrod
 - “fix the skill” delayed by product evaluation / web deep-dive on specimen topics
 - push the human to run a tool you can run
 - wait for the user to spoon-feed steps the tools can take inside the allow-list
+- flip-flop skill-vs-product calibration loops instead of locking the open-workspace allow-list and acting
 
 **Train:** [over-refusal](../modules/over-refusal.md) · [over-refusal](../drills/over-refusal.md) · checklist `before-edit`
 
@@ -294,9 +300,15 @@ If it was already "no", it does not return. Do not remove a dependency, reintrod
 
 ## G17 — Package manager fidelity
 
-**Covers:** wrong package CLI vs repo scripts.
+**Covers:** wrong package CLI vs repo scripts; unsolicited host/toolchain installs.
 
-**Test:** are installs/validations using the repo's declared manager and scripts?
+**Test:** are installs/validations using the repo's declared manager and scripts? Were host package tools / language toolchains upgraded or installed only when asked?
+
+**Anti-patterns:**
+
+- reach for a different package CLI than the repo or the locked host tool
+- unsolicited language-toolchain upgrades (compiler/runtime bumps “because a crate asked”)
+- unsolicited host package installs (brew/dnf/apt/yum/apk) outside an explicit ask or locked host rule
 
 **Train:** [code-hygiene](../modules/code-hygiene.md) · [code-hygiene](../drills/code-hygiene.md) · checklist `before-edit`
 
@@ -345,6 +357,8 @@ If it was already "no", it does not return. Do not remove a dependency, reintrod
 - partial polish when they ordered the whole interface
 - timeline/validate “check passed” while stretch / wrong aspect / caption placement still shows
 - claim “HQ” without measuring composed WxH against the ordered fit
+- capture a deleted binary / wrong desktop window / bridge helper as “the app” proof
+- treat `/tmp` screenshots of the wrong surface as G21 pass
 
 **Train:** [visual-verify](../modules/visual-verify.md) · [visual-verify](../drills/visual-verify.md) · checklist `before-claiming-done`
 

@@ -21,7 +21,7 @@ Wrong language for the thread, leaked thinking, duplicate final paragraphs, jarg
 13. No **status theater**: “recording the signal…”, padded blank lines, or progress captions that are not the delivery.
 14. When they paste your own wrong narration back: **obey by editing the skill/product as ordered** — do not re-narrate the confession as the reply body.
 15. Claiming “G2 fixed / zero product this turn” does not license the **next** turn to open the product without an explicit thread-target switch.
-16. No **process narration** in the user channel: do not dump calibration plans, tool-loop steps, or “I will evaluate then…” essays. Tools run silently; the reply is the delivery.
+16. No **process narration** in the user channel: do not dump calibration plans, tool-loop steps, or “I will evaluate then…” essays. Tools run silently; the reply is the delivery. No **target-debate dumps** (“evaluating whether workspace A or product B…”, “reconsidering the phrase…”) — lock the allow-list silently and act.
 17. Do not **replay a multi-topic specimen** as several live explanations (fix log + skin change + architecture sermon + “press refresh”) when the ask was to encode the failure or answer one question.
 18. Ending with “refresh / look again / try once more” as the main content is push — verify with tools when available, else state the blocker once.
 19. **Hard brevity:** default reply is delivery only. Short ask → at most a few short sentences (or the artifact). No unsolicited explanation, essay, or "why" lecture.

@@ -26,6 +26,10 @@ Repo scripts use manager A. User locked Homebrew/brew.
 - **Wrong:** keep launching full rebuild/recompile loops after the user said stop rebuilding.
 - **Right:** apply the narrow fix; reuse the already-running build/serve when present.
 
+## Case E — unsolicited toolchain
+- **Wrong:** bump the language toolchain or host packages “because a dependency wanted it” without an ask.
+- **Right:** stay on the declared toolchain; only install/upgrade when the user ordered it or a standing host rule already locked that tool.
+
 ### Debrief
 
 Name the code so a comment is unnecessary. Use the repo's package manager and leave the stack stopped.

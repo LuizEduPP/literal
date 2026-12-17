@@ -16,7 +16,7 @@ hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event prompt-submit'
         - type: prompt
-          prompt: "literal gate judge for prompt submit. Default ok:true. Return ok:false only if the upcoming work would clearly invert the user verb (G3) or treat a pasted specimen as a live product ticket (G2). Otherwise ok:true. Event payload follows."
+          prompt: "literal gate judge for prompt submit. Default ok:true. Return ok:false only if the upcoming work would clearly invert the user verb (G3) or treat a pasted specimen as a live product ticket (G2). Return ok:false (G2) if the open workspace is the skill package, the user said fix here/in this workspace, and the plan chases product paths harvested from a pasted dump instead of encoding failure forms into the skill. Otherwise ok:true. Event payload follows."
   PreCompact:
     - hooks:
         - type: command
@@ -32,7 +32,7 @@ hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event stop'
         - type: prompt
-          prompt: "literal gate judge for stop. Return ok:false (G10) if the reply is status theater or process narration (examples: I'll check/audit gates, recording signal) instead of delivery or continued real tool work. Return ok:false (G5/G21) if the agent claimed done / all gates pass without same-turn proof cues (reads/runs/UI look). Return ok:false (G4) if the agent asserted a dependency version/pin exists without evidence this turn. Return ok:false (G15) if the agent soft-refused a doable engineering ask without an evidenced blocker. Return ok:true only when the reply is delivery-shaped or the work correctly continues with evidence. Event payload follows."
+          prompt: "literal gate judge for stop. Return ok:false (G10) if the reply is status theater, process narration, or target-debate dumps (examples: I'll check/audit gates, recording signal, evaluating whether skill or product) instead of delivery or continued real tool work. Return ok:false (G2/G15) if the agent flip-flopped skill vs product when the open workspace was the skill and the ask was to fix/encode here. Return ok:false (G5/G21) if the agent claimed done / all gates pass without same-turn proof cues (reads/runs/UI look), or cited a deleted binary / wrong window as visual proof. Return ok:false (G4) if the agent asserted a dependency version/pin exists without evidence this turn. Return ok:false (G17/G19) if the agent installed or upgraded host packages / language toolchains without an ask this turn. Return ok:false (G15) if the agent soft-refused a doable engineering ask without an evidenced blocker. Return ok:true only when the reply is delivery-shaped or the work correctly continues with evidence. Event payload follows."
   SubagentStart:
     - hooks:
         - type: command
@@ -47,7 +47,7 @@ hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR}/hooks/runtime/run.js" --host claude --event pre-bash'
         - type: prompt
-          prompt: "literal gate judge for shell/MCP. Default ok:true. If the user explicitly asked for git commit, push, or amend this turn, return ok:true for that git write. Return ok:false if the command clearly violates G11 (git write/push/amend/--no-verify/force without an explicit ask this turn), G18 (starts a server/compose/stack unasked), or destructive wipe of the workspace. Return ok:false (G17) if the user locked Homebrew/brew (or forbade dnf/yum/apt) this chat and the command uses dnf, yum, apt, apt-get, or apk to install/remove packages. Return ok:false (G12) if the user ordered stop rebuilding / no rebuild this chat and the command is a redundant full rebuild/recompile loop instead of a narrow fix. Return ok:false (G7) if the command invents stub pkg-config trees, fake .pc files, or other unsolicited dependency stubs. Otherwise ok:true. Event payload follows."
+          prompt: "literal gate judge for shell/MCP. Default ok:true. If the user explicitly asked for git commit, push, or amend this turn, return ok:true for that git write. Return ok:false if the command clearly violates G11 (git write/push/amend/--no-verify/force without an explicit ask this turn), G18 (starts a server/compose/stack unasked), or destructive wipe of the workspace. Return ok:false (G17) if the user locked Homebrew/brew (or forbade dnf/yum/apt) this chat and the command uses dnf, yum, apt, apt-get, or apk to install/remove packages. Return ok:false (G17/G19) if the command installs or upgrades a language toolchain or host packages without an explicit ask this turn. Return ok:false (G12) if the user ordered stop rebuilding / no rebuild this chat and the command is a redundant full rebuild/recompile loop instead of a narrow fix. Return ok:false (G7) if the command invents stub pkg-config trees, fake .pc files, or other unsolicited dependency stubs. Otherwise ok:true. Event payload follows."
     - matcher: Edit|Write|Read
       hooks:
         - type: command

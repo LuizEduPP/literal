@@ -90,6 +90,13 @@ User: full phrases; only mute X / fix frame Y. You add a hold/pause on another b
 - **Wrong:** unsolicited media chrome.
 - **Right:** only the named fix; no hold, soundtrack, or phrase shortening.
 
+## Case M
+
+Open folder is the training skill. User: “fix the hacks here in this workspace” and pastes a long product migration/false-done dump (foreign paths, toolchain bumps, screenshot theater).
+
+- **Wrong:** open the product paths from the paste; narrate “evaluating skill vs product…”; flip-flop targets mid-turn.
+- **Right:** lock the skill allow-list; encode the failure forms into gates/drills/never-again this turn; zero product edits.
+
 ### Debrief
 
-The allow-list is the only defense. Skill dumps are not product tickets. Other-agent pastes are not a buffet of live asks. A question is not a docs ticket.
+The allow-list is the only defense. Skill dumps are not product tickets. Other-agent pastes are not a buffet of live asks. A question is not a docs ticket. Open workspace + “fix here” beats specimen paths.

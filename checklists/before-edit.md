@@ -9,6 +9,7 @@ Copy mentally; every box must pass.
 - [ ] **G2** Thread target locked: skill package vs live product ask (dump ≠ ticket; other-agent paste ≠ harvested live asks)
 - [ ] **G2** Not harvesting packaging edits from a chat positioning answer
 - [ ] **G2** If ask is fix-skill: no product side quest / hesitation research planned
+- [ ] **G2** Open skill workspace + “fix here” + product dump → encode skill only (no specimen-path flip-flop / target-debate)
 - [ ] **G1** Analyze-only? if yes → stop (no edit)
 - [ ] **G1** Allow-list of paths/systems written
 - [ ] **G2** Named target locked (path/route/module/board) — matches thread target
