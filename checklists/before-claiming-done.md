@@ -5,6 +5,7 @@
 - [ ] **G5** Check output contradicts the symptom
 - [ ] **G5** Tool `ok` re-validated on artifact bytes
 - [ ] **G5** Done-claim includes a same-turn proof cue (re-read/grep/UI/live path) — not intent alone
+- [ ] **G5** If claiming ready/works after build or a download: same-turn launch/open proof of the locked surface (not build toast alone)
 - [ ] **G5** Not using “check passed” / self checklist table as the only proof
 - [ ] **G9** If removal: UI+API+types+store+usages grepped clean
 - [ ] **G5/G9** If “removed / migrated off X”: zero-hit search this turn (package + install copies)

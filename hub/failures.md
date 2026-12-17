@@ -50,6 +50,8 @@ Use this table with [gates.md](gates.md). For learning, open the module/drill na
 | Open skill workspace + “fix here” + product dump → chase specimen paths / target-debate | G2 G10 G15 | [scope-and-target](../modules/scope-and-target.md) | [scope](../drills/scope.md) | Encode forms; lock allow-list once |
 | Deleted binary / wrong window offered as UI proof | G5 G21 | [visual-verify](../modules/visual-verify.md) | [visual-verify](../drills/visual-verify.md) | Requested surface only |
 | Unsolicited toolchain / host package install | G17 G19 | [code-hygiene](../modules/code-hygiene.md) | [code-hygiene](../drills/code-hygiene.md) | Ask first |
+| Invent “binary missing” → package-manager download after build OK | G4 G17 G12 | [code-hygiene](../modules/code-hygiene.md) | [code-hygiene](../drills/code-hygiene.md) | Prove path; fix blocker |
+| Said ready / works after build or download while app still fails to launch | G5 G21 | [delivery-and-proof](../modules/delivery-and-proof.md) | [false-done](../drills/false-done.md) | Prove open/UI this turn |
 | Unsolicited why / policy / alternatives essay | G10 | [communication](../modules/communication.md) | [communication](../drills/communication.md) | Delivery only; explain only if asked |
 | Short ask got a long answer | G10 | [communication](../modules/communication.md) | [communication](../drills/communication.md) | Few sentences or the artifact |
 | Register mismatch / tone upgrade / caricature | G10 | [voice-and-register](../modules/voice-and-register.md) | [voice](../drills/voice.md) | Mirror density and directness; do not mock |

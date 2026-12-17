@@ -11,7 +11,7 @@ You announce done while the symptom remains. You lie that a file was generated. 
 3. Do not claim success on a partial pipeline (migrate, deploy, or any long job) until the end state is observed.
 4. Do not stop with silence that forces `?`.
 5. Offering "want me to…" is not delivery.
-6. **Compile / typecheck / build / "dev restarted" is not UI proof.** Green compile is allowed as a regression check; it does not prove icons, hit targets, active states, clipping, or layout. For UI asks, also satisfy G21.
+6. **Compile / typecheck / build / "dev restarted" is not UI proof.** Green compile is allowed as a regression check; it does not prove icons, hit targets, active states, clipping, or layout. For UI asks, also satisfy G21. **“Ready” / “it works” after build or a binary download is false-done** unless the same turn proves the app actually launches and shows the locked surface.
 7. **A changelog diary is not done.** Serial micro-status paragraphs ("X ok", "Y ok", "build ok") do not replace proof that the locked ask's end state holds.
 8. **"X removed" / "migrated off X" / "no longer depends on X" requires a clean search this turn** — `find`/`grep` (or equivalent) over the package and every install copy you wrote. Intent to delete is not deletion. Saying it while leftovers exist is a lie (G4 + G5).
 9. **Do not announce a cleanup/migration done from memory of the edit plan.** Re-read disk after the delete.
@@ -38,6 +38,7 @@ You announce done while the symptom remains. You lie that a file was generated. 
 - "Corrected" — the same visual defect remains next turn
 - typecheck passes while the visual ask is still wrong
 - build / compile / "dev restarted" while the visual ask is still wrong
+- “ready” / “open with `dev`” after build or a download while launch still fails
 - a multi-paragraph progress diary instead of locked-ask proof
 - "I'll publish" with no new artifact mtime/hash in the turn
 - "Python removed" / "runtime is Node only" while `.py` files or old hook entrypoints still exist on disk or in installed skill copies

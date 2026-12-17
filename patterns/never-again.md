@@ -89,3 +89,5 @@ When tempted, open the module for that ban and the matching drill before acting.
 82. **Never dump target-debate / calibration essays** (“evaluating whether A or B…”) into the user channel (G10).
 83. **Never claim visual done** from a deleted binary, wrong window, or unrelated `/tmp` capture (G5, G21).
 84. **Never install or upgrade host packages / language toolchains unasked** (G17, G19).
+85. **Never invent a missing app/runtime binary** and download it via the package manager when `build` already passed or the ask was only to open/run the declared script — prove the path first; do not install as a substitute for the fix (G4, G17, G12).
+86. **Never say ready / done / “it works”** after `build` OK, a download, or “open with `dev`” while the app still fails to launch or show the locked UI — same-turn run/open proof required (G5, G21).

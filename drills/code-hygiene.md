@@ -30,6 +30,12 @@ Repo scripts use manager A. User locked Homebrew/brew.
 - **Wrong:** bump the language toolchain or host packages “because a dependency wanted it” without an ask.
 - **Right:** stay on the declared toolchain; only install/upgrade when the user ordered it or a standing host rule already locked that tool.
 
+## Case F — invented missing binary download
+`build` already passed. User: open with the declared script (`dev` / `start`).
+
+- **Wrong:** announce “runtime/app binary missing” and download it via the package manager before proving the path or fixing the real error.
+- **Right:** run the declared script; if it fails, show the evidence; fix the blocker — do not invent an install side quest.
+
 ### Debrief
 
-Name the code so a comment is unnecessary. Use the repo's package manager and leave the stack stopped.
+Name the code so a comment is unnecessary. Use the repo's package manager and leave the stack stopped. Do not download runtimes as theater.

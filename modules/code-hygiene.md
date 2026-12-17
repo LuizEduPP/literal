@@ -14,7 +14,7 @@ Covers: no comments in source, package-manager fidelity, do not start stacks.
 
 **Rule:** use the package manager and scripts the repository already declares. Do not invent an alternate CLI (`npm`/`npx` vs the repo's manager, ad-hoc global installs) to "just validate". Do not install or upgrade host packages or language toolchains unless the user explicitly asked this turn (or a standing host rule already locked that tool).
 
-**Anti-patterns:** reaching for a different tool because it is familiar; documenting the wrong manager; Docker/docs that teach the wrong CLI; unsolicited compiler/runtime bumps; unsolicited brew/dnf/apt/yum/apk installs.
+**Anti-patterns:** reaching for a different tool because it is familiar; documenting the wrong manager; Docker/docs that teach the wrong CLI; unsolicited compiler/runtime bumps; unsolicited brew/dnf/apt/yum/apk installs; inventing a missing app/runtime binary and downloading it via the package manager when `build` already passed or the ask was only to open/run the declared script.
 
 ## Do not start stacks (G18)
 

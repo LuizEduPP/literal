@@ -102,6 +102,13 @@ You call media “HQ” after force-scaling axes. User still sees stretch.
 - **Wrong:** treat scale-to-frame as done.
 - **Right:** measure WxH / cover bytes; fix fit; only then claim (G21).
 
+## Case O
+
+`build` OK (maybe after downloading a runtime binary). You say ready / “it works” / “open with `dev`”. The app still fails to launch or show the locked UI.
+
+- **Wrong:** treat build or download as done.
+- **Right:** same-turn prove launch + locked surface (or state the launch error with evidence); only then claim ready (G21).
+
 ### Debrief
 
-Announcement is not state change. Proof is state change you can show. Compile green is not the screen. Wrong-window capture is not the screen. “Removed” with leftovers on disk is a lie. Repo ≠ live install until you re-check the live path. Checklists and “check passed” are not proof.
+Announcement is not state change. Proof is state change you can show. Compile green is not the screen. Wrong-window capture is not the screen. “Removed” with leftovers on disk is a lie. Repo ≠ live install until you re-check the live path. Checklists and “check passed” are not proof. “Ready” after build/download without a working open is a lie.

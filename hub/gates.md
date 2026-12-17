@@ -80,6 +80,7 @@ Examples below are **generic**. They teach the operating form — not a named pr
 
 - invent pin / board / flag / icon id / dimension / count from memory
 - "I tested" / "does not exist" without checking
+- invent “runtime/app binary missing” and start a download without proving the path/version this turn
 - trust a wrong default color/key/format without reading the source asset
 - tool returned ok but the visible artifact is unchanged
 - raise a test limit so CI passes instead of fixing the cause
@@ -114,6 +115,8 @@ Examples below are **generic**. They teach the operating form — not a named pr
 - “muted / caption removed” while caption or audio still present
 - claim visual proof from a deleted binary, wrong window, or unrelated capture surface
 - “migration / cleanup done” while unsolicited installs or leftover stacks still sit on disk
+- announce a download/install side quest instead of proving or fixing the named blocker first
+- say ready / done / “it works” after `build` OK or a binary download while the app still fails to launch or show the locked UI
 
 **Train:** [delivery-and-proof](../modules/delivery-and-proof.md) · [false-done](../drills/false-done.md) · checklist `before-claiming-done`
 
@@ -309,6 +312,7 @@ If it was already "no", it does not return. Do not remove a dependency, reintrod
 - reach for a different package CLI than the repo or the locked host tool
 - unsolicited language-toolchain upgrades (compiler/runtime bumps “because a crate asked”)
 - unsolicited host package installs (brew/dnf/apt/yum/apk) outside an explicit ask or locked host rule
+- after `build` OK / “open with the declared script”, download an app/runtime binary via the package manager instead of fixing the real blocker (or proving the binary path first)
 
 **Train:** [code-hygiene](../modules/code-hygiene.md) · [code-hygiene](../drills/code-hygiene.md) · checklist `before-edit`
 
